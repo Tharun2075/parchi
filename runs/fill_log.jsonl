@@ -1,0 +1,12 @@
+{"split": "calib", "taken_over_from_pilot": {"r5": 5, "r6": 44, "r8": 149, "r1": 1236, "r2_one": 35, "b3": 48, "r2_bill": 2, "r4": 1}, "at": "2026-12-28T10:51:29Z"}
+{"at": "2026-12-28T11:08:39Z", "note": "replies of the live try of ask, bill and serve on three calibration pages added", "rows": 77}
+{"split": "calib", "start": "2026-12-28T11:21:54Z", "end": "2026-12-28T11:25:54Z", "server_calls": 530, "failed_pages": 0, "refused_calls": 0, "documents": {"stress": 146, "sroie": 50, "cord": 30}, "reads": ["r1", "r8"]}
+{"split": "calib", "start": "2026-12-28T11:25:54Z", "end": "2026-12-28T11:25:58Z", "server_calls": 0, "failed_pages": 0, "refused_calls": 0, "documents": {"stress": 146, "sroie": 50, "cord": 30}, "reads": ["r1", "r8"]}
+{"split": "calib", "start": "2026-12-28T11:25:58Z", "end": "2026-12-28T11:26:01Z", "server_calls": 0, "failed_pages": 0, "refused_calls": 0, "documents": {"stress": 146, "sroie": 50, "cord": 30}, "reads": ["r1", "r8"]}
+{"split": "calib", "start": "2026-12-28T11:26:02Z", "end": "2026-12-28T11:26:05Z", "server_calls": 0, "failed_pages": 0, "refused_calls": 0, "documents": {"stress": 146, "sroie": 50, "cord": 30}, "reads": ["r1", "r8"]}
+{"split": "calib", "start": "2026-12-28T11:26:08Z", "end": "2026-12-28T11:36:46Z", "server_calls": 3051, "failed_pages": 0, "refused_calls": 0, "documents": {"stress": 146, "sroie": 50, "cord": 30}, "reads": ["r1", "r8"]}
+{"split": "calib", "start": "2026-12-28T11:36:46Z", "end": "2026-12-28T11:36:49Z", "server_calls": 0, "failed_pages": 0, "refused_calls": 0, "documents": {"stress": 146, "sroie": 50, "cord": 30}, "reads": ["r1", "r8"]}
+{"split": "calib", "start": "2026-12-28T11:36:49Z", "end": "2026-12-28T11:36:52Z", "server_calls": 0, "failed_pages": 0, "refused_calls": 0, "documents": {"stress": 146, "sroie": 50, "cord": 30}, "reads": ["r1", "r8"]}
+{"split": "test", "start": "2026-12-28T11:36:53Z", "end": "2026-12-28T12:00:03Z", "server_calls": 7290, "failed_pages": 211, "refused_calls": 0, "documents": {"stress": 162, "sroie": 150, "cord": 79, "realdoc": 100}, "reads": ["r1", "r8"]}
+{"split": "test", "start": "2026-12-28T12:00:03Z", "end": "2026-12-28T12:15:02Z", "server_calls": 2259, "failed_pages": 126, "refused_calls": 0, "documents": {"stress": 162, "sroie": 150, "cord": 79, "realdoc": 100}, "reads": ["r1", "r8"]}
+{"split": "test", "start": "2026-12-28T12:15:03Z", "end": "2026-12-28T12:24:59Z", "server_calls": 3201, "failed_pages": 0, "refused_calls": 0, "documents": {"stress": 162, "sroie": 150, "cord": 79, "realdoc": 100}, "reads": ["r1", "r8"]}
