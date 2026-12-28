@@ -150,7 +150,7 @@ CHECKER_ROWS = (("Both tests together", "Accepted", "Wrong", "Public pages alone
                 ("With the second model (tried, not shipped)", "{{chk_new_n}}", "{{chk_new_wrong}} ({{chk_new_err}})", "{{chk_new_of_pub}}"),
                 ("Patram's confidence alone, as many accepted", "{{chk_same_n}}", "{{chk_same_wrong}} ({{chk_same_err}})", "{{chk_same_of_pub}}"))
 CHECKER_END = ("At the same number accepted the second model lets {{chk_fewer_n}} fewer wrong values through ({{chk_fewer_pct}} fewer; 95% range {{chk_fewer_low}} to {{chk_fewer_high}} values). "
-               "Before the first test page was asked we had set the bar: 30% fewer wrong at the same number, or more accepted with no larger share wrong. It meets neither, "
+               "Before the second model saw a test page we had set the bar: 30% fewer wrong at the same number, or 5 points more accepted with no larger share wrong in either test. It meets neither, "
                "and test 1 alone shows no clear gain. So Parchi stays as it is, with Patram alone.")
 
 

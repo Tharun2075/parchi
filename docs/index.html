@@ -107,14 +107,14 @@
     <!-- CHECKER:START -->
     <p class="intro">After both tests had been scored for Patram alone, we let Qwen3-VL-8B-Instruct (Apache-2.0) read the same fields. The value stays Patram's; the second model only agrees or not. When it agrees, Patram may be less sure; when it does not, Patram must be surer. This rule was fixed on practice papers before the second model saw a test page. Both tests together:</p>
     <table class="second"><thead><tr><td></td><th scope="col">Accepted</th><th scope="col">Wrong</th><th scope="col">Public pages alone: wrong of accepted</th></tr></thead><tbody><tr><th scope="row">Parchi, as it is</th><td>2,693</td><td>43 (1.6%)</td><td>36 of 1,100, 3.3%</td></tr><tr><th scope="row">With the second model (tried, not shipped)</th><td>3,268</td><td>64 (2.0%)</td><td>40 of 1,334, 3.0%</td></tr><tr><th scope="row">Patram's confidence alone, as many accepted</th><td>3,268</td><td>84 (2.6%)</td><td>54 of 1,334, 4.0%</td></tr></tbody></table>
-    <p class="intro">At the same number accepted the second model lets 20 fewer wrong values through (24% fewer; 95% range 8 to 33 values). Before the first test page was asked we had set the bar: 30% fewer wrong at the same number, or more accepted with no larger share wrong. It meets neither, and test 1 alone shows no clear gain. So Parchi stays as it is, with Patram alone.</p>
+    <p class="intro">At the same number accepted the second model lets 20 fewer wrong values through (24% fewer; 95% range 8 to 33 values). Before the second model saw a test page we had set the bar: 30% fewer wrong at the same number, or 5 points more accepted with no larger share wrong in either test. It meets neither, and test 1 alone shows no clear gain. So Parchi stays as it is, with Patram alone.</p>
     <!-- CHECKER:END -->
   </section>
 
   <section id="tune" class="wrap" aria-labelledby="tune-h">
     <h2 id="tune-h">Accept more, or be wrong less?</h2>
     <p class="tag sample-tag" hidden>Sample numbers, not test results</p>
-    <p class="intro">Every checker faces this choice. A fair comparison lets each way accept the same number of answers and counts the wrong ones among them. Here is test 1, one group of papers at a time.</p>
+    <p class="intro">Every checker faces this choice. A fair comparison lets each way accept the same number of answers and counts the wrong ones among them. Here is test 1. Each group of papers is matched on its own, so the groups do not add up to the test 1 totals above.</p>
     <div id="row"></div>
     <h3>Move the limit yourself</h3>
     <p class="intro">A looser limit accepts more answers, and more wrong ones may slip in. The other lines are other ways to use the same model on the same questions.</p>
@@ -137,7 +137,7 @@
     <div class="ways">
       <div>
         <h3>In a notebook, on a free GPU</h3>
-        <p>Open it, run the cells from top to bottom and upload a page. Nothing to install on your computer.</p>
+        <p>Nothing to install on your computer. You need your own Hugging Face token with access to Patram. On one free T4 it loads a 4-bit version, which is not our measured setting. We have not yet run it there with the real model.</p>
         <p data-link="notebook" data-text="Open the notebook"></p>
       </div>
       <div>

@@ -59,7 +59,7 @@ That is why there is a test 2, on fresh pages, with rule and limit untouched. Th
 | With the second model (tried, not shipped) | 3,268 | 64 (2.0%) | 40 of 1,334, 3.0% |
 | Patram's confidence alone, as many accepted | 3,268 | 84 (2.6%) | 54 of 1,334, 4.0% |
 
-At the same number accepted the second model lets 20 fewer wrong values through (24% fewer; 95% range 8 to 33 values). Before the first test page was asked we had set the bar: 30% fewer wrong at the same number, or more accepted with no larger share wrong. It meets neither, and test 1 alone shows no clear gain. So Parchi stays as it is, with Patram alone.
+At the same number accepted the second model lets 20 fewer wrong values through (24% fewer; 95% range 8 to 33 values). Before the second model saw a test page we had set the bar: 30% fewer wrong at the same number, or 5 points more accepted with no larger share wrong in either test. It meets neither, and test 1 alone shows no clear gain. So Parchi stays as it is, with Patram alone.
 The rule, every reply and the counts are in `results/second-model` and `runs-checker`; `python bench/recount_second.py` counts them again in a second.
 
 [Page](https://tharun2075.github.io/parchi/) · [Two-page write-up](https://tharun2075.github.io/parchi/writeup/parchi-writeup.pdf) · [Slides](https://tharun2075.github.io/parchi/parchi-slides.pdf) · [Notebook](https://colab.research.google.com/github/Tharun2075/parchi/blob/main/notebooks/try_your_own.ipynb)
@@ -83,7 +83,7 @@ What happened, in order, is in `results/NOTES.md`. The plan for test 2 is in `re
 ## How it works
 
 Patram answers a question about a page, or says the value is not there. Parchi then looks at how sure Patram was of the least
-sure piece of its answer, and compares that with one limit. The limit was set on
+sure piece of its answer, and compares that with one limit, 91.0% sure. The limit was set on
 practice papers and frozen before any test reply was read; the recording of test 1 had already started, unopened. On practice papers as a whole at most 2% of accepted values should be wrong;
 on public pages alone it is about 3%, as the tables show.
 
@@ -98,7 +98,7 @@ Patram can be sure and wrong: such a value is accepted.
 
 After the limit was frozen we asked 120 questions on 30 new pages of 14 kinds, from till receipts and bank statements to letters, forms and Hindi and Telugu pages: 71 values accepted, none wrong (a true rate up to about 4% still fits), 24 to a person, 25 with no value.
 Reading all bill fields on 9 of those pages gave 30 accepted values, 2 of them wrong. 29 of the 30 pages are our own invented data; the last is one old handwritten letter.
-Questions, answers and decisions are in `results/new-pages.csv`; the pages are not in this repository, and `evaluate.py` does not count them.
+The 120 questions, answers and decisions are in `results/new-pages.csv`. The bill-field values are not in that file, the pages are not in this repository, and `evaluate.py` counts neither.
 
 - **Bill fields are for GST purchase bills.** On a bill without tax lines, the total before discount can be accepted as the taxable value. Those were the 2 wrong values. For any other paper, ask your own question.
 - **Telugu running text:** most values go to a person, and a printed value can be called missing.
@@ -135,7 +135,7 @@ python evaluate.py --live --limit 60 --server http://127.0.0.1:8000
 python evaluate.py --live --limit 40 --server http://127.0.0.1:8000 --data data-second --runs runs-second
 ```
 
-We did this on 28 December at 14:06 UTC: 99 of 100 replies came back word for word the same. The one that differed answers the label question of the rule we dropped; it listed one more label. Record: `results/live-check.txt`. Without `--limit` every reply is repeated.
+We did this on 28 December at 14:06 UTC: 99 of 100 replies came back word for word the same. The one that differed answers the label question of the rule we dropped. Record: `results/live-check.txt`. Without `--limit` every reply is repeated.
 Pages that are not on disk are skipped. The public pages of test 1 are not in this repository; fetch them with `pip install -e ".[fetch]"` and
 `python bench/fetch_public.py`. For test 2, `python bench/make_second.py` fetches them (it also draws our own papers again).
 
@@ -145,7 +145,7 @@ One rule for Parchi and for every other method, in `src/parchi/scoring.py`:
 
 - amounts, dates and numbers are compared by value: `Rs. 1,200.00` is `1200`, `5 Jan 2026` is `05/01/2026`;
 - other text must be the same apart from capitals, spacing and punctuation at its ends;
-- a dot is read as a decimal point. On four CORD receipts of test 1 Patram copied `88.000` as printed, the answer file says `88,000`, and we count it as wrong;
+- a dot is read as a decimal point. On four CORD receipts of test 1 Patram copied a dot as printed (such as `88.000`) where the answer file has a comma (`88,000`), and we count all four as wrong;
 - a whole number with a unit counts as the number: `227 Nos` is `227`; a date that can only be month first is read so: `08/22/1997`;
 - markdown marks, a leading `M/s` and words such as `Invoice No` before a number are dropped;
 - a name followed by its printed address counts as the name;

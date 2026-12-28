@@ -64,7 +64,7 @@ a{color:var(--accent)}.foot{border-top:1px solid var(--line);padding-top:6px;mar
 <table class="n tight"><tr><th>Test 1, all papers. Each method at its own limit</th><th>Accepted</th><th class="nw">Wrong among accepted<br>(95% range)</th><th class="nw">Wrong at the same<br>{{same_acc}} accepted</th><th class="nw">Calls per<br>paper</th><th class="nw">Test 2: wrong<br>of accepted</th></tr>{{METHODS}}</table>
 <p style="margin-top:4px"><b>Where Parchi does better.</b> With more values accepted, Parchi let the fewest wrong ones through. Test 1, {{same_acc}} accepted: see the table. Test 2, 1,444 accepted: Parchi 27, confidence with repeats 34, vote 36, label question 50.</p>
 <p><b>Where others do better.</b> Wrong with as many accepted as by Parchi: test 1 ({{all_acc_n}}): vote {{vote_at}}, confidence with repeats {{repeat_at}}, Parchi {{all_wrong}}. Test 2 ({{t2_acc_n}}): label question {{at_label}}, confidence with repeats {{at_B4}}, Parchi {{at_ours}}, vote {{at_B3}}. On the public pages of test 2, each at its own limit: confidence with repeats {{pub2_B4_err}} wrong, vote {{pub2_B3_err}}, Parchi {{pub2_ours_err}}. <b>On public pages alone Parchi misses our 2% aim: {{pub1_ours_err}} and {{pub2_ours_err}}.</b> No difference at Parchi's number is clear: every 95% range (whole papers redrawn) includes zero.</p>
-<div class="cols" style="margin-top:8px"><div>
+<div class="cols" style="margin-top:4px"><div>
 <h3 style="margin-top:0">Test 1: damaged pages, before and with Parchi</h3>
 {{CONDITIONS}}
 <p style="margin-top:5px"><b>Test 1, whole papers with no person:</b> {{whole}} of {{whole_of}}; {{whole_blank}} if a right "not on the page" counts. <b>Time:</b> {{seconds}} seconds per paper.</p>
@@ -75,19 +75,19 @@ a{color:var(--accent)}.foot{border-top:1px solid var(--line);padding-top:6px;mar
 <ul><li><b>Hidden orders.</b> {{orders}}</li>
 <li><b>Saying "I don't know".</b> Patram said it for {{abstained}} test questions, rightly for {{abstain_right}}. {{unanswerable}} had no answer on the page.</li></ul>
 </div></div>
-<div class="flow" style="margin-top:8px">
+<div class="flow" style="margin-top:4px">
 <h2>4. What failed</h2>
 <p><b>The label question.</b> We also asked which label is next to the answer; another field's label sent the value to a person. It came with a tax number check and a limit per kind of paper.</p>
 <ul><li><b>Practice papers: better.</b> {{cal_same_label}} wrong against {{cal_same_parchi}} for Patram's confidence alone, at the same {{cal_same_acc}} accepted.</li>
 <li><b>Test 1: worse.</b> {{same_label}} wrong against {{same_parchi}}, at the same {{same_acc}} accepted, on page layouts it had not seen.</li>
 <li><b>Why.</b> {{held}}. The looser limit that came with it let misread digits through.</li></ul>
 <p>We dropped it after seeing test 1. That test cannot confirm the change, so we ran test&nbsp;2.</p>
-<p><b>A second open model.</b> Tried after both tests were scored: Qwen3-VL-8B agrees or not with Patram's value, by a rule fixed on practice papers. Of {{chk_new_n}} accepted, {{chk_new_wrong}} wrong against {{chk_same_wrong}} for Patram's confidence alone: {{chk_fewer_pct}} fewer. The bar we had set was 30%, so it is not shipped.</p>
+<p><b>A second open model.</b> Tried after both tests were scored: Qwen3-VL-8B agrees or not with Patram's value, by a rule fixed on practice papers. Both tests together: {{chk_new_wrong}} of {{chk_new_n}} wrong against {{chk_same_wrong}} for Patram's confidence alone, {{chk_fewer_pct}} fewer. Our bar was 30% fewer, or 5 points more accepted with no larger share wrong. Not shipped.</p>
 <p>Not new: self-checking (Weng et al. 2022, arXiv 2212.09561; N. Kumar 2026, 2606.24420) and the least sure piece (Srivastava and Casas Hernandez 2026, 2611.30119).</p>
 <h3>Where Parchi still lets errors through</h3>
 <ul><li><b>Sure and wrong</b> (test 1): invoice {{case_miss_gold}} (letter O) was read as {{case_miss_value}}. {{case_miss_sure}} sure, accepted.</li>
 <li><b>Value of another field</b> (practice): no invoice number is printed. Patram gave the PO number, {{ex_missing_sure}} sure.</li>
-<li><b>Weakest sets:</b> {{worst}}. Four of the CORD seven read 88.000 as printed; the answer file has 88,000. Counted as wrong.</li>
+<li><b>Weakest sets:</b> {{worst}}. In four of the CORD seven Patram copied a printed dot (such as 88.000); the answer file has a comma (88,000).</li>
 <li><b>Synthetic papers</b> show what breaks, not how often.</li></ul>
 <h3>Order of events, 28 December, UTC</h3>
 <table class="t">{{EVENTS}}</table>

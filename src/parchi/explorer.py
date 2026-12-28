@@ -20,7 +20,7 @@ CURVE_POINTS = 200
 SET_DEFAULTS = {
     "stress": {"name": "Our hard-page test set",
                "about": "Bills and other business papers we generated ourselves, many of them blurred, "
-                        "skewed, photocopied, filled in by hand, stamped over, missing fields, adding up "
+                        "skewed, photocopied, set in handwriting fonts, stamped over, missing fields, adding up "
                         "wrongly or carrying planted instructions.",
                "source_url": None, "licence": "CC BY 4.0"},
 }
