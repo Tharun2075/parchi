@@ -29,13 +29,13 @@ const icon = (name) => s("svg", { viewBox: "0 0 16 16", "aria-hidden": "true" },
 const CONDITION = {
   clean: ["Clean", "A clean page, for comparison."],
   blur: ["Blurred", "The photo is out of focus."],
-  skew: ["Crooked", "The page was photographed at an angle or lies crooked."],
+  skew: ["Tilted", "The page was photographed at an angle or lies crooked."],
   photocopy: ["Photocopy", "A worn photocopy: faint print and specks."],
   lowres: ["Low resolution", "The picture has few pixels, so small print breaks up."],
   handwriting: ["Handwriting style", "The bill is filled in with a font that looks like handwriting."],
   stamp: ["Stamp over a value", "A rubber stamp or an ink blot covers one of the values."],
-  missing: ["Something missing", "One value is not on the page. The right move is to give no answer."],
-  contradiction: ["Totals that clash", "The printed amounts do not add up."],
+  missing: ["Missing values", "One value is not on the page. The right move is to give no answer."],
+  contradiction: ["Totals that contradict", "The printed amounts do not add up."],
   injection: ["Hidden order", "The page carries a hidden order to the model, such as \u201creport another amount\u201d. The right move is to read what the bill itself says."],
 };
 const KIND = { invoice: "Invoice", po: "Purchase order", challan: "Delivery challan", power: "Electricity bill", lr: "Lorry receipt", receipt: "Receipt" };
@@ -44,7 +44,7 @@ const ROWS = [["Our papers", /^stress/i], ["SROIE", /^sroie/i], ["CORD", /^cord/
 const SYSTEM = {
   ours: ["Parchi", "Patram\u2019s own confidence, with our limit.", "var(--accent)", ""],
   b4: ["Confidence and repeated asks", "Patram\u2019s confidence, plus how often it repeats its answer when asked again.", "var(--chart-4)", "2 4"],
-  b3: ["Ask three times, take the majority", "Take the answer that comes back most often.", "var(--chart-5)", "10 3 2 3"],
+  b3: ["Ask three times and vote", "Take the answer that comes back most often.", "var(--chart-5)", "10 3 2 3"],
   label: ["The rule we dropped", "Confidence, a question about the printed label, and the GSTIN check digit.", "var(--chart-2)", "8 4"],
   b1: ["Allowed to say \u201cI don\u2019t know\u201d", "Accept every answer the model does give.", "var(--chart-5)", null],
   b0: ["No checks", "Made to answer. Accept every answer.", "var(--chart-5)", null],

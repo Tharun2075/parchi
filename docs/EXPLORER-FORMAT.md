@@ -63,7 +63,7 @@ Any key marked *optional* may be left out or `null`: the page then says "not mea
         }
       ],
 
-      // the table "Accept more, or be wrong less?": label, b3 (ask three times, take the majority) and b4 (confidence and repeated asks) at the SAME number of accepted answers as ours. Set ids start with stress, sroie, cord, realdoc.
+      // the table "Accept more, or be wrong less?": label, b3 (ask three times and vote) and b4 (confidence and repeated asks) at the SAME number of accepted answers as ours. Set ids start with stress, sroie, cord, realdoc.
       "equal_acceptance": {"ours": {"accepted": 0, "wrong": 0}, "label": {"accepted": 0, "wrong": 0}, "b3": {}, "b4": {},
                            "label_minus_ours_wrong_ci95": [0, 0]},    // the same for b3 and b4
 
