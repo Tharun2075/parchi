@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parchi live demo</title><link rel="icon" href="data:,">
+<style>:root{--bg:#faf6ee;--ink:#1c1517;--accent:#7d1a3a;color-scheme:light dark}@media(prefers-color-scheme:dark){:root{--bg:#171113;--ink:#f5eee8;--accent:#f2a9bd}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.125rem/1.55 system-ui,sans-serif}main{max-width:38rem;margin:0 auto;padding:4rem 1.25rem}h1{font-size:1.75rem;line-height:1.15;margin:0 0 1rem}a{color:var(--accent);font-weight:700}</style></head>
+<body><main><h1>Parchi live demo</h1><p id="t" role="status">Checking that Patram is awake...</p><p><a href="./">See the recorded papers and results</a></p></main>
+<script>const D="https://parchi.thatched.ai/";
+fetch(D+"api/ready",{signal:AbortSignal.timeout(8000)}).then(r=>r.json()).then(j=>{if(!j.ready)throw 0;location.replace(D)}).catch(()=>{document.querySelector("#t").textContent="The computer that runs Patram is off right now. The recorded papers show the same screens with real Patram answers."})</script></body></html>

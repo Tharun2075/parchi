@@ -412,7 +412,7 @@ That is why there is a test 2, on fresh pages, with rule and limit untouched. Th
 {CHECKER_END}
 The rule, every reply and the counts are in `results/second-model` and `runs-checker`; `python bench/recount_second.py` counts them again in a second.
 
-[Page]({PAGE}) · {"" if self.raw("links", "video") in (NOTHING, None) else "[Film](" + self.raw("links", "video") + ") · "}[Two-page write-up]({link('writeup', 'docs/writeup/parchi-writeup.pdf')}) · {"" if self.raw("links", "slides") in (NOTHING, None) else "[Slides](" + self.raw("links", "slides") + ") · "}[Notebook]({link('notebook', 'notebooks/try_your_own.ipynb')})""")
+[Page]({PAGE}) · {"" if self.raw("links", "video") in (NOTHING, None) else "[Film](" + self.raw("links", "video") + ") · "}[Two-page write-up]({link('writeup', 'docs/writeup/parchi-writeup.pdf')}) · {"" if self.raw("links", "slides") in (NOTHING, None) else "[Slides](" + self.raw("links", "slides") + ") · "}[Live demo]({PAGE}live.html) · [Notebook]({link('notebook', 'notebooks/try_your_own.ipynb')})""")
 
     # ---- accepted against wrong, both tests, public pages apart: README, page and write-up share this drawing
     def panel(self, public, W, H, px, L, col):
