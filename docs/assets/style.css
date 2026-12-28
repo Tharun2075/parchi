@@ -102,6 +102,8 @@ button{cursor:pointer}
 .lead{margin-top:.8rem;font-size:1.125rem;max-width:42rem}
 .headline{margin-top:.8rem;max-width:42rem;padding-left:.9rem;border-left:3px solid var(--accent)}
 .headline b{white-space:nowrap}
+.headline .test{display:block}
+.headline .test+.test{margin-top:.6rem}
 .key{margin:0 0 1.25rem;display:grid;gap:.65rem 1.5rem}
 .key div{display:grid;grid-template-columns:7.4rem 1fr;gap:.9rem;align-items:center}
 .key dt{display:flex}.key dd{margin:0;line-height:1.35}
@@ -127,7 +129,7 @@ section{padding-block:clamp(2rem,5vw,3.75rem)}
 .go a{padding-block:.35rem;font-weight:700}
 @media(min-width:62rem){
   .hero.two{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr}
-  .two .show{grid-column:2;grid-row:1/span 2;width:clamp(27rem,40vw,34rem)}
+  .two .show{grid-column:2;grid-row:1/span 2;align-self:start;width:clamp(27rem,40vw,34rem)}
   .show-page{max-height:max(13rem,calc(100vh - 31rem))}
   .two .say{padding-top:clamp(.5rem,7vh,5rem)}
   .two h1{font-size:clamp(2.6rem,1.2rem + 2.6vw,3.6rem)}

@@ -748,10 +748,10 @@ function drawHeadline() {
   if (!done.length) return;
   fill($("headline"), data.sample ? "Sample numbers: " : "", done.reverse().map(([name, x], i) => {
     const me = x.systems.ours, b0 = x.systems.b0;
-    return [i ? " " : "", (x.name || name) + ", " + plural(x.n_docs, "document", "documents") + ": Parchi accepted ", h("b", null, fmt(me.accepted) + " values"), " and ", h("b", null, fmt(me.wrong) + (me.wrong === 1 ? " is wrong" : " are wrong")), pct(me.wrong, me.accepted) ? " (" + pct(me.wrong, me.accepted) + ")." : ".",
+    return h("span", { class: "test" }, i ? " " : "", (x.name || name) + ", " + plural(x.n_docs, "document", "documents") + ": Parchi accepted ", h("b", null, fmt(me.accepted) + " values"), " and ", h("b", null, fmt(me.wrong) + (me.wrong === 1 ? " is wrong" : " are wrong")), pct(me.wrong, me.accepted) ? " (" + pct(me.wrong, me.accepted) + ")." : ".",
       x.public && x.public.ours && x.public.ours.accepted ? [" On the public pages alone: ", h("b", null, fmt(x.public.ours.wrong) + " of " + fmt(x.public.ours.accepted)), " (" + pct(x.public.ours.wrong, x.public.ours.accepted) + ")."] : null,
       b0 && b0.accepted ? [" With no checks, ", h("b", null, fmt(b0.wrong) + " of " + fmt(b0.accepted)), " are wrong", i ? "." : ", and nothing on screen says which."] : null,
-      x.systems.b1 && x.systems.b1.accepted ? [" When Patram may say \u201cnot there\u201d, with no limit: ", h("b", null, fmt(x.systems.b1.wrong) + " of " + fmt(x.systems.b1.accepted)), "."] : null];
+      x.systems.b1 && x.systems.b1.accepted ? [" When Patram may say \u201cnot there\u201d, with no limit: ", h("b", null, fmt(x.systems.b1.wrong) + " of " + fmt(x.systems.b1.accepted)), "."] : null);
   }));
   $("headline").hidden = false;
 }
