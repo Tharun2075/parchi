@@ -36,7 +36,7 @@
   <button id="theme" type="button" class="ghost">Dark</button>
 </header>
 
-<p id="sample" class="sample" hidden><strong>Sample data.</strong> Every value and number on this page is made up to test the layout. None of it is a result.</p>
+<p id="sample" class="sample" hidden><strong>Sample numbers, not test results.</strong> They are here only to check the layout of this page.</p>
 
 <main id="top">
   <section class="hero wrap">
@@ -47,6 +47,7 @@
     <figure id="show" class="show" hidden></figure>
     <div class="more">
       <p id="headline" class="headline" hidden></p>
+      <p id="gain-top" class="headline" hidden></p>
       <p class="go"><a href="#bill">Look through the papers</a><a href="#results">See the results</a></p>
     </div>
   </section>
@@ -54,7 +55,7 @@
   <section id="how" class="wrap" aria-labelledby="how-h">
     <h2 id="how-h">When does a value go to a person?</h2>
     <ol class="rules">
-      <li><h3>Patram was not sure</h3><p>Patram gives a certainty for the characters it writes. Below a fixed limit, a person looks.</p></li>
+      <li><h3>Patram was not sure</h3><p>Patram gives a certainty for the characters it writes. There is one limit per kind of paper: one for business papers, one for all other papers. When Patram is less sure than that limit, a person looks.</p></li>
       <li><h3>Asked backwards, it names another field</h3><p>Parchi asks: &ldquo;What label is printed for this value?&rdquo; If Patram says PO NUMBER for an invoice number, a person looks. Asked on invoices, delivery challans, lorry receipts, purchase orders and electricity bills.</p></li>
       <!-- check 3: to remove it, set policy.format_check to false in data/explorer.json -->
       <li class="fmt-on"><h3>The value breaks its own format</h3><p>A GSTIN, the tax number, ends in a check digit worked out from the rest. If it does not fit, a person looks. This needs no extra question to Patram.</p></li>
@@ -63,7 +64,7 @@
     <dl class="key">
       <div><dt><span class="stamp accept"></span></dt><dd>Passed the checks. It can be entered.</dd></div>
       <div><dt><span class="stamp review"></span></dt><dd>A person looks first, and sees why.</dd></div>
-      <div><dt><span class="stamp abstain"></span></dt><dd>No answer given: Patram said it does not know.</dd></div>
+      <div><dt><span class="stamp abstain"></span></dt><dd>No answer given: Patram says the value is not on the page or cannot be read.</dd></div>
     </dl>
   </section>
 
@@ -79,15 +80,18 @@
 
   <section id="results" class="wrap" aria-labelledby="results-h">
     <h2 id="results-h">Accept more, or be wrong less?</h2>
+    <p class="tag sample-tag" hidden>Sample numbers, not test results</p>
     <p class="intro">Every checker faces this choice. A fair comparison lets both sides accept the same number of answers and counts the wrong ones among them.</p>
     <div id="row"></div>
     <h3>Move the limit yourself</h3>
-    <p class="intro">A looser limit accepts more answers, and more wrong ones may slip in. The other lines are simpler ways to use the same model on the same questions.</p>
+    <p class="intro">There is one limit per kind of paper, and the slider moves them all together. Looser limits accept more answers, and more wrong ones may slip in. The other lines are simpler ways to use the same model on the same questions.</p>
     <div id="tradeoff"></div>
   </section>
 
   <section id="wrong" class="wrap" aria-labelledby="wrong-h">
     <h2 id="wrong-h">Where it goes wrong</h2>
+    <p class="tag sample-tag" hidden>Sample numbers, not test results</p>
+    <div id="cost"></div>
     <div id="groups"></div>
     <div id="conditions"></div>
     <div id="mistakes"></div>
@@ -104,7 +108,7 @@
       </div>
       <div>
         <h3>On your own computer</h3>
-        <p>You need a GPU that runs the model. In the code folder, these two lines open a page at localhost:7860 where you drop in a document.</p>
+        <p>You need a GPU. First start a vLLM server with Patram 1.5 7B on port 8000 (the command is in the README). Then, in the code folder, these two lines open a page at localhost:7860 where you drop in a document.</p>
         <pre><code>pip install -e .
 parchi serve --server http://localhost:8000</code></pre>
       </div>

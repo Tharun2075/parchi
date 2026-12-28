@@ -21,7 +21,15 @@ Times are UTC on 28 December 2026. Written as the work went along.
 - Known at the freeze, at equal numbers accepted on calibration (70/80/90 %): Parchi lets 6/9/28 wrong answers through, Patram's own confidence 7/16/32. The whole gain is on our own generated business papers; on SROIE and CORD receipts there is no gain at any share. These figures come from the pages the limits were set on, so they flatter Parchi; the test decides.
 - Written before any test reply was opened. The results file will also show, whatever they say: (1) "Patram's own confidence + GSTIN check, no label question", on calibration and test, so that what the check digit catches (15 wrong, 0 right on calibration) is not credited to the label question; and the same with neither check; (2) right answers without any check per page condition, next to clean pages, with counts; (3) on papers with a hidden order, how many answers followed it and how many of those were accepted; (4) wrong answers at an equal number accepted, for all sets together and for business papers alone, with every place named where Parchi has no gain. None of these changes the frozen rule.
 
-## Code changed after the freeze, before any test reply was opened
-Three safety fixes, none of them a change of method: a label question the server could not answer now sends the value to
-review instead of counting as a pass; PDF pages are drawn one at a time; only common picture formats are opened. Run on
-all 226 calibration pages, the code before and after gives the same frozen method and the same calibration table.
+## Changes after the freeze
+The method was frozen at 11:56 UTC on 28 December 2026 (calibration pages sealed 11:56:32, method 11:56:42). One fix to
+the code that decides came after it, at 12:10 UTC, in its own commit. No test reply had been read and no test score
+computed by then; the test pages were still being recorded, and the recording program shows only counts.
+
+- **What was wrong:** when the server could not answer the label question, the value was treated as if the check had
+  passed. A failed check now sends the value to review.
+- **How it was found:** an automatic code review of the freeze commit. It did not come from any result.
+- **Does it change a number?** On calibration no: 0 of 1660 label questions failed there, and the code before and after gives the
+  same method and the same table on all 226 pages. For the test both versions are run on the same recorded replies.
+- **Seal times:** 11:56:32 is the seal in use. That comparison wrote a second one at 12:12:39 with the same 226 pages; it was undone.
+- In the same commit, for people who run the tool: PDF pages are drawn one at a time, and only common picture formats open.

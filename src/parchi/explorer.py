@@ -175,6 +175,9 @@ def build(docs: list, methods: dict, report: dict, config: dict, pages: dict, si
             entry["by_condition"].append({"id": condition, "n": len(ours),
                                           "n_docs": len({r["doc"] for r in ours}),
                                           "ours": _counts(ours), "b0": _counts(plain)})
+        if name == "stress":
+            entry["page_conditions"] = report.get("page_conditions")
+            entry["hidden_orders"] = report.get("hidden_orders")
         sets.append(entry)
 
         if list_docs:
@@ -195,7 +198,8 @@ def build(docs: list, methods: dict, report: dict, config: dict, pages: dict, si
             "policy": {"format_check": config["rules"] != "none", "threshold": config["threshold"],
                        "limits": config.get("limits", {}), "target_error": config["target_error"],
                        "calib": {"n": c.get("pool"), "accepted": c.get("accepted"), "wrong": c.get("wrong"),
-                                 "upper95": c.get("upper95"), "bound_met": c.get("bound_met")}},
+                                 "upper95": c.get("upper95"), "bound_met": c.get("bound_met"),
+                                 "by_kind": c.get("by_kind", {})}},
             "sets": sets, "docs": listed, "examples": examples}
 
 
