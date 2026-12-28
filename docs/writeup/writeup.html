@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Parchi: the clerk checks only the doubtful values</title>
+<meta name="author" content="Dr. Tharun Reddy Kandukuri"><style>/*FONTS*/
+:root{--bg:#faf6ee;--surface:#fffefa;--ink:#1c1517;--muted:#655a5d;--line:#e0d6c8;--accent:#7d1a3a;--tint:#f3e3e4;--highlight:#0f5e63;--success:#1f6b3a;--warn:#8a5200;--error:#b3201f}
+@page{size:210mm 297mm;margin:0}*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact}body{font:400 12.75px/1.33 Atkinson,Rupee,sans-serif;color:var(--ink);background:var(--bg)}
+.page{width:210mm;height:297mm;padding:8mm 12mm 7mm;overflow:hidden;position:relative;break-after:page;background:var(--bg)}.page:last-child{break-after:auto}
+header{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--accent);padding-bottom:9px}
+header img{height:46px;border-radius:7px}h1{font:800 27px/1 Bricolage,sans-serif;color:var(--accent);letter-spacing:-.01em}
+.tag{font:700 15.5px/1.25 Bricolage,sans-serif;margin-top:3px}.who{margin-left:auto;text-align:right;color:var(--muted);line-height:1.35}
+h2{font:700 17px/1.15 Bricolage,sans-serif;color:var(--accent);margin:0 0 5px}h3{font:700 13.6px/1.25 Bricolage,sans-serif;color:var(--highlight);margin:8px 0 2px}
+p{margin:0 0 5px}ul{padding-left:15px;margin:0 0 6px}li{margin-bottom:3px}b{font-weight:700}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px}
+.kpi{display:grid;grid-template-columns:1.35fr 1fr 1fr;margin-top:9px;border-bottom:1px solid var(--line);padding-bottom:9px}
+.kpi div{padding-left:14px;border-left:3px solid var(--highlight);margin-right:12px}.kpi b{display:block;font:800 23px/1.1 Bricolage,sans-serif;color:var(--accent)}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:3px 6px 3px 0;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:700;line-height:1.2;vertical-align:bottom}.n td:nth-child(n+2),.n th:nth-child(n+2){text-align:right}.n tr.h2 th{text-align:right}.n th.mid{border-bottom:0;padding-bottom:0}.n td{white-space:nowrap}.n tr.all td,.n tr.r8 td{background:var(--tint);font-weight:700}.n td:first-child{padding-left:5px}
+figure{margin:2px 0 7px;border:1px solid var(--line);background:var(--surface);border-radius:5px;overflow:hidden}figure img{display:block;width:100%}figcaption{padding:6px 9px}
+.qa{display:grid;grid-template-columns:auto 1fr;gap:1px 10px}.qa span{color:var(--muted)}.bad{color:var(--error);font-weight:700}
+em{font-style:normal;font-weight:700;color:var(--error)}code{font:400 12.7px/1.3 Mono,monospace}.legend{display:flex;flex-wrap:wrap;gap:0 14px}.legend span{display:flex;align-items:center;gap:6px}
+.st{font-weight:700}.st.a{color:var(--success)}.st.r{color:var(--warn)}.st.x{color:var(--muted)}svg{display:block;font-family:Atkinson,sans-serif}.legend svg{display:inline}
+.flow{column-count:2;column-gap:20px;margin-top:9px}.flow figure,.flow tr,.flow li,.keep{break-inside:avoid}.flow h2,.flow h3{break-after:avoid}.nw{white-space:nowrap}
+.foot{border-top:1px solid var(--line);padding-top:6px;margin-top:8px;color:var(--muted)}.foot p{margin-bottom:3px}
+.n td:nth-child(5),.n tr.h2 th:nth-child(4){padding-right:12px}
+</style></head><body>
+<section class="page">
+<header><img src="LOGO" alt=""><div><h1>Parchi</h1><div class="tag">The clerk checks only the doubtful values.</div></div>
+<div class="who">Patram Innovision Hackathon, Track 3: Zero silent errors<br>Dr. Tharun Reddy Kandukuri<br>tharun2075.github.io/parchi</div></header>
+<div class="kpi"><div><b>{{all_w_ours}} against {{all_w_b2}}</b>wrong values let through when Parchi and Patram's own confidence accept the same number ({{all_acc_n}})</div>
+<div><b>{{all_acc}}</b>of answers accepted, on {{all_n}} test questions from {{all_docs}} papers</div>
+<div><b>{{all_err}}</b>of the accepted answers were wrong (95% range {{all_err_ci}})</div></div>
+<div class="flow">
+<h2>1. Problem</h2>
+<p>A clerk at a small accounts office enters values from bills, lorry receipts and electricity bills. Patram 1.5 7B, BharatGen's document reading model, can read those values. Some of them come back wrong, and nothing shows which. That is a silent error: it goes into the books, and someone pays a wrong amount or books a bill twice.</p>
+<p>A real reply on one of our calibration papers: we made this invoice without a number, then asked for it. Patram was told it may say "I don't know".</p>
+<figure><img src="img/missing-tight.jpg" alt="Part of the invoice"><figcaption><div class="qa"><span>Asked</span><div>What is the invoice number?</div>
+<span>Patram's answer</span><div class="bad">{{ex_missing_answer}}</div><span>Its own certainty</span><div>{{ex_missing_sure}} (its least certain token)</div>
+<span>Truth</span><div>No invoice number is printed. This is the purchase order number.</div></div></figcaption></figure>
+<p>Its own confidence gave no warning. With Parchi, the clerk checks only the doubtful values.</p>
+<h2 style="margin-top:10px">2. Approach</h2>
+<p>Parchi (a slip of paper) gives every answer a status:</p>
+<ul><li><span class="st a">Accept.</span> Patram was sure, and the label raised no doubt.</li>
+<li><span class="st r">Review.</span> A person looks first, and sees why.</li>
+<li><span class="st x">Abstain.</span> The value is missing or cannot be read.</li></ul>
+<p>Patram is used as it is, with no training and no second model. Parchi takes two things from it: how certain it was of its answer, and its reply to one backward question.</p>
+<h3>One more question: ask backwards</h3>
+<p>Parchi hands Patram's answer back and asks: "On this page, what label or heading is printed for the value {{ex_missing_answer}}?" For the invoice above it replied <b>{{ex_missing_label}}</b>. That is the label of another field, so the answer goes to a person. "Not printed" does not count as doubt.</p>
+<p>Parchi asks this only on business papers: invoices, delivery challans, lorry receipts, purchase orders and electricity bills. On shop receipts and free questions Patram's own certainty decides alone. The usual names of each field are in a fixed list, written after we had seen wrong answers but before any backward reply.</p>
+<h3>Decision</h3>
+<p>{{decision}} {{repeat_line}} It abstains when {{abstain_rule}}. {{rules}}</p>
+<h3>What we tried and what we kept</h3>
+<p>We tried seven things that Patram can do as a check, and kept one. Each row is Patram's certainty plus one check, on our synthetic calibration papers, not the test: {{tried_answers}} answers, {{tried_wrong}} of them wrong, {{tried_accepted}} accepted.</p>
+<table class="n keep" style="margin-bottom:5px"><tr><th>Check</th><th>Extra calls per answer</th><th>Wrong let through</th></tr>{{TRIED}}</table>
+<p>{{tried_note}} Rows 3 to 9 use a sample of the right answers.</p>
+<h3>Limit, freeze, test</h3>
+<p>We picked this simple rule after seeing the calibration scores. Then we froze it and scored the test once. The limit comes from {{cal_docs}} separate calibration papers ({{cal_rows}} questions). There Parchi accepts {{cal_accepted}} answers, {{cal_wrong}} of them wrong; the 95% upper bound is {{cal_upper}}, our aim {{target}}. {{bound}} In our stress set, calibration and test papers share no template.</p>
+<h3>Prior work</h3>
+<p>Asking backwards is not new. Weng et al. [1] put the answer to a text problem back in, hide a given fact and see if the model finds it. ExtractConf [2] scores fields read by GPT-4o with a second call that lists the page, and signals from a text recognition engine. Parchi asks for the printed label of its own answer and needs only Patram.</p>
+<div class="foot keep"><p>[1] Weng et al., Large Language Models are Better Reasoners with Self-Verification, arXiv 2212.09561, 2022.</p>
+<p>[2] N. Kumar, Beyond Logprobs: A Multi-Signal Confidence Engine for LLM-Based Document Field Extraction, arXiv 2606.24420, 2026.</p></div>
+</div></section>
+<section class="page">
+<h2>3. Results</h2>
+<p><b>Papers.</b> Public sets: SROIE (scanned shop receipts), CORD v2 (photographed Indonesian shop receipts) and RealDoc-Bench (finance, insurance and other business pages). Our stress papers are synthetic, made by us and hard on purpose: five kinds of Indian business paper, ten conditions such as a bad photocopy, a missing value or an order hidden in the margin. <b>Fair test.</b> The accept limit was set on calibration papers only. RealDoc-Bench had none, so the limit was carried over. The method was frozen ({{frozen_at}}) and the test was scored once. An answer is right only if it matches exactly after spaces, commas and date styles are evened out. Ranges are 95% and redraw whole papers.</p>
+<table class="n"><tr><th rowspan="2">Test papers</th><th colspan="4" class="mid">Wrong, at the same number accepted</th><th rowspan="2">Accepted</th><th rowspan="2">Wrong among accepted (95% range)</th><th rowspan="2">Questions (papers)</th></tr><tr class="h2"><th>Number</th><th>Own confidence</th><th>+ repeated asks</th><th>Parchi</th></tr>{{ROWS}}</table>
+<div class="cols" style="margin-top:9px"><div>
+<h3 style="margin-top:0">Accept more, or be wrong less?</h3><p style="margin-bottom:2px">Share wrong among accepted. Low and far right is best.</p>{{CHART}}
+</div><div>
+<p>{{verdict}} {{aim}}</p>
+<ul><li><b>No checks at all:</b> {{b0_err}} of Patram's answers are wrong.</li>
+<li><b>At 2% wrong:</b> Parchi could accept {{at_target_ours}} of answers, Patram's own confidence {{at_target_b2}}.</li>
+{{free_line}}<li><b>Whole papers right and accepted:</b> {{perfect_ours}} against {{perfect_b2}}, of {{perfect_of}}.</li>
+<li><b>Missing values:</b> of {{unanswerable}} questions with no answer on the page, Parchi left {{abstain_right}} blank.</li>
+<li><b>The label question:</b> with it, Parchi accepts {{with_acc}} with {{with_err}} wrong among them; without it, {{without_acc}} and {{without_err}}.</li>
+<li><b>Cost:</b> {{person}} of questions go to a person; {{calls}} calls and {{seconds}} seconds per paper.</li></ul>
+</div></div>
+<div class="flow" style="margin-top:8px">
+<h2>4. Failures</h2>
+<ul><li><b>Hardest papers:</b> {{worst}}.</li>
+<li><b>No better than a baseline:</b> {{losses_short}}</li>
+<li><b>Shop receipts:</b> in calibration the label question made things worse: {{receipt_label}} wrong let through instead of {{receipt_own}}, at 80% accepted ({{receipt_answers}} answers, {{receipt_wrong}} wrong). One amount is often printed under several labels. So Parchi does not ask it there, nor for the free questions of RealDoc-Bench: on the public sets it can bring no gain.</li>
+<li><b>Accepted but wrong:</b> {{fail_1}} {{fail_2}}</li>
+<li><b>Wrong row</b> (calibration): asked for the quantity in one row, {{ex_row_gold}} Kg, Patram gave the row above, {{ex_row_answer}}, at {{ex_row_sure}} certainty. The label, "{{ex_row_label}}", fits both.</li>
+<li><b>Misread digit</b> (calibration): {{ex_digit_answer}} for {{ex_digit_gold}}. The label, "{{ex_digit_label}}", fits.</li>
+<li><b>Right, but held back</b> (calibration): an SGST amount, because Patram named "{{ex_held_label}}".</li>
+<li><b>Synthetic is not real.</b> The stress papers show what breaks the reading, not how often that happens in an office.</li></ul>
+<h2>5. Next steps</h2>
+<ul><li><b>Real papers.</b> Test on an office's own papers, if it agrees, with private details removed.</li>
+<li><b>Find the row.</b> Ask which item stands on the same line as the value, so that a wrong row shows.</li>
+<li><b>A limit per kind of paper,</b> with more papers.</li></ul>
+<h3>Repeat it</h3>
+<p><code>pip install -e .</code> then <code>python evaluate.py <span style="white-space:nowrap">--replay</span></code> rebuilds the results from the recorded replies, with no graphics card.</p>
+<p>Code: {{link_repo}} (Apache-2.0). Video: {{link_video}}. CC BY 4.0: our papers, SROIE, CORD v2 and the RealDoc-Bench questions. RealDoc-Bench pages are fetched from their source, not passed on.</p>
+<div class="foot keep"><p>Patram is BharatGen's model. Parchi is a separate project.</p></div>
+</div></section></body></html>

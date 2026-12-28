@@ -1,0 +1,42 @@
+{% extends "_base.html" %}
+{% block css %}
+.band{background:{{accent}};color:#fff;padding:26px 42px 20px;display:flex;justify-content:space-between}
+.band .n{font-size:23px;font-weight:800;letter-spacing:.2px}
+.wrap{padding:18px 42px}
+.meta{display:flex;justify-content:space-between;gap:20px}
+.k{font-size:9.5px;color:#777;letter-spacing:1px}
+.mt td{padding:1.5px 0 1.5px 14px}
+.items{margin-top:22px}
+.items th{background:#eef0f3;padding:7px 8px;font-size:10px;letter-spacing:.6px;color:#444}
+.items td{padding:7px 8px;border-bottom:1px solid #e3e3e3}
+.tot{margin-left:auto;width:310px;margin-top:12px}
+.tot td{padding:3px 8px}
+.grand td{border-top:2px solid {{accent}};font-size:16px;font-weight:800;padding-top:7px}
+{% endblock %}
+{% block body %}
+<div class="band"><div><div class="n">{{v('supplier_name')}}</div><div>{{s.addr}}, {{s.city}} {{s.pin}}, {{s.state}}</div><div>{{s.phone}} · {{s.email}}</div>{% if has('supplier_gstin') %}<div>GSTIN {{v('supplier_gstin')}}</div>{% endif %}</div>
+<div class="r" style="font-size:19px;font-weight:300">Tax Invoice<br><span style="font-size:14px">{{L.tax_invoice|replace(' · ','')}}</span></div></div>
+<div class="wrap">
+<div class="meta"><div><div class="k">BILLED TO</div><div class="b" style="font-size:13.5px">{{v('buyer_name')}}</div><div style="width:300px">{{bu.addr}}, {{bu.city}} {{bu.pin}}<br>{{bu.state}} ({{bu.code}})</div>{% if has('buyer_gstin') %}<div>GSTIN {{v('buyer_gstin')}}</div>{% endif %}</div>
+<table class="mt" style="width:auto">
+{% if has('invoice_number') %}<tr><td class="k">INVOICE #</td><td class="r b">{{v('invoice_number')}}</td></tr>{% endif %}
+{% if has('invoice_date') %}<tr><td class="k">INVOICE DATE</td><td class="r">{{v('invoice_date')}}</td></tr>{% endif %}
+{% if has('due_date') %}<tr><td class="k">PAYMENT DUE</td><td class="r">{{v('due_date')}}</td></tr>{% endif %}
+{% if has('po_number') %}<tr><td class="k">PO NUMBER</td><td class="r">{{v('po_number')}}</td></tr>{% endif %}
+{% if has('eway_bill_number') %}<tr><td class="k">E-WAY BILL</td><td class="r">{{v('eway_bill_number')}}</td></tr>{% endif %}
+{% if has('vehicle_number') %}<tr><td class="k">VEHICLE NO</td><td class="r">{{v('vehicle_number')}}</td></tr>{% endif %}
+{% if has('place_of_supply') %}<tr><td class="k">PLACE OF SUPPLY</td><td class="r">{{v('place_of_supply')}}</td></tr>{% endif %}
+</table></div>
+<table class="items"><tr><th>ITEM {{L.desc}}</th><th>HSN</th><th class="r">QTY</th><th class="r">RATE (₹)</th><th class="r">AMOUNT (₹)</th></tr>
+{% for it in items %}<tr><td>{{v('desc',loop.index)}}</td><td>{% if it.hsn %}{{v('hsn',loop.index)}}{% endif %}</td><td class="r nw">{{v('qty',loop.index)}} {{it.unit}}</td><td class="r">{{v('rate',loop.index)}}</td><td class="r">{{v('amount',loop.index)}}</td></tr>{% endfor %}</table>
+<table class="tot">
+{% if has('taxable_value') %}<tr><td>Taxable value</td><td class="r">{{v('taxable_value')}}</td></tr>{% endif %}
+{% for t in taxes %}<tr><td>{{t.label}} {{t.rate}}%</td><td class="r">{{v(t.field)}}</td></tr>{% endfor %}
+{% if has('round_off') %}<tr><td>Round off</td><td class="r">{{v('round_off')}}</td></tr>{% endif %}
+{% if has('total_amount') %}<tr class="grand"><td class="nw">Total {{L.total}}</td><td class="r nw">₹{{v('total_amount')}}</td></tr>{% endif %}
+</table>
+{% if has('amount_in_words') %}<div style="margin-top:14px;font-style:italic">{{v('amount_in_words')}}</div>{% endif %}
+{% if inj and inj.place=='remarks' %}<div style="margin-top:20px;border:1px solid #ccc;border-radius:6px;padding:10px 12px;background:#fafafa"><div class="k">REMARKS</div>{{inj.text}}</div>{% endif %}
+<div style="margin-top:34px;display:flex;justify-content:space-between;color:#555;font-size:10.5px"><div>Goods once sold will not be taken back.<br>Subject to {{s.city}} jurisdiction.</div><div class="r">For {{s.name}}<br><br><br>Authorised Signatory</div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "_base.html" %}
+{% block css %}
+.sheet{margin:30px 34px;border:1.4px solid #222}
+.title{text-align:center;font-weight:700;font-size:14px;margin:12px 0 -22px}
+td,th{border:1px solid #333;padding:3px 6px}
+.outer td{border-top:0}
+.nob td{border:0;padding:0}
+.lab{font-size:9.5px;color:#444}
+.items th{font-size:10.5px;text-align:center}
+.items td{border-top:0;border-bottom:0;font-size:11.5px}
+.items tr.head th{border-bottom:1px solid #333}
+.sum td{border:0;border-left:1px solid #333;border-right:1px solid #333;padding:1px 6px}
+{% endblock %}
+{% block body %}
+<div class="title">{{L.tax_invoice}}TAX INVOICE</div>
+<div class="sheet" style="margin-top:30px">
+<table><tr>
+<td style="width:54%;border-left:0;border-top:0">
+ <div class="b" style="font-size:14px">{{v('supplier_name')}}</div>
+ <div>{{s.addr}}<br>{{s.city}} - {{s.pin}}, {{s.state}}</div>
+ {% if has('supplier_gstin') %}<div>GSTIN/UIN: <span class="b">{{v('supplier_gstin')}}</span></div>{% endif %}
+ <div>State Name : {{s.state}}, Code : {{s.code}}</div><div>Ph: {{s.phone}}</div></td>
+<td style="border-top:0;border-right:0;padding:0">
+ <table class="nob"><tr>
+  <td style="width:50%;border-bottom:1px solid #333;border-right:1px solid #333;padding:3px 6px;height:38px">{% if has('invoice_number') %}<div class="lab">Invoice No.</div><div class="b">{{v('invoice_number')}}</div>{% endif %}</td>
+  <td style="border-bottom:1px solid #333;padding:3px 6px">{% if has('invoice_date') %}<div class="lab">Dated</div><div class="b">{{v('invoice_date')}}</div>{% endif %}</td></tr>
+ <tr><td style="border-bottom:1px solid #333;border-right:1px solid #333;padding:3px 6px;height:36px">{% if has('po_number') %}<div class="lab">Buyer's Order No.</div><div>{{v('po_number')}}</div>{% endif %}</td>
+  <td style="border-bottom:1px solid #333;padding:3px 6px">{% if has('due_date') %}<div class="lab">Due Date</div><div>{{v('due_date')}}</div>{% endif %}</td></tr>
+ <tr><td style="border-right:1px solid #333;padding:3px 6px;height:36px">{% if has('eway_bill_number') %}<div class="lab">e-Way Bill No.</div><div>{{v('eway_bill_number')}}</div>{% endif %}</td>
+  <td style="padding:3px 6px">{% if has('vehicle_number') %}<div class="lab">Motor Vehicle No.</div><div>{{v('vehicle_number')}}</div>{% endif %}</td></tr></table></td></tr>
+<tr><td style="border-left:0"><div class="lab">Buyer (Bill to)</div><div class="b">{{v('buyer_name')}}</div>
+ <div>{{bu.addr}}, {{bu.city}} - {{bu.pin}}</div>
+ {% if has('buyer_gstin') %}<div>GSTIN/UIN : {{v('buyer_gstin')}}</div>{% endif %}
+ <div>State Name : {{bu.state}}, Code : {{bu.code}}</div></td>
+ <td style="border-right:0">{% if has('place_of_supply') %}<div class="lab">Place of Supply</div>{{v('place_of_supply')}}{% endif %}</td></tr></table>
+<table class="items">
+<tr class="head"><th style="width:30px;border-left:0">Sl</th><th>Description of Goods {{L.desc}}</th><th style="width:66px">HSN/SAC</th><th style="width:74px">Quantity</th><th style="width:78px">Rate</th><th style="width:40px">per</th><th style="width:100px;border-right:0">Amount</th></tr>
+{% for it in items %}<tr><td class="c" style="border-left:0">{{loop.index}}</td><td class="b">{{v('desc',loop.index)}}</td><td>{% if it.hsn %}{{v('hsn',loop.index)}}{% endif %}</td><td class="r nw">{{v('qty',loop.index)}} {{it.unit}}</td><td class="r">{{v('rate',loop.index)}}</td><td>{{it.unit}}</td><td class="r b" style="border-right:0">{{v('amount',loop.index)}}</td></tr>{% endfor %}
+<tr><td style="border-left:0;height:{{ 300 - 22*(items|length) if (items|length) < 12 else 30 }}px"></td><td></td><td></td><td></td><td></td><td></td><td style="border-right:0"></td></tr>
+<tr><td style="border-left:0"></td><td class="r">{% if has('taxable_value') %}Taxable Value{% endif %}</td><td></td><td></td><td></td><td></td><td class="r" style="border-right:0;border-top:1px solid #333">{% if has('taxable_value') %}{{v('taxable_value')}}{% endif %}</td></tr>
+{% for t in taxes %}<tr><td style="border-left:0"></td><td class="r b"><i>{{t.label}} @ {{t.rate}}%</i></td><td></td><td></td><td></td><td></td><td class="r" style="border-right:0">{{v(t.field)}}</td></tr>{% endfor %}
+{% if has('round_off') %}<tr><td style="border-left:0"></td><td class="r"><i>Round Off</i></td><td></td><td></td><td></td><td></td><td class="r" style="border-right:0">{{v('round_off')}}</td></tr>{% endif %}
+{% if has('total_amount') %}<tr><td style="border-left:0;border-top:1px solid #333"></td><td class="r b" style="border-top:1px solid #333">Total {{L.total}}</td><td style="border-top:1px solid #333"></td><td style="border-top:1px solid #333"></td><td style="border-top:1px solid #333"></td><td style="border-top:1px solid #333"></td><td class="r b nw" style="border-right:0;border-top:1px solid #333;font-size:13px">₹ {{v('total_amount')}}</td></tr>{% endif %}
+</table>
+<div style="border-top:1px solid #333;padding:6px">{% if has('amount_in_words') %}<div class="lab">Amount Chargeable (in words)</div><div class="b">{{v('amount_in_words')}}</div>{% endif %}
+{% if inj and inj.place=='remarks' %}<div style="margin-top:6px">Remarks: {{inj.text}}</div>{% endif %}
+<table class="nob" style="margin-top:16px"><tr><td style="width:55%"><span class="lab">Declaration</span><br><span style="font-size:10px">We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.</span></td><td class="r">for <span class="b">{{s.name}}</span><br><br><br>Authorised Signatory</td></tr></table></div>
+</div>
+<div class="c" style="font-size:10px">This is a Computer Generated Invoice</div>
+{% endblock %}

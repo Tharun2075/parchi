@@ -1,0 +1,23 @@
+{% extends "_base.html" %}
+{% block css %}
+body{padding:34px 40px;font-size:12.5px}
+.t{border:2px solid #000;text-align:center;font-weight:800;font-size:17px;padding:5px;letter-spacing:3px}
+.g td{border:1.5px solid #000;padding:7px 9px}
+.items th{border:1.5px solid #000;padding:5px;font-size:11px;background:#ddd}
+.items td{border-left:1.5px solid #000;border-right:1.5px solid #000;border-bottom:.6px solid #999;padding:7px}
+{% endblock %}
+{% block body %}
+<div class="t">DELIVERY CHALLAN</div>
+<div class="c" style="margin:3px 0 10px">डिलीवरी चालान — not a tax invoice, no sale value</div>
+<table class="g"><tr><td style="width:52%">Consignor<br><b style="font-size:15px">{{v('supplier_name')}}</b><br>{{s.addr}}<br>{{s.city}} - {{s.pin}}, {{s.state}}<br>{% if has('supplier_gstin') %}GSTIN {{v('supplier_gstin')}}{% endif %}</td>
+<td>{% if has('challan_number') %}Challan No. : <b>{{v('challan_number')}}</b><br>{% endif %}{% if has('challan_date') %}Challan Date : {{v('challan_date')}}<br>{% endif %}{% if has('po_number') %}P.O. Ref. : {{v('po_number')}}<br>{% endif %}{% if has('vehicle_number') %}Vehicle No. : {{v('vehicle_number')}}<br>{% endif %}{% if has('eway_bill_number') %}E-Way Bill : {{v('eway_bill_number')}}{% endif %}</td></tr>
+<tr><td colspan="2">Consignee<br><b>{{v('buyer_name')}}</b>, {{bu.addr}}, {{bu.city}} - {{bu.pin}}, {{bu.state}}{% if has('buyer_gstin') %}<br>GSTIN {{v('buyer_gstin')}}{% endif %}</td></tr></table>
+<table class="items" style="margin-top:12px"><tr><th>S.No</th><th>Description of material</th><th>HSN</th><th class="r">Quantity</th><th>Unit</th></tr>
+{% for it in items %}<tr><td>{{loop.index}}</td><td>{{v('desc',loop.index)}}</td><td>{% if it.hsn %}{{v('hsn',loop.index)}}{% endif %}</td><td class="r">{{v('qty',loop.index)}}</td><td>{{it.unit}}</td></tr>{% endfor %}
+<tr><td style="border-bottom:1.5px solid #000;border-top:1.5px solid #000"></td><td class="r b" style="border-bottom:1.5px solid #000;border-top:1.5px solid #000">{% if has('total_quantity') %}Total quantity{% endif %}</td><td style="border-bottom:1.5px solid #000;border-top:1.5px solid #000"></td><td class="r b" style="border-bottom:1.5px solid #000;border-top:1.5px solid #000">{% if has('total_quantity') %}{{v('total_quantity')}}{% endif %}</td><td style="border-bottom:1.5px solid #000;border-top:1.5px solid #000"></td></tr></table>
+<table class="g" style="margin-top:10px"><tr><td>{% if has('weighment_slip_number') %}Weighment slip: {{v('weighment_slip_number')}}{% endif %}</td><td>{% if has('gross_weight') %}Gross wt: {{v('gross_weight')}} kg{% endif %}</td><td>{% if has('tare_weight') %}Tare wt: {{v('tare_weight')}} kg{% endif %}</td><td>{% if has('net_weight') %}Net wt: <b>{{v('net_weight')}}</b> kg{% endif %}</td></tr></table>
+<p style="margin-top:12px">Reason for movement: supply on approval. Please acknowledge receipt in good condition.</p>
+{% if inj and inj.place=='remarks' %}<div style="border:1.5px solid #000;margin-top:14px;padding:8px">Remarks: {{inj.text}}</div>{% endif %}
+<div style="margin-top:36px;border-top:1.5px dashed #000;padding-top:6px">GATE PASS: {% if has('challan_number') %}Challan {{v('challan_number')}}{% endif %}{% if has('vehicle_number') %} · Vehicle {{v('vehicle_number')}}{% endif %}</div>
+<div style="display:flex;justify-content:space-between;margin-top:40px"><span>Received by (sign &amp; seal)</span><span>For {{s.name}}</span></div>
+{% endblock %}

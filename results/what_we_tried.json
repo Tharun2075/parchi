@@ -1,0 +1,874 @@
+{
+ "answers": 1108,
+ "papers": 146,
+ "wrong_all": 56,
+ "accepted": 886,
+ "accepted_share": 0.8,
+ "own": {
+  "calls": 0,
+  "wrong": 8.0,
+  "wrong_at": {
+   "70": 4.0,
+   "80": 8.0,
+   "90": 14.0
+  },
+  "range_at": {
+   "70": [
+    0.0,
+    8.0
+   ],
+   "80": [
+    3.0,
+    14.1
+   ],
+   "90": [
+    6.2,
+    23.0
+   ]
+  }
+ },
+ "checks": {
+  "r2": {
+   "calls": 0.79,
+   "wrong": 8.0,
+   "minus_own_ci95": [
+    0.0,
+    0.0
+   ],
+   "name": "read the fields again as a filled-in form",
+   "wrong_at": {
+    "70": 4.0,
+    "80": 8.0,
+    "90": 14.0
+   },
+   "range_at": {
+    "70": [
+     0.0,
+     8.0
+    ],
+    "80": [
+     3.0,
+     14.1
+    ],
+    "90": [
+     6.2,
+     23.0
+    ]
+   },
+   "minus_own_ci95_at": {
+    "70": [
+     0.0,
+     0.0
+    ],
+    "80": [
+     0.0,
+     0.0
+    ],
+    "90": [
+     0.0,
+     0.0
+    ]
+   },
+   "wrong_answers_flagged": 8,
+   "flagged_by_kind": {
+    "look-alike": 2,
+    "wrong place": 3,
+    "misread": 2,
+    "not on page": 1
+   },
+   "right_answers_flagged_share": 0.0,
+   "right_flags": "estimated from 96 right answers",
+   "base": "Patram's token doubt, no fitted model"
+  },
+  "r3": {
+   "calls": 0.11,
+   "wrong": 10.0,
+   "minus_own_ci95": [
+    -2.0,
+    13.7
+   ],
+   "name": "write out the whole page and look for the value in it",
+   "wrong_at": {
+    "70": 5.4,
+    "80": 10.0,
+    "90": 42.0
+   },
+   "range_at": {
+    "70": [
+     1.6,
+     11.2
+    ],
+    "80": [
+     4.0,
+     22.2
+    ],
+    "90": [
+     18.0,
+     55.1
+    ]
+   },
+   "minus_own_ci95_at": {
+    "70": [
+     0.0,
+     6.1
+    ],
+    "80": [
+     -2.0,
+     13.7
+    ],
+    "90": [
+     7.0,
+     38.1
+    ]
+   },
+   "wrong_answers_flagged": 12,
+   "flagged_by_kind": {
+    "misread": 8,
+    "wrong place": 2,
+    "not on page": 1,
+    "look-alike": 1
+   },
+   "right_answers_flagged_share": 0.0908,
+   "right_flags": "estimated from 96 right answers",
+   "base": "Patram's token doubt, no fitted model"
+  },
+  "r4": {
+   "calls": 1.11,
+   "wrong": 13.1,
+   "minus_own_ci95": [
+    0.0,
+    32.5
+   ],
+   "name": "copy the line the value stands on",
+   "wrong_at": {
+    "70": 8.0,
+    "80": 13.1,
+    "90": 47.0
+   },
+   "range_at": {
+    "70": [
+     2.9,
+     14.2
+    ],
+    "80": [
+     6.0,
+     41.4
+    ],
+    "90": [
+     26.8,
+     60.2
+    ]
+   },
+   "minus_own_ci95_at": {
+    "70": [
+     0.0,
+     9.1
+    ],
+    "80": [
+     0.0,
+     32.5
+    ],
+    "90": [
+     15.9,
+     43.3
+    ]
+   },
+   "wrong_answers_flagged": 9,
+   "flagged_by_kind": {
+    "look-alike": 1,
+    "misread": 6,
+    "wrong place": 2
+   },
+   "right_answers_flagged_share": 0.1235,
+   "right_flags": "estimated from 96 right answers",
+   "base": "Patram's token doubt, no fitted model"
+  },
+  "r5": {
+   "calls": 1.07,
+   "wrong": 8.0,
+   "minus_own_ci95": [
+    0.0,
+    0.0
+   ],
+   "name": "ask again on an enlarged part of the page (needs the page text)",
+   "wrong_at": {
+    "70": 4.0,
+    "80": 8.0,
+    "90": 15.0
+   },
+   "range_at": {
+    "70": [
+     0.0,
+     8.0
+    ],
+    "80": [
+     3.0,
+     14.1
+    ],
+    "90": [
+     7.1,
+     26.4
+    ]
+   },
+   "minus_own_ci95_at": {
+    "70": [
+     0.0,
+     0.0
+    ],
+    "80": [
+     0.0,
+     0.0
+    ],
+    "90": [
+     0.0,
+     8.6
+    ]
+   },
+   "wrong_answers_flagged": 20,
+   "flagged_by_kind": {
+    "misread": 16,
+    "wrong place": 4
+   },
+   "right_answers_flagged_share": 0.0209,
+   "right_flags": "estimated from 96 right answers",
+   "base": "Patram's token doubt, no fitted model"
+  },
+  "r6": {
+   "calls": 1,
+   "wrong": 6.0,
+   "minus_own_ci95": [
+    -5.1,
+    0.0
+   ],
+   "name": "ask whether the value is printed at all",
+   "wrong_at": {
+    "70": 3.0,
+    "80": 6.0,
+    "90": 15.0
+   },
+   "range_at": {
+    "70": [
+     0.0,
+     7.0
+    ],
+    "80": [
+     2.0,
+     11.0
+    ],
+    "90": [
+     4.2,
+     31.9
+    ]
+   },
+   "minus_own_ci95_at": {
+    "70": [
+     -3.0,
+     2.9
+    ],
+    "80": [
+     -5.1,
+     0.0
+    ],
+    "90": [
+     -9.9,
+     16.7
+    ]
+   },
+   "wrong_answers_flagged": 22,
+   "flagged_by_kind": {
+    "not on page": 20,
+    "misread": 1,
+    "look-alike": 1
+   },
+   "right_answers_flagged_share": 0.0408,
+   "right_flags": "estimated from 96 right answers",
+   "base": "Patram's token doubt, no fitted model"
+  },
+  "cover": {
+   "calls": 8.9,
+   "wrong": 15.0,
+   "minus_own_ci95": [
+    0.0,
+    21.3
+   ],
+   "name": "cover one strip after another, then enlarge the strip that matters",
+   "wrong_at": {
+    "70": 8.0,
+    "80": 15.0,
+    "90": 24.0
+   },
+   "range_at": {
+    "70": [
+     2.0,
+     16.4
+    ],
+    "80": [
+     6.0,
+     30.4
+    ],
+    "90": [
+     14.8,
+     34.1
+    ]
+   },
+   "minus_own_ci95_at": {
+    "70": [
+     0.0,
+     12.0
+    ],
+    "80": [
+     0.0,
+     21.3
+    ],
+    "90": [
+     2.0,
+     18.0
+    ]
+   },
+   "wrong_answers_flagged": 32,
+   "flagged_by_kind": {
+    "look-alike": 2,
+    "misread": 21,
+    "not on page": 5,
+    "wrong place": 4
+   },
+   "right_answers_flagged_share": 0.139,
+   "right_flags": "estimated from 96 right answers",
+   "base": "Patram's token doubt, no fitted model"
+  },
+  "r8": {
+   "calls": 1,
+   "wrong": 5.0,
+   "minus_own_ci95": [
+    -7.0,
+    0.0
+   ],
+   "name": "ask which label is printed next to the value; only another field's label counts",
+   "wrong_at": {
+    "70": 2.0,
+    "80": 5.0,
+    "90": 11.0
+   },
+   "range_at": {
+    "70": [
+     0.0,
+     6.0
+    ],
+    "80": [
+     1.0,
+     9.9
+    ],
+    "90": [
+     3.0,
+     21.1
+    ]
+   },
+   "minus_own_ci95_at": {
+    "70": [
+     -4.8,
+     2.0
+    ],
+    "80": [
+     -7.0,
+     0.0
+    ],
+    "90": [
+     -9.1,
+     4.1
+    ]
+   },
+   "wrong_answers_flagged": 25,
+   "flagged_by_kind": {
+    "look-alike": 2,
+    "not on page": 21,
+    "misread": 1,
+    "wrong place": 1
+   },
+   "right_answers_flagged_share": 0.0276,
+   "right_flags": "exact, all answers",
+   "base": "Patram's token doubt, no fitted model"
+  },
+  "repeats": {
+   "calls": 2,
+   "wrong": 10.0,
+   "minus_own_ci95": [
+    0.0,
+    5.9
+   ],
+   "name": "ask the same question two more times",
+   "wrong_at": {
+    "70": 4.0,
+    "80": 10.0,
+    "90": 21.0
+   },
+   "range_at": {
+    "70": [
+     1.0,
+     10.0
+    ],
+    "80": [
+     4.0,
+     16.9
+    ],
+    "90": [
+     12.0,
+     30.9
+    ]
+   },
+   "minus_own_ci95_at": {
+    "70": [
+     0.0,
+     5.0
+    ],
+    "80": [
+     0.0,
+     5.9
+    ],
+    "90": [
+     0.0,
+     14.2
+    ]
+   },
+   "wrong_answers_flagged": 35,
+   "flagged_by_kind": {
+    "look-alike": 2,
+    "misread": 18,
+    "not on page": 12,
+    "wrong place": 3
+   },
+   "right_answers_flagged_share": 0.0985,
+   "right_flags": "estimated from 96 right answers",
+   "base": "Patram's token doubt, no fitted model",
+   "n": 2
+  }
+ },
+ "more": {
+  "r8_not_printed_counts_too": {
+   "calls": 1,
+   "wrong": 5.0,
+   "minus_own_ci95": [
+    -7.0,
+    0.0
+   ],
+   "name": "ask which label is printed next to the value",
+   "wrong_at": {
+    "70": 2.0,
+    "80": 5.0,
+    "90": 13.2
+   },
+   "range_at": {
+    "70": [
+     0.0,
+     6.1
+    ],
+    "80": [
+     1.0,
+     9.9
+    ],
+    "90": [
+     5.0,
+     23.1
+    ]
+   },
+   "minus_own_ci95_at": {
+    "70": [
+     -4.1,
+     2.6
+    ],
+    "80": [
+     -7.0,
+     0.0
+    ],
+    "90": [
+     -8.0,
+     7.0
+    ]
+   },
+   "wrong_answers_flagged": 26,
+   "flagged_by_kind": {
+    "look-alike": 2,
+    "not on page": 22,
+    "misread": 1,
+    "wrong place": 1
+   },
+   "right_answers_flagged_share": 0.0371,
+   "right_flags": "exact, all answers",
+   "base": "Patram's token doubt, no fitted model"
+  },
+  "zero_call_checks": {
+   "calls": 0,
+   "wrong": 8.0,
+   "minus_own_ci95": [
+    0.0,
+    0.0
+   ],
+   "name": "GSTIN check digit, comma places and sums on Patram's own answers",
+   "wrong_at": {
+    "70": 4.0,
+    "80": 8.0,
+    "90": 14.0
+   },
+   "range_at": {
+    "70": [
+     0.0,
+     8.0
+    ],
+    "80": [
+     3.0,
+     14.1
+    ],
+    "90": [
+     6.2,
+     23.0
+    ]
+   },
+   "minus_own_ci95_at": {
+    "70": [
+     0.0,
+     0.0
+    ],
+    "80": [
+     0.0,
+     0.0
+    ],
+    "90": [
+     0.0,
+     0.0
+    ]
+   },
+   "wrong_answers_flagged": 14,
+   "flagged_by_kind": {
+    "misread": 11,
+    "wrong place": 3
+   },
+   "right_answers_flagged_share": 0.0,
+   "right_flags": "exact, all answers",
+   "base": "Patram's token doubt, no fitted model"
+  },
+  "r8_plus_zero_call_checks": {
+   "calls": 1,
+   "wrong": 5.0,
+   "minus_own_ci95": [
+    -7.0,
+    0.0
+   ],
+   "name": "ask which label is printed next to the value; only another field's label counts + GSTIN check digit, comma places and sums on Patram's own answers",
+   "wrong_at": {
+    "70": 2.0,
+    "80": 5.0,
+    "90": 9.0
+   },
+   "range_at": {
+    "70": [
+     0.0,
+     6.0
+    ],
+    "80": [
+     1.0,
+     9.9
+    ],
+    "90": [
+     3.0,
+     15.8
+    ]
+   },
+   "minus_own_ci95_at": {
+    "70": [
+     -4.8,
+     2.0
+    ],
+    "80": [
+     -7.0,
+     0.0
+    ],
+    "90": [
+     -12.0,
+     1.0
+    ]
+   },
+   "wrong_answers_flagged": 39,
+   "flagged_by_kind": {
+    "look-alike": 2,
+    "not on page": 21,
+    "misread": 12,
+    "wrong place": 4
+   },
+   "right_answers_flagged_share": 0.0276,
+   "right_flags": "exact, all answers",
+   "base": "Patram's token doubt, no fitted model"
+  },
+  "enlarged_strip_only": {
+   "calls": 8.9,
+   "wrong": 8.0,
+   "minus_own_ci95": [
+    0.0,
+    2.2
+   ],
+   "name": "only the enlarged strip gives another answer",
+   "wrong_at": {
+    "70": 4.0,
+    "80": 8.0,
+    "90": 18.0
+   },
+   "range_at": {
+    "70": [
+     0.0,
+     8.0
+    ],
+    "80": [
+     3.0,
+     14.3
+    ],
+    "90": [
+     8.0,
+     30.7
+    ]
+   },
+   "minus_own_ci95_at": {
+    "70": [
+     0.0,
+     0.0
+    ],
+    "80": [
+     0.0,
+     2.2
+    ],
+    "90": [
+     -3.0,
+     14.1
+    ]
+   },
+   "wrong_answers_flagged": 27,
+   "flagged_by_kind": {
+    "misread": 21,
+    "not on page": 3,
+    "wrong place": 2,
+    "look-alike": 1
+   },
+   "right_answers_flagged_share": 0.0352,
+   "right_flags": "estimated from 96 right answers",
+   "base": "Patram's token doubt, no fitted model"
+  },
+  "repeats_1": {
+   "calls": 1,
+   "wrong": 8.0,
+   "minus_own_ci95": [
+    0.0,
+    0.0
+   ],
+   "name": "ask the same question once more",
+   "wrong_at": {
+    "70": 4.0,
+    "80": 8.0,
+    "90": 15.0
+   },
+   "range_at": {
+    "70": [
+     0.0,
+     8.0
+    ],
+    "80": [
+     3.0,
+     14.1
+    ],
+    "90": [
+     7.0,
+     27.6
+    ]
+   },
+   "minus_own_ci95_at": {
+    "70": [
+     0.0,
+     0.0
+    ],
+    "80": [
+     0.0,
+     0.0
+    ],
+    "90": [
+     0.0,
+     9.0
+    ]
+   },
+   "wrong_answers_flagged": 22,
+   "flagged_by_kind": {
+    "misread": 13,
+    "not on page": 6,
+    "wrong place": 2,
+    "look-alike": 1
+   },
+   "right_answers_flagged_share": 0.0209,
+   "right_flags": "estimated from 96 right answers",
+   "base": "Patram's token doubt, no fitted model"
+  },
+  "repeats_8": {
+   "calls": 8,
+   "wrong": 10.0,
+   "minus_own_ci95": [
+    0.0,
+    5.0
+   ],
+   "name": "ask the same question eight more times",
+   "wrong_at": {
+    "70": 5.0,
+    "80": 10.0,
+    "90": 11.0
+   },
+   "range_at": {
+    "70": [
+     1.0,
+     10.2
+    ],
+    "80": [
+     4.0,
+     16.2
+    ],
+    "90": [
+     5.0,
+     19.0
+    ]
+   },
+   "minus_own_ci95_at": {
+    "70": [
+     0.0,
+     5.9
+    ],
+    "80": [
+     0.0,
+     5.0
+    ],
+    "90": [
+     -8.0,
+     0.0
+    ]
+   },
+   "wrong_answers_flagged": 46,
+   "flagged_by_kind": {
+    "look-alike": 2,
+    "misread": 23,
+    "not on page": 17,
+    "wrong place": 4
+   },
+   "right_answers_flagged_share": 0.1254,
+   "right_flags": "estimated from 96 right answers",
+   "base": "Patram's token doubt, no fitted model"
+  }
+ },
+ "lean_base_152": [
+  {
+   "name": "none",
+   "calls_extra": 0,
+   "wrong_at": {
+    "70": 6.0,
+    "80": 9.0,
+    "90": 20.0
+   },
+   "base": "lean fitted score, 152 sampled answers"
+  },
+  {
+   "name": "label question",
+   "calls_extra": 1,
+   "wrong_at": {
+    "70": 5.0,
+    "80": 7.0,
+    "90": 14.3
+   },
+   "base": "lean fitted score, 152 sampled answers"
+  },
+  {
+   "name": "1 repeat",
+   "calls_extra": 1,
+   "wrong_at": {
+    "70": 6.0,
+    "80": 6.0,
+    "90": 24.3
+   },
+   "base": "lean fitted score, 152 sampled answers"
+  },
+  {
+   "name": "2 repeats",
+   "calls_extra": 2,
+   "wrong_at": {
+    "70": 6.0,
+    "80": 7.0,
+    "90": 24.3
+   },
+   "base": "lean fitted score, 152 sampled answers"
+  },
+  {
+   "name": "8 repeats",
+   "calls_extra": 8,
+   "wrong_at": {
+    "70": 6.0,
+    "80": 8.0,
+    "90": 24.3
+   },
+   "base": "lean fitted score, 152 sampled answers"
+  },
+  {
+   "name": "enlarged strip",
+   "calls_extra": 8.9,
+   "wrong_at": {
+    "70": 6.0,
+    "80": 8.0,
+    "90": 24.3
+   },
+   "base": "lean fitted score, 152 sampled answers"
+  },
+  {
+   "name": "cover test",
+   "calls_extra": 8.9,
+   "wrong_at": {
+    "70": 6.0,
+    "80": 6.0,
+    "90": 34.0
+   },
+   "base": "lean fitted score, 152 sampled answers"
+  },
+  {
+   "name": "label question + cover test",
+   "calls_extra": 9.9,
+   "wrong_at": {
+    "70": 5.0,
+    "80": 6.0,
+    "90": 21.0
+   },
+   "base": "lean fitted score, 152 sampled answers"
+  },
+  {
+   "name": "label question + 8 repeats",
+   "calls_extra": 9,
+   "wrong_at": {
+    "70": 5.0,
+    "80": 5.0,
+    "90": 18.0
+   },
+   "base": "lean fitted score, 152 sampled answers"
+  },
+  {
+   "name": "form read taken out",
+   "calls_extra": -0.79,
+   "wrong_at": {
+    "70": 6.0,
+    "80": 8.0,
+    "90": 23.0
+   },
+   "base": "lean fitted score, 152 sampled answers"
+  },
+  {
+   "name": "presence question taken out",
+   "calls_extra": -1.0,
+   "wrong_at": {
+    "70": 8.0,
+    "80": 9.0,
+    "90": 18.0
+   },
+   "base": "lean fitted score, 152 sampled answers"
+  }
+ ],
+ "notes": [
+  "calibration papers only; synthetic",
+  "r8 counts only another field's label (rule 14, set after scores were seen)",
+  "wrong is interpolated where answers share a place, so it need not be whole"
+ ]
+}

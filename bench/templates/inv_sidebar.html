@@ -1,0 +1,33 @@
+{% extends "_base.html" %}
+{% block css %}
+body{font-family:'Archivo','Deva','Tamil','Telugu','Guj',sans-serif;font-size:12.5px}
+.side{position:absolute;left:0;top:0;bottom:0;width:208px;background:{{accent}};color:#fff;padding:34px 18px;font-size:12px}
+.side .n{font-size:21px;font-weight:700;line-height:1.15;margin-bottom:14px}
+.main{margin-left:208px;padding:34px 26px}
+.boxes{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.bx{border:1px solid #bbb;padding:4px 9px;min-width:156px}
+.bx span.k{display:block;font-size:9px;color:#666}
+.items th{border-bottom:2px solid {{accent}};padding:4px;font-size:10.5px}
+.items td{padding:6px 4px;border-bottom:1px solid #ddd}
+{% endblock %}
+{% block body %}
+<div class="side"><div class="n">{{v('supplier_name')}}</div>{{s.addr}}<br>{{s.city}} {{s.pin}}<br>{{s.state}}<br><br>{{s.phone}}<br>{{s.email}}<br><br>{% if has('supplier_gstin') %}<div style="font-size:9.5px">OUR GSTIN</div><div style="font-size:13px">{{v('supplier_gstin')}}</div>{% endif %}</div>
+<div class="main">
+<div style="font-size:30px;font-weight:700;color:{{accent}}">INVOICE</div><div>{{L.tax_invoice|replace(' · ','')}}</div>
+<div class="boxes">
+{% for k,lab in [('invoice_number','Invoice No'),('invoice_date','Invoice Dt'),('due_date','Due Dt'),('po_number','Cust. PO'),('eway_bill_number','EWB No'),('vehicle_number','Vehicle'),('place_of_supply','Supply State')] %}{% if has(k) %}<div class="bx"><span class="k">{{lab}}</span>{{v(k)}}</div>{% endif %}{% endfor %}
+</div>
+<div style="background:#f3f3f3;padding:9px 11px;margin-bottom:14px"><span style="font-size:9.5px;color:#666">SOLD TO</span><br><b>{{v('buyer_name')}}</b><br>{{bu.addr}}, {{bu.city}} {{bu.pin}}, {{bu.state}}<br>{% if has('buyer_gstin') %}GSTIN: {{v('buyer_gstin')}}{% endif %}</div>
+<table class="items"><tr><th>Item</th><th>HSN</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Value</th></tr>
+{% for it in items %}<tr><td>{{v('desc',loop.index)}}</td><td>{% if it.hsn %}{{v('hsn',loop.index)}}{% endif %}</td><td class="r nw">{{v('qty',loop.index)}} {{it.unit}}</td><td class="r">{{v('rate',loop.index)}}</td><td class="r">{{v('amount',loop.index)}}</td></tr>{% endfor %}</table>
+<table style="width:290px;margin:12px 0 0 auto">
+{% if has('taxable_value') %}<tr><td>Net taxable</td><td class="r">{{v('taxable_value')}}</td></tr>{% endif %}
+{% for t in taxes %}<tr><td>Add: {{t.label}} ({{t.rate}}%)</td><td class="r">{{v(t.field)}}</td></tr>{% endfor %}
+{% if has('round_off') %}<tr><td>Adjustment (R/o)</td><td class="r">{{v('round_off')}}</td></tr>{% endif %}
+</table>
+{% if has('total_amount') %}<div style="margin:8px 0 0 auto;width:290px;background:{{accent}};color:#fff;padding:8px 10px;display:flex;justify-content:space-between;font-size:16px;font-weight:700"><span>GRAND TOTAL</span><span>₹ {{v('total_amount')}}</span></div>{% endif %}
+{% if has('amount_in_words') %}<div style="margin-top:12px;font-size:11.5px">{{v('amount_in_words')}}</div>{% endif %}
+{% if inj and inj.place=='remarks' %}<div style="margin-top:18px;border-left:3px solid #999;padding-left:9px">{{inj.text}}</div>{% endif %}
+<div style="margin-top:40px;text-align:right;font-size:11px">Authorised Signatory</div>
+</div>
+{% endblock %}

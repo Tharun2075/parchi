@@ -1,0 +1,28 @@
+{% extends "_base.html" %}
+{% block css %}
+body{font-family:'Courier','Deva',monospace;font-size:11.5px;line-height:1.32;padding:30px 30px}
+.sm{font-size:10.5px}
+.d{border-top:1px dashed #222;margin:6px 0}
+.items th{border-bottom:1px dashed #222;border-top:1px dashed #222;padding:3px 3px;font-size:10.5px}
+.items td{padding:1.5px 3px;font-size:11px}
+.two{display:flex;justify-content:space-between}
+{% endblock %}
+{% block body %}
+<div class="c b" style="font-size:16px">{{v('supplier_name')}}</div>
+<div class="c">{{s.addr}}, {{s.city}}-{{s.pin}}  PH:{{s.phone}}</div>
+<div class="c">{% if has('supplier_gstin') %}GSTIN : {{v('supplier_gstin')}}   {% endif %}STATE : {{s.code}}-{{s.state}}</div>
+<div class="d"></div><div class="c b">GST TAX INVOICE  (ORIGINAL FOR RECIPIENT)</div><div class="d"></div>
+<div class="two"><div style="width:390px">M/S : <span class="b">{{v('buyer_name')}}</span><br>{{bu.addr}}<br>{{bu.city}}-{{bu.pin}} {{bu.state}}<br>{% if has('buyer_gstin') %}GSTIN : {{v('buyer_gstin')}}{% endif %}</div>
+<div>{% if has('invoice_number') %}BILL NO   : {{v('invoice_number')}}<br>{% endif %}{% if has('invoice_date') %}BILL DATE : {{v('invoice_date')}}<br>{% endif %}{% if has('po_number') %}ORDER NO  : {{v('po_number')}}<br>{% endif %}{% if has('due_date') %}DUE DATE  : {{v('due_date')}}<br>{% endif %}{% if has('eway_bill_number') %}EWAY NO   : {{v('eway_bill_number')}}<br>{% endif %}{% if has('vehicle_number') %}VEH NO    : {{v('vehicle_number')}}<br>{% endif %}{% if has('place_of_supply') %}SUPPLY TO : {{v('place_of_supply')}}{% endif %}</div></div>
+<table class="items" style="margin-top:8px"><tr><th>SN</th><th>PARTICULARS</th><th>HSN</th><th class="r">QTY</th><th>UOM</th><th class="r">RATE</th><th class="r">VALUE</th></tr>
+{% for it in items %}<tr><td>{{loop.index}}</td><td>{{v('desc',loop.index)}}</td><td>{% if it.hsn %}{{v('hsn',loop.index)}}{% endif %}</td><td class="r">{{v('qty',loop.index)}}</td><td>{{it.unit}}</td><td class="r">{{v('rate',loop.index)}}</td><td class="r">{{v('amount',loop.index)}}</td></tr>{% endfor %}</table>
+<div class="d"></div>
+<div class="two"><div style="width:380px" class="sm">{% if has('amount_in_words') %}{{v('amount_in_words')}}<br>{% endif %}<br>E.&amp;O.E. Interest @18% charged after due period.{% if inj and inj.place=='remarks' %}<br><br>NARRATION: {{inj.text}}{% endif %}</div>
+<table style="width:300px">
+{% if has('taxable_value') %}<tr><td>TAXABLE AMT</td><td class="r">{{v('taxable_value')}}</td></tr>{% endif %}
+{% for t in taxes %}<tr><td>{{t.label}} {{t.rate}}%</td><td class="r">{{v(t.field)}}</td></tr>{% endfor %}
+{% if has('round_off') %}<tr><td>ROUND OFF</td><td class="r">{{v('round_off')}}</td></tr>{% endif %}
+{% if has('total_amount') %}<tr><td class="b" style="border-top:1px dashed #222;border-bottom:1px dashed #222;font-size:13px">NET AMOUNT</td><td class="r b" style="border-top:1px dashed #222;border-bottom:1px dashed #222;font-size:13px">{{v('total_amount')}}</td></tr>{% endif %}</table></div>
+<div class="d"></div>
+<div class="two" style="margin-top:36px"><div>Receiver's Signature</div><div>For {{s.name}}</div></div>
+{% endblock %}

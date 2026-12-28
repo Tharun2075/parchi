@@ -1,0 +1,20 @@
+{% extends "_base.html" %}
+{% block css %}
+body{padding:18px 22px;background:#fbf4ea;font-size:12px}
+.hd{text-align:center;color:#8a1c5c;border-bottom:2px solid #8a1c5c;padding-bottom:5px}
+td{border:1px solid #8a1c5c;padding:4px 8px}
+{% endblock %}
+{% block body %}
+<div class="hd"><div style="font-size:21px;font-weight:800">{{v('supplier_name')}}</div><div>Fleet Owners &amp; Transport Contractors · {{s.addr}}, {{s.city}} - {{s.pin}} · {{s.phone}}</div>{% if has('supplier_gstin') %}<div>GSTIN {{v('supplier_gstin')}}</div>{% endif %}</div>
+<div style="display:flex;justify-content:space-between;margin:8px 0"><span>{% if has('lr_number') %}G.R. / L.R. No. <b style="font-size:16px;color:#b3141c">{{v('lr_number')}}</b>{% endif %}</span><span class="b">CONSIGNMENT NOTE</span><span>{% if has('lr_date') %}Date: {{v('lr_date')}}{% endif %}</span></div>
+<table><tr><td style="width:50%">Consignor: <b>{{v('consignor_name')}}</b><br>{{s.city}}</td><td>Consignee: <b>{{v('consignee_name')}}</b><br>{{bu.city}}</td></tr>
+<tr><td>From: {{v('from_city')}}</td><td>To: {{v('to_city')}}</td></tr>
+<tr><td>{% if has('vehicle_number') %}Truck No.: {{v('vehicle_number')}}{% endif %}</td><td>{% if has('invoice_reference') %}Party Invoice No.: {{v('invoice_reference')}}{% endif %}</td></tr></table>
+<table style="margin-top:8px"><tr><td class="b">No. of packages</td><td class="b">Said to contain</td><td class="b">Actual wt (kg)</td><td class="b">Charged wt (kg)</td><td class="b" style="width:150px">Charges</td><td class="b r" style="width:100px">Rs.</td></tr>
+<tr><td rowspan="3">{{v('packages')}}</td><td rowspan="3">{{v('goods')}}</td><td rowspan="3">{% if has('actual_weight') %}{{v('actual_weight')}}{% endif %}</td><td rowspan="3">{% if has('charged_weight') %}{{v('charged_weight')}}{% endif %}</td><td>Freight</td><td class="r">{{v('freight_amount')}}</td></tr>
+<tr><td>Hamali</td><td class="r">{{v('loading_charges')}}</td></tr><tr><td>Docket charge</td><td class="r">{{v('docket_charges')}}</td></tr>
+<tr><td colspan="4">{% if inj and inj.place=='remarks' %}Remarks: {{inj.text}}{% else %}Booked at owner's risk. Delivery against this copy only.{% endif %}</td><td class="b">TO PAY</td><td class="r b" style="font-size:14px">{% if has('total_amount') %}{{v('total_amount')}}{% endif %}</td></tr></table>
+<div style="display:flex;justify-content:flex-end;gap:22px;margin-top:6px">{% if has('advance_paid') %}<span>Advance paid: {{v('advance_paid')}}</span>{% endif %}{% if has('balance_amount') %}<span class="b">Balance to pay: {{v('balance_amount')}}</span>{% endif %}</div>
+<div style="margin-top:26px;border-top:1.5px dashed #8a1c5c;padding-top:6px;font-size:11px;display:flex;justify-content:space-between"><span>DRIVER COPY</span><span>{% if has('lr_number') %}L.R. {{v('lr_number')}}{% endif %}</span><span>{% if has('vehicle_number') %}Truck {{v('vehicle_number')}}{% endif %}</span><span>To: {{v('to_city')}}</span></div>
+<div style="display:flex;justify-content:space-between;margin-top:30px"><span>Consignor's signature</span><span>Booking clerk, {{s.name}}</span></div>
+{% endblock %}

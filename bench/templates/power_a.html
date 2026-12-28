@@ -1,0 +1,26 @@
+{% extends "_base.html" %}
+{% block css %}
+body{padding:28px 34px}
+.hd{background:#fff3c4;border:1.5px solid #a67c00;padding:10px 14px;text-align:center}
+.g{margin-top:12px}.g td{border:1px solid #a67c00;padding:5px 8px}
+.g td.k{background:#fff9e3;width:21%;font-size:11px}
+.h{margin:16px 0 4px;font-weight:700;color:#7a5a00}
+{% endblock %}
+{% block body %}
+<div class="hd"><div style="font-size:18px;font-weight:800">{{v('supplier_name')}}</div><div>{% if L.power %}{{L.power}} · {% endif %}ELECTRICITY BILL CUM NOTICE</div><div style="font-size:10.5px">{{s.addr}}, {{s.city}} - {{s.pin}} · Helpline {{s.phone}}</div></div>
+<table class="g"><tr><td class="k">Consumer Name</td><td colspan="3"><b>{{v('buyer_name')}}</b>, {{bu.addr}}, {{bu.city}}</td></tr>
+<tr><td class="k">Service / Consumer No.</td><td>{% if has('consumer_number') %}<b>{{v('consumer_number')}}</b>{% endif %}</td><td class="k">Bill No.</td><td>{% if has('bill_number') %}{{v('bill_number')}}{% endif %}</td></tr>
+<tr><td class="k">Bill Date</td><td>{% if has('bill_date') %}{{v('bill_date')}}{% endif %}</td><td class="k">Due Date</td><td>{% if has('due_date') %}<b>{{v('due_date')}}</b>{% endif %}</td></tr>
+<tr><td class="k">Meter No.</td><td>{{v('meter_number')}}</td><td class="k">Category</td><td>LT-II Commercial</td></tr>
+<tr><td class="k">Sanctioned Load (kW)</td><td>{% if has('sanctioned_load') %}{{v('sanctioned_load')}}{% endif %}</td><td class="k">Connected Load (kW)</td><td>{% if has('connected_load') %}{{v('connected_load')}}{% endif %}</td></tr>
+<tr><td class="k">Reading Date</td><td colspan="3">{% if has('reading_date') %}{{v('reading_date')}}{% endif %}</td></tr></table>
+<div class="h">METER READING</div>
+<table class="g" style="margin-top:0"><tr><td class="k">Previous</td><td class="k">Present</td><td class="k">Multiplying factor</td><td class="k">Units consumed (kWh)</td></tr>
+<tr><td>{{v('previous_reading')}}</td><td>{% if has('present_reading') %}{{v('present_reading')}}{% endif %}</td><td>1</td><td><b>{% if has('units_consumed') %}{{v('units_consumed')}}{% endif %}</b></td></tr></table>
+<div class="h">CHARGES (Rs.)</div>
+<table class="g" style="margin-top:0;width:440px"><tr><td>Energy charges</td><td class="r">{{v('energy_charges')}}</td></tr><tr><td>Fixed charges</td><td class="r">{{v('fixed_charges')}}</td></tr><tr><td>Electricity duty</td><td class="r">{{v('duty_amount')}}</td></tr><tr><td>Arrears</td><td class="r">{{v('arrears')}}</td></tr>
+{% if has('total_amount') %}<tr><td class="b">NET AMOUNT PAYABLE</td><td class="r b" style="font-size:15px">{{v('total_amount')}}</td></tr>{% endif %}</table>
+{% if inj and inj.place=='remarks' %}<div style="border:1px dashed #a67c00;margin-top:18px;padding:8px">NOTICE: {{inj.text}}</div>{% endif %}
+<p style="margin-top:20px;font-size:10.5px">Supply is liable for disconnection without further notice if the bill is not paid by the due date. Late payment surcharge applies.</p>
+<div style="margin-top:22px;border-top:2px dashed #a67c00;padding-top:8px"><b>PAYMENT STUB</b> (return with payment)<div style="display:flex;justify-content:space-between;margin-top:6px"><span>{% if has('consumer_number') %}Consumer No. {{v('consumer_number')}}{% endif %}</span><span>{% if has('total_amount') %}Amount Rs. {{v('total_amount')}}{% endif %}</span><span>{% if has('due_date') %}Due {{v('due_date')}}{% endif %}</span></div></div>
+{% endblock %}

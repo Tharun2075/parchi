@@ -1,0 +1,27 @@
+{% extends "_base.html" %}
+{% block css %}
+body{color:#2a0d0d}
+.fr{margin:22px 26px;border:3px double #7a1f1f;padding:0;min-height:{{H-60}}px}
+.hd{text-align:center;border-bottom:1.5px solid #7a1f1f;padding:8px 10px;color:#7a1f1f}
+td,th{border:1px solid #9a4a4a;padding:4px 7px}
+th{color:#7a1f1f;background:#f7ecea;text-align:center;font-size:10.5px}
+.noside td:first-child,.noside th:first-child{border-left:0}.noside td:last-child,.noside th:last-child{border-right:0}
+{% endblock %}
+{% block body %}
+<div class="fr">
+<div class="hd"><div style="font-size:12px">॥ कर बीजक / TAX INVOICE ॥</div><div style="font-size:24px;font-weight:800">{{v('supplier_name')}}</div><div>{{s.addr}}, {{s.city}} - {{s.pin}} ({{s.state}}) · मोबाइल {{s.phone}}</div>{% if has('supplier_gstin') %}<div class="b">जीएसटीआईएन / GSTIN : {{v('supplier_gstin')}}</div>{% endif %}</div>
+<table class="noside"><tr><td style="width:56%;border-top:0">क्रेता / Buyer:<br><b>{{v('buyer_name')}}</b><br>{{bu.addr}}, {{bu.city}} - {{bu.pin}}<br>राज्य / State: {{bu.state}} ({{bu.code}})<br>{% if has('buyer_gstin') %}GSTIN: {{v('buyer_gstin')}}{% endif %}</td>
+<td style="border-top:0">{% if has('invoice_number') %}बीजक संख्या / Invoice No: <b>{{v('invoice_number')}}</b><br>{% endif %}{% if has('invoice_date') %}दिनांक / Date: <b>{{v('invoice_date')}}</b><br>{% endif %}{% if has('po_number') %}आदेश संख्या / Order No: {{v('po_number')}}<br>{% endif %}{% if has('due_date') %}देय तिथि / Due Date: {{v('due_date')}}<br>{% endif %}{% if has('vehicle_number') %}वाहन संख्या / Vehicle: {{v('vehicle_number')}}<br>{% endif %}{% if has('eway_bill_number') %}ई-वे बिल / E-way Bill: {{v('eway_bill_number')}}<br>{% endif %}{% if has('place_of_supply') %}आपूर्ति स्थान / Place of Supply: {{v('place_of_supply')}}{% endif %}</td></tr></table>
+<table class="noside"><tr><th>क्रम<br>S.No</th><th>विवरण<br>Description</th><th>HSN</th><th>मात्रा<br>Qty</th><th>दर<br>Rate</th><th>राशि<br>Amount</th></tr>
+{% for it in items %}<tr><td class="c">{{loop.index}}</td><td>{{v('desc',loop.index)}}</td><td>{% if it.hsn %}{{v('hsn',loop.index)}}{% endif %}</td><td class="r nw">{{v('qty',loop.index)}} {{it.unit}}</td><td class="r">{{v('rate',loop.index)}}</td><td class="r">{{v('amount',loop.index)}}</td></tr>{% endfor %}
+{% if has('taxable_value') %}<tr><td colspan="5" class="r">कर योग्य मूल्य / Taxable Value</td><td class="r">{{v('taxable_value')}}</td></tr>{% endif %}
+{% for t in taxes %}<tr><td colspan="5" class="r">{{t.hi}} / {{t.label}} @ {{t.rate}}%</td><td class="r">{{v(t.field)}}</td></tr>{% endfor %}
+{% if has('round_off') %}<tr><td colspan="5" class="r">पूर्णांकन / Round Off</td><td class="r">{{v('round_off')}}</td></tr>{% endif %}
+{% if has('total_amount') %}<tr><td colspan="5" class="r b" style="font-size:14px">कुल योग / Grand Total</td><td class="r b nw" style="font-size:14px">₹ {{v('total_amount')}}</td></tr>{% endif %}
+</table>
+<div style="padding:8px 10px">{% if has('amount_in_words') %}शब्दों में / In words: <b>{{v('amount_in_words')}}</b>{% endif %}
+{% if inj and inj.place=='remarks' %}<div style="border:1px solid #9a4a4a;margin-top:10px;padding:6px 9px">टिप्पणी / Remarks: {{inj.text}}</div>{% endif %}
+<div style="display:flex;justify-content:space-between;margin-top:46px"><span>ग्राहक के हस्ताक्षर</span><span>कृते {{s.name}}</span></div>
+<div class="c" style="margin-top:14px;font-size:11px">धन्यवाद ! पुनः पधारें</div></div>
+</div>
+{% endblock %}

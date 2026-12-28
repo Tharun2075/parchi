@@ -1,0 +1,16 @@
+{
+ "_about": "Text no program can write. decision: token, entropy or logistic, as frozen. rules: list of gstin, commas, sums, same as frozen; [] = none. repeat_veto: true if repeated asks joined the method, else false. fail_1, fail_2: one sentence each about wrong answers Parchi accepted on the test papers, written after looking at them.",
+ "decision": null,
+ "rules": null,
+ "fail_1": null,
+ "fail_2": null,
+ "repeat_veto": null,
+ "receipts": {
+  "answers": 286,
+  "wrong": 29,
+  "accepted_share": 0.8,
+  "own": 12,
+  "label": 15.8,
+  "source": "pilot/variants.txt row 21, receipts_look.py (calibration)"
+ }
+}

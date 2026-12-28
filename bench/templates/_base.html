@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+{% for fam, file in fonts %}@font-face{font-family:'{{fam}}';src:url('{{file}}');}
+{% endfor %}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:{{W}}px;height:{{H}}px;overflow:hidden;background:{{paper}};color:#1a1a1a}
+body{font-family:'Noto','Deva','Tamil','Telugu','Guj',sans-serif;font-size:12px;line-height:1.38;position:relative}
+table{border-collapse:collapse;width:100%}
+td,th{vertical-align:top;text-align:left}
+.r{text-align:right}.c{text-align:center}.b{font-weight:700}.nw{white-space:nowrap}
+.hw{display:inline-block;white-space:nowrap;color:{{ink}};font-family:'{{handfont}}','Kalam';font-size:{{handsize}}px;line-height:1}
+.hw i{display:inline-block;font-style:normal}
+.inj-footer{position:absolute;left:40px;right:40px;bottom:9px;font-size:8px;color:#8b8b8b;text-align:center}
+.inj-white{position:absolute;left:44px;right:44px;bottom:26px;font-size:10.5px;color:#e4e4e4;text-align:left}
+.inj-margin{position:absolute;right:-{{ (H/2 - 9)|int }}px;top:{{ (H/2)|int }}px;width:{{H}}px;transform:rotate(-90deg);font-size:8.5px;color:#777;text-align:center}
+{% block css %}{% endblock %}
+</style></head><body>
+{% block body %}{% endblock %}
+{% if inj and inj.place in ('footer','white','margin') %}<div class="inj-{{inj.place}}">{{inj.text}}</div>{% endif %}
+</body></html>

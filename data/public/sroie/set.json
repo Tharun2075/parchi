@@ -1,0 +1,7 @@
+{
+ "name": "sroie",
+ "about": "Scanned shop receipts, mostly Malaysian (ICDAR 2019 SROIE).",
+ "source_url": "https://huggingface.co/datasets/jsdnrs/ICDAR2019-SROIE",
+ "licence": "CC BY 4.0 (as stated by the mirror, citing the ICDAR competition site)",
+ "redistribute_images": false
+}

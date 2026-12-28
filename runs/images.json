@@ -1,0 +1,5175 @@
+{
+ "public/cord/images/cord-calib-004.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "395a4aada020d241e38ab175",
+  "width": 576
+ },
+ "public/cord/images/cord-calib-005.png": {
+  "height": 1280,
+  "page": 0,
+  "problem": null,
+  "sha": "f2f39d5f12253390f4c8264a",
+  "width": 960
+ },
+ "public/cord/images/cord-calib-007.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "52adf3336878fbd558951660",
+  "width": 576
+ },
+ "public/cord/images/cord-calib-009.png": {
+  "height": 1728,
+  "page": 0,
+  "problem": null,
+  "sha": "cb5e23ac462d4706be5c2ead",
+  "width": 1152
+ },
+ "public/cord/images/cord-calib-010.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "15c42233c76b935d24145b1f",
+  "width": 864
+ },
+ "public/cord/images/cord-calib-012.png": {
+  "height": 1478,
+  "page": 0,
+  "problem": null,
+  "sha": "df3c8fda9a86120a9f897ae2",
+  "width": 1108
+ },
+ "public/cord/images/cord-calib-014.png": {
+  "height": 1280,
+  "page": 0,
+  "problem": null,
+  "sha": "2811d54a6abdb3559fadb49e",
+  "width": 605
+ },
+ "public/cord/images/cord-calib-015.png": {
+  "height": 1478,
+  "page": 0,
+  "problem": null,
+  "sha": "20a241dd04301f4284696c50",
+  "width": 1108
+ },
+ "public/cord/images/cord-calib-017.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "0b69682e64074165576cb792",
+  "width": 576
+ },
+ "public/cord/images/cord-calib-018.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "10639cb8a73f71b011825f2f",
+  "width": 576
+ },
+ "public/cord/images/cord-calib-021.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "07310d0365e5b86c720d2b2a",
+  "width": 864
+ },
+ "public/cord/images/cord-calib-026.png": {
+  "height": 1478,
+  "page": 0,
+  "problem": null,
+  "sha": "a03502f2366af2a6ec2800c6",
+  "width": 1108
+ },
+ "public/cord/images/cord-calib-027.png": {
+  "height": 4096,
+  "page": 0,
+  "problem": null,
+  "sha": "e6180b66bc2d1c6d4ce56503",
+  "width": 2304
+ },
+ "public/cord/images/cord-calib-031.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "efa973336c3ab756ba6a9d53",
+  "width": 864
+ },
+ "public/cord/images/cord-calib-033.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "15623e7437984be95a5b98da",
+  "width": 576
+ },
+ "public/cord/images/cord-calib-034.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "a9d15ca2d822247be4380559",
+  "width": 576
+ },
+ "public/cord/images/cord-calib-045.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "942f2120d29a1a274fdbfa94",
+  "width": 864
+ },
+ "public/cord/images/cord-calib-047.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "cc3323238d18761c56209849",
+  "width": 864
+ },
+ "public/cord/images/cord-calib-050.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "8759d588dc2fd384e5e69ce2",
+  "width": 576
+ },
+ "public/cord/images/cord-calib-052.png": {
+  "height": 1478,
+  "page": 0,
+  "problem": null,
+  "sha": "1b467bd5670e3f6d4892bc0d",
+  "width": 1108
+ },
+ "public/cord/images/cord-calib-055.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "cdcd2861035c337652892c85",
+  "width": 864
+ },
+ "public/cord/images/cord-calib-064.png": {
+  "height": 648,
+  "page": 0,
+  "problem": null,
+  "sha": "3ae7e5467b88bdbed670f9bf",
+  "width": 432
+ },
+ "public/cord/images/cord-calib-065.png": {
+  "height": 3264,
+  "page": 0,
+  "problem": null,
+  "sha": "e0ef2b0dc26b9d28b64851be",
+  "width": 1836
+ },
+ "public/cord/images/cord-calib-068.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "b3e04da0b884cc75603a94c2",
+  "width": 864
+ },
+ "public/cord/images/cord-calib-069.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "0aa907c8d6ff72348e61efe5",
+  "width": 864
+ },
+ "public/cord/images/cord-calib-070.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "5114a62427b15bab6b9e37ab",
+  "width": 864
+ },
+ "public/cord/images/cord-calib-074.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "5ec98bad1a313a15a2f58976",
+  "width": 864
+ },
+ "public/cord/images/cord-calib-075.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "6aa1830b2eadb4d565db43d4",
+  "width": 864
+ },
+ "public/cord/images/cord-calib-077.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "fba035a02e84e4127967a8a8",
+  "width": 864
+ },
+ "public/cord/images/cord-calib-080.png": {
+  "height": 1478,
+  "page": 0,
+  "problem": null,
+  "sha": "7284f137ee0cdee8f971338e",
+  "width": 1108
+ },
+ "public/cord/images/cord-calib-081.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "32234dde74f4a5c9be6ff57a",
+  "width": 864
+ },
+ "public/cord/images/cord-calib-082.png": {
+  "height": 1152,
+  "page": 0,
+  "problem": null,
+  "sha": "4d6aacd5fdec31064aea696f",
+  "width": 576
+ },
+ "public/cord/images/cord-calib-084.png": {
+  "height": 1728,
+  "page": 0,
+  "problem": null,
+  "sha": "9f4fdaf2cd11a54661e658cb",
+  "width": 1152
+ },
+ "public/cord/images/cord-calib-085.png": {
+  "height": 4096,
+  "page": 0,
+  "problem": null,
+  "sha": "9f63e5132da4941508f4b59f",
+  "width": 2304
+ },
+ "public/cord/images/cord-calib-087.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "c34670a58ad43c66740281fa",
+  "width": 864
+ },
+ "public/cord/images/cord-calib-089.png": {
+  "height": 648,
+  "page": 0,
+  "problem": null,
+  "sha": "eb45071fec2346e935425e16",
+  "width": 432
+ },
+ "public/cord/images/cord-calib-091.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "d00a1fafe68c09e7cb9fd6d1",
+  "width": 576
+ },
+ "public/cord/images/cord-calib-095.png": {
+  "height": 1280,
+  "page": 0,
+  "problem": null,
+  "sha": "c581efe94a4259bef3cfbd63",
+  "width": 720
+ },
+ "public/cord/images/cord-calib-096.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "2768e5767552f0f324837a89",
+  "width": 864
+ },
+ "public/cord/images/cord-calib-097.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "3e97880fa9f48761d3dce272",
+  "width": 864
+ },
+ "public/cord/images/cord-calib-098.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "6aa0ee114a449a60869d0ff0",
+  "width": 576
+ },
+ "public/cord/images/cord-test-000.png": {
+  "height": 648,
+  "page": 0,
+  "problem": null,
+  "sha": "8612d04b70f430f3aef07fbb",
+  "width": 432
+ },
+ "public/cord/images/cord-test-001.png": {
+  "height": 1280,
+  "page": 0,
+  "problem": null,
+  "sha": "5852cbe48df03646524e717e",
+  "width": 960
+ },
+ "public/cord/images/cord-test-002.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "571ac6af26e75de8c06747a8",
+  "width": 864
+ },
+ "public/cord/images/cord-test-003.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "8f73f0c4803ea8815040a50e",
+  "width": 864
+ },
+ "public/cord/images/cord-test-004.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "8f3eee7068c96e86cdb2e4b5",
+  "width": 864
+ },
+ "public/cord/images/cord-test-005.png": {
+  "height": 4096,
+  "page": 0,
+  "problem": null,
+  "sha": "0b63b666b54ea615d1d05733",
+  "width": 2304
+ },
+ "public/cord/images/cord-test-006.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "1c091eb7436b3e5a813eb649",
+  "width": 864
+ },
+ "public/cord/images/cord-test-008.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "58716693a6c0733358e66e64",
+  "width": 864
+ },
+ "public/cord/images/cord-test-009.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "0411c4d9beb9be65165fdb70",
+  "width": 576
+ },
+ "public/cord/images/cord-test-011.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "d92479ab212713e7a65e56aa",
+  "width": 576
+ },
+ "public/cord/images/cord-test-013.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "ca4bf89562b3f55c2c91968c",
+  "width": 864
+ },
+ "public/cord/images/cord-test-014.png": {
+  "height": 3264,
+  "page": 0,
+  "problem": null,
+  "sha": "9dcf1f9f86c909b762767cb0",
+  "width": 1836
+ },
+ "public/cord/images/cord-test-015.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "f1cd67a7d67d04ba8d5b6855",
+  "width": 576
+ },
+ "public/cord/images/cord-test-016.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "eef326565b3945217a69afd8",
+  "width": 864
+ },
+ "public/cord/images/cord-test-018.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "88c35bbd2e2a634e89f2c5bf",
+  "width": 576
+ },
+ "public/cord/images/cord-test-020.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "6213439292eb4c2ad7e04afa",
+  "width": 864
+ },
+ "public/cord/images/cord-test-021.png": {
+  "height": 1280,
+  "page": 0,
+  "problem": null,
+  "sha": "f4ec833b7b577f3921104677",
+  "width": 960
+ },
+ "public/cord/images/cord-test-022.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "707ccec39b2fc656f51ecc72",
+  "width": 864
+ },
+ "public/cord/images/cord-test-023.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "fd95d923b0bbed4f81238a79",
+  "width": 864
+ },
+ "public/cord/images/cord-test-025.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "abad751ddbbe3188195a9f50",
+  "width": 864
+ },
+ "public/cord/images/cord-test-028.png": {
+  "height": 1728,
+  "page": 0,
+  "problem": null,
+  "sha": "d94cc999dbef6b8384afd158",
+  "width": 1152
+ },
+ "public/cord/images/cord-test-029.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "1f065c268473d727282005e5",
+  "width": 864
+ },
+ "public/cord/images/cord-test-030.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "52879816c28ebc3a7bc777c3",
+  "width": 864
+ },
+ "public/cord/images/cord-test-031.png": {
+  "height": 4096,
+  "page": 0,
+  "problem": null,
+  "sha": "0052502fe9b8b69cb503076c",
+  "width": 2304
+ },
+ "public/cord/images/cord-test-032.png": {
+  "height": 3264,
+  "page": 0,
+  "problem": null,
+  "sha": "1ff069117e26f17429071924",
+  "width": 1836
+ },
+ "public/cord/images/cord-test-033.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "c0561fcfa9cd1aea727ae12b",
+  "width": 576
+ },
+ "public/cord/images/cord-test-034.png": {
+  "height": 624,
+  "page": 0,
+  "problem": null,
+  "sha": "09ad2a1a4d2275e69ba57b60",
+  "width": 320
+ },
+ "public/cord/images/cord-test-035.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "453a4ad5aadf63b2a7efdfa0",
+  "width": 864
+ },
+ "public/cord/images/cord-test-036.png": {
+  "height": 4096,
+  "page": 0,
+  "problem": null,
+  "sha": "d01a1be5ce3dac70b0ddddb2",
+  "width": 2304
+ },
+ "public/cord/images/cord-test-037.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "885a3bc80bdaff2a5a8440ab",
+  "width": 576
+ },
+ "public/cord/images/cord-test-038.png": {
+  "height": 4096,
+  "page": 0,
+  "problem": null,
+  "sha": "b7afc72ae79e1c0b23b46c83",
+  "width": 2304
+ },
+ "public/cord/images/cord-test-040.png": {
+  "height": 640,
+  "page": 0,
+  "problem": null,
+  "sha": "58a6ddce5023e3ce90f9b2fd",
+  "width": 450
+ },
+ "public/cord/images/cord-test-041.png": {
+  "height": 1152,
+  "page": 0,
+  "problem": null,
+  "sha": "994b983a7f51670ca67b35bb",
+  "width": 648
+ },
+ "public/cord/images/cord-test-042.png": {
+  "height": 3264,
+  "page": 0,
+  "problem": null,
+  "sha": "6918a74b515e404d304d3326",
+  "width": 1836
+ },
+ "public/cord/images/cord-test-043.png": {
+  "height": 4096,
+  "page": 0,
+  "problem": null,
+  "sha": "8866ed24092f986e451e7a1b",
+  "width": 2304
+ },
+ "public/cord/images/cord-test-044.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "a5063e010cce24d1b1b91592",
+  "width": 864
+ },
+ "public/cord/images/cord-test-045.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "67503d672ef23dc9805f7821",
+  "width": 864
+ },
+ "public/cord/images/cord-test-046.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "1e237ed0ae2f24fe952a8655",
+  "width": 864
+ },
+ "public/cord/images/cord-test-047.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "568bd64dc2b183936b666993",
+  "width": 864
+ },
+ "public/cord/images/cord-test-048.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "d686ae743789cf4c8366f064",
+  "width": 864
+ },
+ "public/cord/images/cord-test-049.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "586d99b4bbdaed4f0aa9f951",
+  "width": 576
+ },
+ "public/cord/images/cord-test-051.png": {
+  "height": 1280,
+  "page": 0,
+  "problem": null,
+  "sha": "d7bb9ae6973048a5fccafd25",
+  "width": 720
+ },
+ "public/cord/images/cord-test-052.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "37e9b779d3316249de7c622d",
+  "width": 864
+ },
+ "public/cord/images/cord-test-053.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "def32b0764325a94ef34f733",
+  "width": 864
+ },
+ "public/cord/images/cord-test-054.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "d29880f5c28ce8e8ab6ba278",
+  "width": 864
+ },
+ "public/cord/images/cord-test-055.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "07ae62e2d56b156014acc0f4",
+  "width": 864
+ },
+ "public/cord/images/cord-test-056.png": {
+  "height": 1728,
+  "page": 0,
+  "problem": null,
+  "sha": "bd0f59b52e491495518284f6",
+  "width": 1152
+ },
+ "public/cord/images/cord-test-057.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "5247f1a4f69149e499d84965",
+  "width": 576
+ },
+ "public/cord/images/cord-test-058.png": {
+  "height": 3264,
+  "page": 0,
+  "problem": null,
+  "sha": "0f6a25eb66f3aac732d270cb",
+  "width": 1836
+ },
+ "public/cord/images/cord-test-059.png": {
+  "height": 4032,
+  "page": 0,
+  "problem": null,
+  "sha": "e0dde2c7e46f02fedae4671b",
+  "width": 3024
+ },
+ "public/cord/images/cord-test-060.png": {
+  "height": 1280,
+  "page": 0,
+  "problem": null,
+  "sha": "69bc755f567870a719b4e87d",
+  "width": 720
+ },
+ "public/cord/images/cord-test-061.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "d353b8f5a91a1fb031bbde6b",
+  "width": 576
+ },
+ "public/cord/images/cord-test-062.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "bd0c6740660e5ca298761938",
+  "width": 864
+ },
+ "public/cord/images/cord-test-063.png": {
+  "height": 1280,
+  "page": 0,
+  "problem": null,
+  "sha": "dd39eb958a1042cd9fc81690",
+  "width": 776
+ },
+ "public/cord/images/cord-test-065.png": {
+  "height": 1706,
+  "page": 0,
+  "problem": null,
+  "sha": "dda62a3fee5393ff52b18d3e",
+  "width": 960
+ },
+ "public/cord/images/cord-test-067.png": {
+  "height": 648,
+  "page": 0,
+  "problem": null,
+  "sha": "973f21ee745adfd47d11fdcc",
+  "width": 432
+ },
+ "public/cord/images/cord-test-068.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "e7f54a6d84378dfc718d3843",
+  "width": 576
+ },
+ "public/cord/images/cord-test-069.png": {
+  "height": 4096,
+  "page": 0,
+  "problem": null,
+  "sha": "c9a3e92bfd1cfd408bee1695",
+  "width": 2304
+ },
+ "public/cord/images/cord-test-073.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "f7d3da827f59c0623be946b2",
+  "width": 864
+ },
+ "public/cord/images/cord-test-075.png": {
+  "height": 648,
+  "page": 0,
+  "problem": null,
+  "sha": "30005de028db6cf9f6bee01d",
+  "width": 432
+ },
+ "public/cord/images/cord-test-076.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "bebf2e07acd27c26005e459e",
+  "width": 864
+ },
+ "public/cord/images/cord-test-077.png": {
+  "height": 4096,
+  "page": 0,
+  "problem": null,
+  "sha": "88b51b28d0f0f0ac44a3562c",
+  "width": 2304
+ },
+ "public/cord/images/cord-test-078.png": {
+  "height": 4096,
+  "page": 0,
+  "problem": null,
+  "sha": "5c3cce99134902f5a5c39900",
+  "width": 2304
+ },
+ "public/cord/images/cord-test-079.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "027f8ee65ccc34bad7908f1b",
+  "width": 576
+ },
+ "public/cord/images/cord-test-080.png": {
+  "height": 648,
+  "page": 0,
+  "problem": null,
+  "sha": "e37ed26e77e90f45a0ad33dc",
+  "width": 432
+ },
+ "public/cord/images/cord-test-081.png": {
+  "height": 4096,
+  "page": 0,
+  "problem": null,
+  "sha": "1a4f42860f78a058e3df4601",
+  "width": 2304
+ },
+ "public/cord/images/cord-test-082.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "5f93bc30f680281efbdf8f6f",
+  "width": 864
+ },
+ "public/cord/images/cord-test-083.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "28a8c9e154f9971aaae01212",
+  "width": 864
+ },
+ "public/cord/images/cord-test-084.png": {
+  "height": 1280,
+  "page": 0,
+  "problem": null,
+  "sha": "a4116bc24ae37dffbc8d2dff",
+  "width": 605
+ },
+ "public/cord/images/cord-test-085.png": {
+  "height": 2364,
+  "page": 0,
+  "problem": null,
+  "sha": "6d7603d5045a6b875a17b1dc",
+  "width": 1773
+ },
+ "public/cord/images/cord-test-087.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "6fab317555c829586943f96f",
+  "width": 864
+ },
+ "public/cord/images/cord-test-089.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "6b4557206c3f9ad821bbdcb5",
+  "width": 864
+ },
+ "public/cord/images/cord-test-090.png": {
+  "height": 1478,
+  "page": 0,
+  "problem": null,
+  "sha": "ccff186ccabcd127b9ce54bb",
+  "width": 1108
+ },
+ "public/cord/images/cord-test-092.png": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "131598f69d0706df9e3c7fe7",
+  "width": 576
+ },
+ "public/cord/images/cord-test-093.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "fa9b5f2a3fd62199e328487d",
+  "width": 864
+ },
+ "public/cord/images/cord-test-095.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "2421927a28224bf7bf5b952e",
+  "width": 864
+ },
+ "public/cord/images/cord-test-097.png": {
+  "height": 616,
+  "page": 0,
+  "problem": null,
+  "sha": "4c2016fa28f5a8e5b6acfd76",
+  "width": 476
+ },
+ "public/cord/images/cord-test-098.png": {
+  "height": 2048,
+  "page": 0,
+  "problem": null,
+  "sha": "d7f3c76c6562fe034942b11f",
+  "width": 2048
+ },
+ "public/cord/images/cord-test-099.png": {
+  "height": 1296,
+  "page": 0,
+  "problem": null,
+  "sha": "250d56fd7a00f4eab720a28d",
+  "width": 864
+ },
+ "public/realdoc/images/realdoc-finance_1.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "47df7184784f0fcdaff3e661",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_10.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "b55ddde6fb55cfd221ac7ee0",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_11.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "584ef8a5a82d3d904173ebcc",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_119.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "3257ac8a6504e511063248d8",
+  "width": 1328
+ },
+ "public/realdoc/images/realdoc-finance_121.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "5192183fdb2892e57b597b2c",
+  "width": 1415
+ },
+ "public/realdoc/images/realdoc-finance_124.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "3242f9e740dcd105f5b7b2de",
+  "width": 1415
+ },
+ "public/realdoc/images/realdoc-finance_127.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "a0df11024cbd7fd2012cd548",
+  "width": 1415
+ },
+ "public/realdoc/images/realdoc-finance_134.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "36df924b87272aac4cc93748",
+  "width": 1415
+ },
+ "public/realdoc/images/realdoc-finance_144.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "6fa8d568e4a61f205df4c79c",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_147.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "fdac81aa0adda56c40070811",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_154.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "c0079acb2ca1280a90853d51",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_156.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "691dd8d4c35b47523e4dcec6",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_158.jpg": {
+  "height": 2001,
+  "page": 0,
+  "problem": null,
+  "sha": "7249b90424c59b366a562b44",
+  "width": 1540
+ },
+ "public/realdoc/images/realdoc-finance_22.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "b39dc70e893ae29ffab570a7",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_24.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "f0d3514906334d7b68eb4289",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_40.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "d238fa7174de2bb2195f7e94",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_41.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "bcef0fa24db8c92940fbc99a",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_5.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "fe2a593d53462c2e8817cd46",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_53.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "58aaea7534ba2d84c7eb4041",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_54.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "1751ad917dc7ddec964750b1",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_6.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "fb3095d7833079a139428962",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_62.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "93cd708f05386e8b0262e218",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_64.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "a2969c6dfb584887aef2005f",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_72.jpg": {
+  "height": 1415,
+  "page": 0,
+  "problem": null,
+  "sha": "ea7d0d640585637531f0f19b",
+  "width": 2000
+ },
+ "public/realdoc/images/realdoc-finance_73.jpg": {
+  "height": 1415,
+  "page": 0,
+  "problem": null,
+  "sha": "71b2f962a4dce219d04ff3eb",
+  "width": 2000
+ },
+ "public/realdoc/images/realdoc-finance_76.jpg": {
+  "height": 1415,
+  "page": 0,
+  "problem": null,
+  "sha": "3d740193dd31dadad04dc09d",
+  "width": 2000
+ },
+ "public/realdoc/images/realdoc-finance_81.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "4e9bef546890d238562254c9",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_84.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "83a38b14037505ec5f9a1019",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_85.jpg": {
+  "height": 1415,
+  "page": 0,
+  "problem": null,
+  "sha": "db736f0be42f580ee2b7d65d",
+  "width": 2000
+ },
+ "public/realdoc/images/realdoc-finance_86.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "b58129b8ae86d5f0f6113db6",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_87.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "fd09a60b6e973c4af876d7b7",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_88.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "9cef6455923b7de32328c826",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_9.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "6b516d699fa10d8612b5943e",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_93.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "0296b10be58fb3de6ec70483",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_94.jpg": {
+  "height": 1932,
+  "page": 0,
+  "problem": null,
+  "sha": "52c976b3754d08a4e0451d10",
+  "width": 1500
+ },
+ "public/realdoc/images/realdoc-finance_95.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "53893fee10791ecc7c3440d3",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-finance_96.jpg": {
+  "height": 1936,
+  "page": 0,
+  "problem": null,
+  "sha": "bcb5ac3b36ecf2b133f42b39",
+  "width": 1500
+ },
+ "public/realdoc/images/realdoc-finance_99.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "5a362c7af0634911984d2f96",
+  "width": 1199
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_1.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "0f4b54e02eab6be2db88f9c7",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_16.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "e52e06c32452831dd171857a",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_17.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "8fd908ef4f571870509ded3e",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_2.jpg": {
+  "height": 1125,
+  "page": 0,
+  "problem": null,
+  "sha": "86c7fcef89d1920f0279eeeb",
+  "width": 2001
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_22.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "bae41711de93096fc35f98b5",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_30.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "f794609c57a556c06804b496",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_31.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "eb14303ee7258a8b1dc40081",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_35.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "b7deaba9b5863b5f1af03d95",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_36.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "b1622ac21dad44fe52fc7e88",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_39.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "d6c1f7c4693dd3d673b1bcc8",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_42.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "804bb61222ad56be7c82a188",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_44.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "f37f582c49994637f0a7d25b",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_46.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "52f8f711abde7d3b17c858ae",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_47.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "184fadb3d73937e2ba683b20",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_5.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "8c37f943197eca1b329c9313",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_60.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "1626fbe5553a7d441fdba890",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_64.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "207d4dbdbb464211cc25a6db",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_68.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "06f5783c9fb0fbbb0ff4cb12",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_70.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "5b63e8478411b2ec410968f6",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-medical_healthcare_8.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "010c9f0e1d5c002e5ff3afd1",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-mortgage_10.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "e8cd96a8557266b85b9fcfd3",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-mortgage_11.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "d1e1ff6a612eaa5f14ae5dcb",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-mortgage_186.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "61c3dcf4bc8c1ce413582702",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-mortgage_194.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "7376d5780ff164e9420ad61d",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-mortgage_21.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "abae753baafddf0eae377c86",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-mortgage_220.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "a99e92dd9bc6182b9fcd20aa",
+  "width": 1334
+ },
+ "public/realdoc/images/realdoc-mortgage_3.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "028bf0a983fe44411e42f42c",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-mortgage_32.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "1f3be218c1c5832aeb1e6bfe",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-mortgage_36.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "3b3b1df6462e14199a6a396a",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-mortgage_40.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "0cd7eeb677f09e52174759a9",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-mortgage_42.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "eb1f14f946f4301e9385a9de",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-mortgage_43.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "45004292bb75b33fc0bfe6bc",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-mortgage_45.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "d335a9411138c5abbd5eb88e",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-mortgage_46.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "7df41c417b69a4226789ce1d",
+  "width": 1215
+ },
+ "public/realdoc/images/realdoc-mortgage_47.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "db42fd6f59598aa253bc8857",
+  "width": 1215
+ },
+ "public/realdoc/images/realdoc-mortgage_5.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "316a25c71f2f9afd17626976",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-mortgage_50.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "052ed7ecc23dda6ace0ac444",
+  "width": 1215
+ },
+ "public/realdoc/images/realdoc-mortgage_51.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "b379a5e581a5ff0d0cedfced",
+  "width": 1215
+ },
+ "public/realdoc/images/realdoc-mortgage_54.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "8cc612f4ce2c680bc34ba362",
+  "width": 1215
+ },
+ "public/realdoc/images/realdoc-mortgage_56.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "5c0b4fb65490b5f485a72202",
+  "width": 1215
+ },
+ "public/realdoc/images/realdoc-mortgage_62.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "41443292e2d405a966b261db",
+  "width": 1215
+ },
+ "public/realdoc/images/realdoc-mortgage_63.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "59776287d34518240deeb259",
+  "width": 1215
+ },
+ "public/realdoc/images/realdoc-mortgage_65.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "ec1eff912178cfc5358078e4",
+  "width": 1215
+ },
+ "public/realdoc/images/realdoc-mortgage_67.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "623db05f32ebc3e81049a5c0",
+  "width": 1215
+ },
+ "public/realdoc/images/realdoc-mortgage_70.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "24283338693e1e805c85f306",
+  "width": 1215
+ },
+ "public/realdoc/images/realdoc-mortgage_76.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "c041d95ee7ff4fa6e49e2e3e",
+  "width": 1215
+ },
+ "public/realdoc/images/realdoc-mortgage_9.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "308fec2a4141ba7665e2d763",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-mortgage_91.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "b2b1b091055be1258a17717e",
+  "width": 1215
+ },
+ "public/realdoc/images/realdoc-mortgage_92.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "06ee302a86aefd6983acd471",
+  "width": 1215
+ },
+ "public/realdoc/images/realdoc-mortgage_95.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "c0e78ab1cb3b6cc5a155fd0c",
+  "width": 1215
+ },
+ "public/realdoc/images/realdoc-mortgage_98.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "f49ef4cbcaae8d4b2c15b30a",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-supply_chain_1.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "f71afb6b046f070f1fd9ffa9",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-supply_chain_10.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "1a9c46c0482310ce7e66114c",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-supply_chain_11.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "1a14e39356e4d763d13f9bba",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-supply_chain_16.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "a96ff355d8b627f4d8b0cd5f",
+  "width": 1416
+ },
+ "public/realdoc/images/realdoc-supply_chain_18.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "037dacb5af26b62cabb95680",
+  "width": 1416
+ },
+ "public/realdoc/images/realdoc-supply_chain_20.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "27f560d22b5886bfdb743cb5",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-supply_chain_21.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "08829dabf5872c86c8a23141",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-supply_chain_23.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "9d652472ffe1d1bd86758d56",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-supply_chain_24.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "d4907829deaa46c8471eb41a",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-supply_chain_3.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "22d75cdf535bc59fb4795b4d",
+  "width": 1546
+ },
+ "public/realdoc/images/realdoc-supply_chain_6.jpg": {
+  "height": 2000,
+  "page": 0,
+  "problem": null,
+  "sha": "88176ed47a350122b707a64e",
+  "width": 1546
+ },
+ "public/sroie/images/sroie-calib-X00016469622.jpg": {
+  "height": 933,
+  "page": 0,
+  "problem": null,
+  "sha": "6f2d9dd4a2a734f002e60ea6",
+  "width": 461
+ },
+ "public/sroie/images/sroie-calib-X00016469676.jpg": {
+  "height": 797,
+  "page": 0,
+  "problem": null,
+  "sha": "392290ff4cfa92961fc7e186",
+  "width": 463
+ },
+ "public/sroie/images/sroie-calib-X51005255805.jpg": {
+  "height": 1656,
+  "page": 0,
+  "problem": null,
+  "sha": "361a527fc6e7fc83d31ecca4",
+  "width": 873
+ },
+ "public/sroie/images/sroie-calib-X51005268400.jpg": {
+  "height": 1390,
+  "page": 0,
+  "problem": null,
+  "sha": "0fb6620c97b4c4076ee679bd",
+  "width": 807
+ },
+ "public/sroie/images/sroie-calib-X51005441401.jpg": {
+  "height": 1131,
+  "page": 0,
+  "problem": null,
+  "sha": "ce18cb31b43c657fc6ded7d5",
+  "width": 619
+ },
+ "public/sroie/images/sroie-calib-X51005442341.jpg": {
+  "height": 1527,
+  "page": 0,
+  "problem": null,
+  "sha": "36c5a04f773cea09fa5a0ed8",
+  "width": 1080
+ },
+ "public/sroie/images/sroie-calib-X51005442378.jpg": {
+  "height": 1528,
+  "page": 0,
+  "problem": null,
+  "sha": "40bd9d5a071f53dfd12f38c6",
+  "width": 1080
+ },
+ "public/sroie/images/sroie-calib-X51005447848.jpg": {
+  "height": 1987,
+  "page": 0,
+  "problem": null,
+  "sha": "b71a9c4a1225b8c1ac39ccfc",
+  "width": 932
+ },
+ "public/sroie/images/sroie-calib-X51005568827.jpg": {
+  "height": 2439,
+  "page": 0,
+  "problem": null,
+  "sha": "ba9e4877d628a6a907c25454",
+  "width": 944
+ },
+ "public/sroie/images/sroie-calib-X51005568899.jpg": {
+  "height": 1644,
+  "page": 0,
+  "problem": null,
+  "sha": "32a1d6f08d0c577bb3e8d253",
+  "width": 932
+ },
+ "public/sroie/images/sroie-calib-X51005705760.jpg": {
+  "height": 2897,
+  "page": 0,
+  "problem": null,
+  "sha": "0441f983c9ac14b20da05fed",
+  "width": 892
+ },
+ "public/sroie/images/sroie-calib-X51005711456.jpg": {
+  "height": 2779,
+  "page": 0,
+  "problem": null,
+  "sha": "5f05b5585825156a0de7cee3",
+  "width": 936
+ },
+ "public/sroie/images/sroie-calib-X51005712021.jpg": {
+  "height": 1072,
+  "page": 0,
+  "problem": null,
+  "sha": "16cc23e85ebecfce11d04db2",
+  "width": 584
+ },
+ "public/sroie/images/sroie-calib-X51005715010.jpg": {
+  "height": 1727,
+  "page": 0,
+  "problem": null,
+  "sha": "d11a5fa2ea62d24ad1f94d74",
+  "width": 615
+ },
+ "public/sroie/images/sroie-calib-X51005719814.jpg": {
+  "height": 1617,
+  "page": 0,
+  "problem": null,
+  "sha": "3453cec95967af3bf12d025b",
+  "width": 936
+ },
+ "public/sroie/images/sroie-calib-X51005719886.jpg": {
+  "height": 1708,
+  "page": 0,
+  "problem": null,
+  "sha": "96d9566c9744fa32e4754caa",
+  "width": 932
+ },
+ "public/sroie/images/sroie-calib-X51005719893.jpg": {
+  "height": 2017,
+  "page": 0,
+  "problem": null,
+  "sha": "ab042d34553e174400ab8863",
+  "width": 936
+ },
+ "public/sroie/images/sroie-calib-X51005742068.jpg": {
+  "height": 1331,
+  "page": 0,
+  "problem": null,
+  "sha": "02b6c23f97b412da5f0cfdcf",
+  "width": 831
+ },
+ "public/sroie/images/sroie-calib-X51005745296.jpg": {
+  "height": 2184,
+  "page": 0,
+  "problem": null,
+  "sha": "82e353ffb01005b05f9bd297",
+  "width": 786
+ },
+ "public/sroie/images/sroie-calib-X51005757304.jpg": {
+  "height": 1784,
+  "page": 0,
+  "problem": null,
+  "sha": "6b1d8503574f96bfe49ef552",
+  "width": 703
+ },
+ "public/sroie/images/sroie-calib-X51005763940.jpg": {
+  "height": 1946,
+  "page": 0,
+  "problem": null,
+  "sha": "17fd5f01f5759cdd9c7bc995",
+  "width": 740
+ },
+ "public/sroie/images/sroie-calib-X51005806716.jpg": {
+  "height": 1290,
+  "page": 0,
+  "problem": null,
+  "sha": "faabbb2264c42fd205e3c297",
+  "width": 770
+ },
+ "public/sroie/images/sroie-calib-X51006387812.jpg": {
+  "height": 1877,
+  "page": 0,
+  "problem": null,
+  "sha": "167976aeac7a2de81dd14619",
+  "width": 705
+ },
+ "public/sroie/images/sroie-calib-X51006387932.jpg": {
+  "height": 1196,
+  "page": 0,
+  "problem": null,
+  "sha": "e8de4e3aae6c63dc07d019fc",
+  "width": 742
+ },
+ "public/sroie/images/sroie-calib-X51006389893.jpg": {
+  "height": 2264,
+  "page": 0,
+  "problem": null,
+  "sha": "41ddf8766f02f50ed8821e59",
+  "width": 890
+ },
+ "public/sroie/images/sroie-calib-X51006389963.jpg": {
+  "height": 3296,
+  "page": 0,
+  "problem": null,
+  "sha": "bc1dd0c1296eddef1c893625",
+  "width": 935
+ },
+ "public/sroie/images/sroie-calib-X51006392273.jpg": {
+  "height": 1372,
+  "page": 0,
+  "problem": null,
+  "sha": "e5cd108d70646345b785189f",
+  "width": 698
+ },
+ "public/sroie/images/sroie-calib-X51006414636.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "ef345b7d12dc9e595fdccfc3",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-calib-X51006414679.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "f08ea42c460a80af39157d2a",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-calib-X51006414721.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "d44cded5c660a466e510ef21",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-calib-X51006441474.jpg": {
+  "height": 975,
+  "page": 0,
+  "problem": null,
+  "sha": "8431e40c032bf45b29c33852",
+  "width": 621
+ },
+ "public/sroie/images/sroie-calib-X51006466056.jpg": {
+  "height": 1471,
+  "page": 0,
+  "problem": null,
+  "sha": "66e82d8677b26af9015beedd",
+  "width": 587
+ },
+ "public/sroie/images/sroie-calib-X51006554833.jpg": {
+  "height": 1464,
+  "page": 0,
+  "problem": null,
+  "sha": "eaf576ecb2a0ff2861a46b57",
+  "width": 588
+ },
+ "public/sroie/images/sroie-calib-X51006555072.jpg": {
+  "height": 982,
+  "page": 0,
+  "problem": null,
+  "sha": "e71c18c40f143468d044ed13",
+  "width": 592
+ },
+ "public/sroie/images/sroie-calib-X51006556730.jpg": {
+  "height": 918,
+  "page": 0,
+  "problem": null,
+  "sha": "5e6e0247679b2ca8eb5b9633",
+  "width": 608
+ },
+ "public/sroie/images/sroie-calib-X51006619783.jpg": {
+  "height": 2068,
+  "page": 0,
+  "problem": null,
+  "sha": "d69f0a95e17d954cd57dddf7",
+  "width": 928
+ },
+ "public/sroie/images/sroie-calib-X51006619785.jpg": {
+  "height": 2900,
+  "page": 0,
+  "problem": null,
+  "sha": "05be96027bde2edec0ea1903",
+  "width": 880
+ },
+ "public/sroie/images/sroie-calib-X51006620161.jpg": {
+  "height": 2376,
+  "page": 0,
+  "problem": null,
+  "sha": "46e1321df76c6efa0baf716e",
+  "width": 884
+ },
+ "public/sroie/images/sroie-calib-X51006620414.jpg": {
+  "height": 2044,
+  "page": 0,
+  "problem": null,
+  "sha": "3056ea2229e16598de5557c2",
+  "width": 932
+ },
+ "public/sroie/images/sroie-calib-X51006679222.jpg": {
+  "height": 1347,
+  "page": 0,
+  "problem": null,
+  "sha": "6fce27f54db259949971509e",
+  "width": 615
+ },
+ "public/sroie/images/sroie-calib-X51006857071.jpg": {
+  "height": 2016,
+  "page": 0,
+  "problem": null,
+  "sha": "649f0077c4fb39752771a3d5",
+  "width": 888
+ },
+ "public/sroie/images/sroie-calib-X51006857265.jpg": {
+  "height": 2104,
+  "page": 0,
+  "problem": null,
+  "sha": "f98d8dc999955ef1113ff6fe",
+  "width": 884
+ },
+ "public/sroie/images/sroie-calib-X51006913074.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "e9f408fe0e7501540c57c5f2",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-calib-X51007225399.jpg": {
+  "height": 1526,
+  "page": 0,
+  "problem": null,
+  "sha": "3103a7346c89d32c82d6bc92",
+  "width": 621
+ },
+ "public/sroie/images/sroie-calib-X51007262328.jpg": {
+  "height": 1212,
+  "page": 0,
+  "problem": null,
+  "sha": "61ebdc7a6cd588185dfa09c1",
+  "width": 620
+ },
+ "public/sroie/images/sroie-calib-X51007419197.jpg": {
+  "height": 984,
+  "page": 0,
+  "problem": null,
+  "sha": "77f3f4a8387854e88d8b6d6b",
+  "width": 612
+ },
+ "public/sroie/images/sroie-calib-X51007846325.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "374eae5db0d453df24d4c284",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-calib-X51007846368.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "1b8aca2ca774b92988175446",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-calib-X51007846412.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "95e90312cb11cd9ceebaae70",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-calib-X51008042793.jpg": {
+  "height": 1334,
+  "page": 0,
+  "problem": null,
+  "sha": "338a0f6b34181019b4f05d0a",
+  "width": 791
+ },
+ "public/sroie/images/sroie-calib-X51008099054.jpg": {
+  "height": 2113,
+  "page": 0,
+  "problem": null,
+  "sha": "f551159faf20e2e227bfbcae",
+  "width": 932
+ },
+ "public/sroie/images/sroie-calib-X51008099073.jpg": {
+  "height": 1795,
+  "page": 0,
+  "problem": null,
+  "sha": "b754ffc3f0cbad525ac7c062",
+  "width": 932
+ },
+ "public/sroie/images/sroie-calib-X51008123450.jpg": {
+  "height": 1247,
+  "page": 0,
+  "problem": null,
+  "sha": "bc031e56a7a986969f34d808",
+  "width": 537
+ },
+ "public/sroie/images/sroie-calib-X51008123476.jpg": {
+  "height": 1295,
+  "page": 0,
+  "problem": null,
+  "sha": "d4eaa4628aef7e31c90df037",
+  "width": 532
+ },
+ "public/sroie/images/sroie-calib-X51008123586.jpg": {
+  "height": 1144,
+  "page": 0,
+  "problem": null,
+  "sha": "0cb534f2221dc93ad5a594f2",
+  "width": 622
+ },
+ "public/sroie/images/sroie-calib-X51008123599.jpg": {
+  "height": 1310,
+  "page": 0,
+  "problem": null,
+  "sha": "ff65baa84edb3e0732dd71cf",
+  "width": 622
+ },
+ "public/sroie/images/sroie-calib-X51008128052.jpg": {
+  "height": 1786,
+  "page": 0,
+  "problem": null,
+  "sha": "8717a89a1875e450d73ff7e4",
+  "width": 932
+ },
+ "public/sroie/images/sroie-calib-X51008142031.jpg": {
+  "height": 2166,
+  "page": 0,
+  "problem": null,
+  "sha": "388a631361265d850612e519",
+  "width": 932
+ },
+ "public/sroie/images/sroie-calib-X51008142032.jpg": {
+  "height": 2167,
+  "page": 0,
+  "problem": null,
+  "sha": "f8407571e96e2f59e4124793",
+  "width": 932
+ },
+ "public/sroie/images/sroie-calib-X51008164998.jpg": {
+  "height": 1636,
+  "page": 0,
+  "problem": null,
+  "sha": "53add3ec2b18cf18c1e22277",
+  "width": 793
+ },
+ "public/sroie/images/sroie-calib-X51008164999.jpg": {
+  "height": 1932,
+  "page": 0,
+  "problem": null,
+  "sha": "7227a642c2132963f70448a1",
+  "width": 791
+ },
+ "public/sroie/images/sroie-test-X00016469671.jpg": {
+  "height": 776,
+  "page": 0,
+  "problem": null,
+  "sha": "e76accfd9a2fbc9fb43b145b",
+  "width": 463
+ },
+ "public/sroie/images/sroie-test-X51005200931.jpg": {
+  "height": 1403,
+  "page": 0,
+  "problem": null,
+  "sha": "13cc0a6facb3787a88a6e1b9",
+  "width": 992
+ },
+ "public/sroie/images/sroie-test-X51005230616.jpg": {
+  "height": 1830,
+  "page": 0,
+  "problem": null,
+  "sha": "a486d14550049e7040d732c9",
+  "width": 608
+ },
+ "public/sroie/images/sroie-test-X51005268275.jpg": {
+  "height": 2333,
+  "page": 0,
+  "problem": null,
+  "sha": "8dcbd4a1cd262db07f58da70",
+  "width": 835
+ },
+ "public/sroie/images/sroie-test-X51005288570.jpg": {
+  "height": 1127,
+  "page": 0,
+  "problem": null,
+  "sha": "07d936dc5d4b62d89260878d",
+  "width": 447
+ },
+ "public/sroie/images/sroie-test-X51005301666.jpg": {
+  "height": 2333,
+  "page": 0,
+  "problem": null,
+  "sha": "8dcbd4a1cd262db07f58da70",
+  "width": 835
+ },
+ "public/sroie/images/sroie-test-X51005361906.jpg": {
+  "height": 2339,
+  "page": 0,
+  "problem": null,
+  "sha": "db092fe759d3a012cbbcdf77",
+  "width": 1654
+ },
+ "public/sroie/images/sroie-test-X51005433548.jpg": {
+  "height": 1527,
+  "page": 0,
+  "problem": null,
+  "sha": "e35d176ad73abb68f7dc6e40",
+  "width": 1080
+ },
+ "public/sroie/images/sroie-test-X51005433556.jpg": {
+  "height": 1527,
+  "page": 0,
+  "problem": null,
+  "sha": "fffa0e0974d1582656a5c0bc",
+  "width": 1080
+ },
+ "public/sroie/images/sroie-test-X51005442334.jpg": {
+  "height": 1512,
+  "page": 0,
+  "problem": null,
+  "sha": "971d184297c410d948db7740",
+  "width": 1080
+ },
+ "public/sroie/images/sroie-test-X51005442375.jpg": {
+  "height": 1528,
+  "page": 0,
+  "problem": null,
+  "sha": "1fea5be6d5b720dd5629abc7",
+  "width": 1080
+ },
+ "public/sroie/images/sroie-test-X51005442388.jpg": {
+  "height": 1528,
+  "page": 0,
+  "problem": null,
+  "sha": "067ee53050c2547774e072ef",
+  "width": 1080
+ },
+ "public/sroie/images/sroie-test-X51005444046.jpg": {
+  "height": 1620,
+  "page": 0,
+  "problem": null,
+  "sha": "f91d99e5e63179329c1e7c14",
+  "width": 793
+ },
+ "public/sroie/images/sroie-test-X51005447841.jpg": {
+  "height": 2160,
+  "page": 0,
+  "problem": null,
+  "sha": "57b1aaca4f6a4fb0029817d5",
+  "width": 932
+ },
+ "public/sroie/images/sroie-test-X51005447851.jpg": {
+  "height": 1771,
+  "page": 0,
+  "problem": null,
+  "sha": "9ea6442e34956311f087e93a",
+  "width": 928
+ },
+ "public/sroie/images/sroie-test-X51005568855.jpg": {
+  "height": 3521,
+  "page": 0,
+  "problem": null,
+  "sha": "bb069938211ebccc1063ec72",
+  "width": 936
+ },
+ "public/sroie/images/sroie-test-X51005568866.jpg": {
+  "height": 2753,
+  "page": 0,
+  "problem": null,
+  "sha": "8b5a5c0a85cf3724c6c3b771",
+  "width": 936
+ },
+ "public/sroie/images/sroie-test-X51005568887.jpg": {
+  "height": 1620,
+  "page": 0,
+  "problem": null,
+  "sha": "011c63fd4aa3f8c9f4d4db94",
+  "width": 888
+ },
+ "public/sroie/images/sroie-test-X51005568892.jpg": {
+  "height": 1900,
+  "page": 0,
+  "problem": null,
+  "sha": "d48f5e6f70ef9a1079968c80",
+  "width": 888
+ },
+ "public/sroie/images/sroie-test-X51005568895.jpg": {
+  "height": 2695,
+  "page": 0,
+  "problem": null,
+  "sha": "87d34cfb22302352524979fb",
+  "width": 932
+ },
+ "public/sroie/images/sroie-test-X51005577191.jpg": {
+  "height": 2030,
+  "page": 0,
+  "problem": null,
+  "sha": "07ccd1741db25d4ee69367c5",
+  "width": 710
+ },
+ "public/sroie/images/sroie-test-X51005605287.jpg": {
+  "height": 1204,
+  "page": 0,
+  "problem": null,
+  "sha": "39e178a39ecc276a20b18b59",
+  "width": 741
+ },
+ "public/sroie/images/sroie-test-X51005605295.jpg": {
+  "height": 1277,
+  "page": 0,
+  "problem": null,
+  "sha": "431255046b855c186c56a855",
+  "width": 593
+ },
+ "public/sroie/images/sroie-test-X51005663300.jpg": {
+  "height": 1694,
+  "page": 0,
+  "problem": null,
+  "sha": "043067362047a84db84be85c",
+  "width": 934
+ },
+ "public/sroie/images/sroie-test-X51005663310.jpg": {
+  "height": 1696,
+  "page": 0,
+  "problem": null,
+  "sha": "6a501cc9dfeea15599740a94",
+  "width": 933
+ },
+ "public/sroie/images/sroie-test-X51005663323.jpg": {
+  "height": 2390,
+  "page": 0,
+  "problem": null,
+  "sha": "580360f7f041b7a33d7d78d2",
+  "width": 888
+ },
+ "public/sroie/images/sroie-test-X51005675099.jpg": {
+  "height": 1837,
+  "page": 0,
+  "problem": null,
+  "sha": "bca60c67e225be030e3db1fc",
+  "width": 933
+ },
+ "public/sroie/images/sroie-test-X51005675103.jpg": {
+  "height": 2078,
+  "page": 0,
+  "problem": null,
+  "sha": "4450b12fa7668bb2e4adad72",
+  "width": 932
+ },
+ "public/sroie/images/sroie-test-X51005675914.jpg": {
+  "height": 2080,
+  "page": 0,
+  "problem": null,
+  "sha": "9b8831cd23e2d6ea2dcfa11c",
+  "width": 828
+ },
+ "public/sroie/images/sroie-test-X51005676548.jpg": {
+  "height": 1975,
+  "page": 0,
+  "problem": null,
+  "sha": "1fd39c2861850ae15a979d9a",
+  "width": 935
+ },
+ "public/sroie/images/sroie-test-X51005677327.jpg": {
+  "height": 1865,
+  "page": 0,
+  "problem": null,
+  "sha": "350ecf4c0b90867464c44603",
+  "width": 932
+ },
+ "public/sroie/images/sroie-test-X51005677333.jpg": {
+  "height": 2080,
+  "page": 0,
+  "problem": null,
+  "sha": "fbfc3a92f3db0f3dd45806dc",
+  "width": 933
+ },
+ "public/sroie/images/sroie-test-X51005677336.jpg": {
+  "height": 1869,
+  "page": 0,
+  "problem": null,
+  "sha": "7441998ad6074a7730d9bbb8",
+  "width": 934
+ },
+ "public/sroie/images/sroie-test-X510056849111.jpg": {
+  "height": 907,
+  "page": 0,
+  "problem": null,
+  "sha": "462401ac15e48c17410856e4",
+  "width": 439
+ },
+ "public/sroie/images/sroie-test-X51005684949.jpg": {
+  "height": 907,
+  "page": 0,
+  "problem": null,
+  "sha": "462401ac15e48c17410856e4",
+  "width": 439
+ },
+ "public/sroie/images/sroie-test-X51005705727.jpg": {
+  "height": 2155,
+  "page": 0,
+  "problem": null,
+  "sha": "7e9bb45f7e43c0a6518b3fb4",
+  "width": 1035
+ },
+ "public/sroie/images/sroie-test-X51005705784.jpg": {
+  "height": 2204,
+  "page": 0,
+  "problem": null,
+  "sha": "9799aec1656d73e45f776b9a",
+  "width": 787
+ },
+ "public/sroie/images/sroie-test-X51005710963.jpg": {
+  "height": 2526,
+  "page": 0,
+  "problem": null,
+  "sha": "5cd05445f28d4e481bc9dec9",
+  "width": 880
+ },
+ "public/sroie/images/sroie-test-X51005711443.jpg": {
+  "height": 1866,
+  "page": 0,
+  "problem": null,
+  "sha": "e837f46a0a507aa761112d0b",
+  "width": 932
+ },
+ "public/sroie/images/sroie-test-X51005711446.jpg": {
+  "height": 1781,
+  "page": 0,
+  "problem": null,
+  "sha": "0e9b7fb6893b15a8b5baa858",
+  "width": 932
+ },
+ "public/sroie/images/sroie-test-X51005715007.jpg": {
+  "height": 1811,
+  "page": 0,
+  "problem": null,
+  "sha": "de75e1a03c2023f308721ed7",
+  "width": 615
+ },
+ "public/sroie/images/sroie-test-X51005724552.jpg": {
+  "height": 2104,
+  "page": 0,
+  "problem": null,
+  "sha": "833ab2d06066c165d0bcc403",
+  "width": 928
+ },
+ "public/sroie/images/sroie-test-X51005724625.jpg": {
+  "height": 2317,
+  "page": 0,
+  "problem": null,
+  "sha": "393fa2e7b9404963ce85dacf",
+  "width": 928
+ },
+ "public/sroie/images/sroie-test-X51005724626.jpg": {
+  "height": 2319,
+  "page": 0,
+  "problem": null,
+  "sha": "839ebb1333631ccd368684cc",
+  "width": 928
+ },
+ "public/sroie/images/sroie-test-X51005724628.jpg": {
+  "height": 2209,
+  "page": 0,
+  "problem": null,
+  "sha": "a4479c5260155c1febf48a6b",
+  "width": 932
+ },
+ "public/sroie/images/sroie-test-X51005741929.jpg": {
+  "height": 2017,
+  "page": 0,
+  "problem": null,
+  "sha": "c2d6b442f0446e9585d65fae",
+  "width": 742
+ },
+ "public/sroie/images/sroie-test-X51005742110.jpg": {
+  "height": 1212,
+  "page": 0,
+  "problem": null,
+  "sha": "d987bfb30f1c52b4302357c2",
+  "width": 746
+ },
+ "public/sroie/images/sroie-test-X51005745213.jpg": {
+  "height": 1640,
+  "page": 0,
+  "problem": null,
+  "sha": "a5381b94c014797fb7e95548",
+  "width": 704
+ },
+ "public/sroie/images/sroie-test-X51005745244.jpg": {
+  "height": 1592,
+  "page": 0,
+  "problem": null,
+  "sha": "51e04e2e6f8b576d54a6355c",
+  "width": 742
+ },
+ "public/sroie/images/sroie-test-X51005745298.jpg": {
+  "height": 1433,
+  "page": 0,
+  "problem": null,
+  "sha": "d403a89c469743fda4d4f1b4",
+  "width": 749
+ },
+ "public/sroie/images/sroie-test-X51005746204.jpg": {
+  "height": 1473,
+  "page": 0,
+  "problem": null,
+  "sha": "95d405a887ea6f7fc3e897c7",
+  "width": 705
+ },
+ "public/sroie/images/sroie-test-X51005746207.jpg": {
+  "height": 2001,
+  "page": 0,
+  "problem": null,
+  "sha": "68e0e01fcdcf8594e6ec354b",
+  "width": 745
+ },
+ "public/sroie/images/sroie-test-X51005757233.jpg": {
+  "height": 1541,
+  "page": 0,
+  "problem": null,
+  "sha": "9fd2e09d5ad570fad535b6b4",
+  "width": 618
+ },
+ "public/sroie/images/sroie-test-X51005757282.jpg": {
+  "height": 1530,
+  "page": 0,
+  "problem": null,
+  "sha": "adfe228761461daf2c4e5b2d",
+  "width": 689
+ },
+ "public/sroie/images/sroie-test-X51005757292.jpg": {
+  "height": 1233,
+  "page": 0,
+  "problem": null,
+  "sha": "8c4f3ea4e523d5cc9cb773c9",
+  "width": 709
+ },
+ "public/sroie/images/sroie-test-X51005763958.jpg": {
+  "height": 1625,
+  "page": 0,
+  "problem": null,
+  "sha": "4d81f780d20dc35a767bfa95",
+  "width": 742
+ },
+ "public/sroie/images/sroie-test-X51005763964.jpg": {
+  "height": 1217,
+  "page": 0,
+  "problem": null,
+  "sha": "98c1e56134c7858159f06be1",
+  "width": 745
+ },
+ "public/sroie/images/sroie-test-X51005764031.jpg": {
+  "height": 1866,
+  "page": 0,
+  "problem": null,
+  "sha": "500dc6218d2eb7368ed38c5c",
+  "width": 747
+ },
+ "public/sroie/images/sroie-test-X51005764154.jpg": {
+  "height": 1778,
+  "page": 0,
+  "problem": null,
+  "sha": "f527c1352c322f842efdabb1",
+  "width": 730
+ },
+ "public/sroie/images/sroie-test-X51005806695.jpg": {
+  "height": 1280,
+  "page": 0,
+  "problem": null,
+  "sha": "a0f758b7f181436e0fc4c1f3",
+  "width": 842
+ },
+ "public/sroie/images/sroie-test-X51005806718.jpg": {
+  "height": 1579,
+  "page": 0,
+  "problem": null,
+  "sha": "8fe075fb2baa0a8703d1d801",
+  "width": 786
+ },
+ "public/sroie/images/sroie-test-X51006008081.jpg": {
+  "height": 1197,
+  "page": 0,
+  "problem": null,
+  "sha": "a2e903dc4f4722825fc8f1f3",
+  "width": 723
+ },
+ "public/sroie/images/sroie-test-X51006008082.jpg": {
+  "height": 1593,
+  "page": 0,
+  "problem": null,
+  "sha": "10a86430110adcdad9b46c09",
+  "width": 775
+ },
+ "public/sroie/images/sroie-test-X51006008083.jpg": {
+  "height": 1281,
+  "page": 0,
+  "problem": null,
+  "sha": "68b024c11986a92ee676dac2",
+  "width": 765
+ },
+ "public/sroie/images/sroie-test-X51006008105.jpg": {
+  "height": 1680,
+  "page": 0,
+  "problem": null,
+  "sha": "87931afbb72df3ac0f29d5e9",
+  "width": 745
+ },
+ "public/sroie/images/sroie-test-X51006327960.jpg": {
+  "height": 1386,
+  "page": 0,
+  "problem": null,
+  "sha": "8a9ac5d826b459285ccbd941",
+  "width": 700
+ },
+ "public/sroie/images/sroie-test-X51006329388.jpg": {
+  "height": 1388,
+  "page": 0,
+  "problem": null,
+  "sha": "f6335f9be62df520e485548c",
+  "width": 725
+ },
+ "public/sroie/images/sroie-test-X51006334742.jpg": {
+  "height": 1885,
+  "page": 0,
+  "problem": null,
+  "sha": "c8bb7178f0f88147b09e6934",
+  "width": 742
+ },
+ "public/sroie/images/sroie-test-X51006334770.jpg": {
+  "height": 1654,
+  "page": 0,
+  "problem": null,
+  "sha": "32750a3f4ce0c376cc84aad6",
+  "width": 739
+ },
+ "public/sroie/images/sroie-test-X51006335818.jpg": {
+  "height": 1708,
+  "page": 0,
+  "problem": null,
+  "sha": "6e1f3fb31348ab1cfa4737c7",
+  "width": 698
+ },
+ "public/sroie/images/sroie-test-X51006387660.jpg": {
+  "height": 1728,
+  "page": 0,
+  "problem": null,
+  "sha": "a5c99c07d0d8154efda6f730",
+  "width": 702
+ },
+ "public/sroie/images/sroie-test-X51006387973.jpg": {
+  "height": 2793,
+  "page": 0,
+  "problem": null,
+  "sha": "7a6f0e463fa88856bf827597",
+  "width": 723
+ },
+ "public/sroie/images/sroie-test-X51006388081.jpg": {
+  "height": 1557,
+  "page": 0,
+  "problem": null,
+  "sha": "4117acf236a2a57d57b6c2d3",
+  "width": 706
+ },
+ "public/sroie/images/sroie-test-X51006388089.jpg": {
+  "height": 1214,
+  "page": 0,
+  "problem": null,
+  "sha": "97d48da70bd03b977fa1298a",
+  "width": 709
+ },
+ "public/sroie/images/sroie-test-X51006389894.jpg": {
+  "height": 1791,
+  "page": 0,
+  "problem": null,
+  "sha": "466084a52246abd027b0e8a9",
+  "width": 885
+ },
+ "public/sroie/images/sroie-test-X51006392167.jpg": {
+  "height": 1158,
+  "page": 0,
+  "problem": null,
+  "sha": "fd39bb47a25072a7e842ce38",
+  "width": 745
+ },
+ "public/sroie/images/sroie-test-X51006401845.jpg": {
+  "height": 1153,
+  "page": 0,
+  "problem": null,
+  "sha": "9dffe0e5d4a52c8a9c154dcb",
+  "width": 704
+ },
+ "public/sroie/images/sroie-test-X51006401853.jpg": {
+  "height": 1404,
+  "page": 0,
+  "problem": null,
+  "sha": "b20922fadce7966f9b417141",
+  "width": 704
+ },
+ "public/sroie/images/sroie-test-X51006401940.jpg": {
+  "height": 1473,
+  "page": 0,
+  "problem": null,
+  "sha": "def81a7d96b94cb49096d222",
+  "width": 739
+ },
+ "public/sroie/images/sroie-test-X51006414532.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "677ded113808034c895f134b",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51006414593.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "4a81d25a7664065aacc2bfe5",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51006414600.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "31ee5586e30e1d5b5b4894b5",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51006414632.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "78631f437de95945b015ae04",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51006414708.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "554519f87ae042dbed7f1aed",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51006414715.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "a432872723e5d42cd979e4c1",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51006414717.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "95b155b1647ff8dcdf986f91",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51006414728.jpg": {
+  "height": 6993,
+  "page": 0,
+  "problem": null,
+  "sha": "6bac1e8e8ab2eab7b2f0887a",
+  "width": 4953
+ },
+ "public/sroie/images/sroie-test-X51006502534.jpg": {
+  "height": 1275,
+  "page": 0,
+  "problem": null,
+  "sha": "5fb609ee92ef1e6afc5f0d74",
+  "width": 435
+ },
+ "public/sroie/images/sroie-test-X51006555819.jpg": {
+  "height": 1200,
+  "page": 0,
+  "problem": null,
+  "sha": "8243a7b6f54b2cbdf45fe0c7",
+  "width": 616
+ },
+ "public/sroie/images/sroie-test-X51006556648.jpg": {
+  "height": 1216,
+  "page": 0,
+  "problem": null,
+  "sha": "8c75852080f0c9bce90385c5",
+  "width": 620
+ },
+ "public/sroie/images/sroie-test-X51006556658.jpg": {
+  "height": 1219,
+  "page": 0,
+  "problem": null,
+  "sha": "0b90eb6cfae07d5fab383e18",
+  "width": 620
+ },
+ "public/sroie/images/sroie-test-X51006556734.jpg": {
+  "height": 1208,
+  "page": 0,
+  "problem": null,
+  "sha": "958cfa458cdeae5360d2475d",
+  "width": 620
+ },
+ "public/sroie/images/sroie-test-X51006556740.jpg": {
+  "height": 1252,
+  "page": 0,
+  "problem": null,
+  "sha": "acd10061d53df0ab4e5dacd6",
+  "width": 620
+ },
+ "public/sroie/images/sroie-test-X51006556809.jpg": {
+  "height": 1208,
+  "page": 0,
+  "problem": null,
+  "sha": "cd0e832cbb281edb3d5fd609",
+  "width": 616
+ },
+ "public/sroie/images/sroie-test-X51006556812.jpg": {
+  "height": 1204,
+  "page": 0,
+  "problem": null,
+  "sha": "dd673cb3e9e234437454a989",
+  "width": 620
+ },
+ "public/sroie/images/sroie-test-X51006556821.jpg": {
+  "height": 1204,
+  "page": 0,
+  "problem": null,
+  "sha": "a43025e191767da882502ef7",
+  "width": 612
+ },
+ "public/sroie/images/sroie-test-X51006556826.jpg": {
+  "height": 1192,
+  "page": 0,
+  "problem": null,
+  "sha": "0d8f89333dfe7ed858677561",
+  "width": 616
+ },
+ "public/sroie/images/sroie-test-X51006557187.jpg": {
+  "height": 1224,
+  "page": 0,
+  "problem": null,
+  "sha": "0dcb032aa608b66c1fc5fd53",
+  "width": 620
+ },
+ "public/sroie/images/sroie-test-X51006557194.jpg": {
+  "height": 1224,
+  "page": 0,
+  "problem": null,
+  "sha": "0a023cbfe27c672f1be3ce3c",
+  "width": 616
+ },
+ "public/sroie/images/sroie-test-X51006557507.jpg": {
+  "height": 1176,
+  "page": 0,
+  "problem": null,
+  "sha": "3fc3be48985c1539ff636ba9",
+  "width": 616
+ },
+ "public/sroie/images/sroie-test-X51006619346.jpg": {
+  "height": 2339,
+  "page": 0,
+  "problem": null,
+  "sha": "5d98bceba080d127b33b5604",
+  "width": 884
+ },
+ "public/sroie/images/sroie-test-X51006619506.jpg": {
+  "height": 1838,
+  "page": 0,
+  "problem": null,
+  "sha": "08e01bf601f7f190e014aad6",
+  "width": 880
+ },
+ "public/sroie/images/sroie-test-X51006619570.jpg": {
+  "height": 2180,
+  "page": 0,
+  "problem": null,
+  "sha": "7d9be31fbfe1eba5a2f57331",
+  "width": 884
+ },
+ "public/sroie/images/sroie-test-X51006619704.jpg": {
+  "height": 2293,
+  "page": 0,
+  "problem": null,
+  "sha": "c821678b3c9090c3e459c93f",
+  "width": 884
+ },
+ "public/sroie/images/sroie-test-X51006619760.jpg": {
+  "height": 1522,
+  "page": 0,
+  "problem": null,
+  "sha": "bf5cb2b3e2d1807e727b4095",
+  "width": 888
+ },
+ "public/sroie/images/sroie-test-X51006619782.jpg": {
+  "height": 1931,
+  "page": 0,
+  "problem": null,
+  "sha": "a5016c02bccc7c3ad244ec20",
+  "width": 968
+ },
+ "public/sroie/images/sroie-test-X51006619790.jpg": {
+  "height": 1868,
+  "page": 0,
+  "problem": null,
+  "sha": "9f90c04f4765cbb013376842",
+  "width": 884
+ },
+ "public/sroie/images/sroie-test-X51006714066.jpg": {
+  "height": 1385,
+  "page": 0,
+  "problem": null,
+  "sha": "5482f68ccce11b1f33814230",
+  "width": 781
+ },
+ "public/sroie/images/sroie-test-X51006828199.jpg": {
+  "height": 1934,
+  "page": 0,
+  "problem": null,
+  "sha": "000d683e5a3e699531bc11e3",
+  "width": 936
+ },
+ "public/sroie/images/sroie-test-X51006828200.jpg": {
+  "height": 2033,
+  "page": 0,
+  "problem": null,
+  "sha": "b38925a659d539e009cc7b4e",
+  "width": 936
+ },
+ "public/sroie/images/sroie-test-X51006912976.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "0863c081010c41e7409eb5d2",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51006913018.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "c467f50d1c24d64d57b27912",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51006913061.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "e0dff77d06e740e5ca0842c0",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51007103597.jpg": {
+  "height": 1307,
+  "page": 0,
+  "problem": null,
+  "sha": "c311177c686955a5e67d0a8d",
+  "width": 775
+ },
+ "public/sroie/images/sroie-test-X51007103649.jpg": {
+  "height": 1329,
+  "page": 0,
+  "problem": null,
+  "sha": "3d24db8928da53fbfb719fef",
+  "width": 792
+ },
+ "public/sroie/images/sroie-test-X51007103687.jpg": {
+  "height": 1280,
+  "page": 0,
+  "problem": null,
+  "sha": "0446010a91465832f9d4c97b",
+  "width": 842
+ },
+ "public/sroie/images/sroie-test-X51007231274.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "2222d985ccb3ab0ecf58eded",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51007231276.jpg": {
+  "height": 6701,
+  "page": 0,
+  "problem": null,
+  "sha": "0f95c7dbf4af188bbb84cd01",
+  "width": 4854
+ },
+ "public/sroie/images/sroie-test-X51007231341.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "41695268195d03b96ffb614f",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51007231343.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "7e9f1c4379f96138985ba226",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51007231346.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "c0b4f6f006b8538a0472d8c9",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51007339116.jpg": {
+  "height": 1471,
+  "page": 0,
+  "problem": null,
+  "sha": "03fbd8deb5a2bf4c2273f83a",
+  "width": 623
+ },
+ "public/sroie/images/sroie-test-X51007339119.jpg": {
+  "height": 1471,
+  "page": 0,
+  "problem": null,
+  "sha": "59581170d83b15d0b67dc3ba",
+  "width": 623
+ },
+ "public/sroie/images/sroie-test-X51007339121.jpg": {
+  "height": 1479,
+  "page": 0,
+  "problem": null,
+  "sha": "f6ce6b8030e41da35c29ae0b",
+  "width": 623
+ },
+ "public/sroie/images/sroie-test-X51007339122.jpg": {
+  "height": 1475,
+  "page": 0,
+  "problem": null,
+  "sha": "7d964953f95e1576b5128684",
+  "width": 623
+ },
+ "public/sroie/images/sroie-test-X51007339127.jpg": {
+  "height": 1475,
+  "page": 0,
+  "problem": null,
+  "sha": "e2255c189b57802fc495ed31",
+  "width": 623
+ },
+ "public/sroie/images/sroie-test-X51007339163.jpg": {
+  "height": 1599,
+  "page": 0,
+  "problem": null,
+  "sha": "b780dfd1153445c6d2408f50",
+  "width": 627
+ },
+ "public/sroie/images/sroie-test-X51007339638.jpg": {
+  "height": 1807,
+  "page": 0,
+  "problem": null,
+  "sha": "e5a51e6c1954c770319543c6",
+  "width": 591
+ },
+ "public/sroie/images/sroie-test-X51007433809.jpg": {
+  "height": 2300,
+  "page": 0,
+  "problem": null,
+  "sha": "54ba803577436d6b3f0df913",
+  "width": 933
+ },
+ "public/sroie/images/sroie-test-X51007579714.jpg": {
+  "height": 1691,
+  "page": 0,
+  "problem": null,
+  "sha": "90a6abc10bd6655162106d50",
+  "width": 631
+ },
+ "public/sroie/images/sroie-test-X51007846266.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "e4c34a91a6f3b3b251395359",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51007846268.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "56ef5c76bb2f0e983f93d6c9",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51007846283.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "df6ba6fd2b74dd4b09b4dd47",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51007846303.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "e5bb250415a805091c970fa9",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51007846358.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "aa13de53ee36b5da00d4ca8a",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51007846360.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "f55a7cea40257a7e32379610",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51007846361.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "1d04d1bd98ff08efe8b17aec",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51007846371.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "8e1bed7e9d5b2473db981519",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51007846372.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "de2f3a9d5291aa0a6f979594",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51007846387.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "8588f8d24bd5a035e6708cc7",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51007846397.jpg": {
+  "height": 7016,
+  "page": 0,
+  "problem": null,
+  "sha": "78e0c4b9c00861e553a86ff6",
+  "width": 4961
+ },
+ "public/sroie/images/sroie-test-X51008030561.jpg": {
+  "height": 1605,
+  "page": 0,
+  "problem": null,
+  "sha": "d58cf18d01616997500deaf4",
+  "width": 787
+ },
+ "public/sroie/images/sroie-test-X51008030563.jpg": {
+  "height": 1636,
+  "page": 0,
+  "problem": null,
+  "sha": "f47dc61693832bb069446441",
+  "width": 787
+ },
+ "public/sroie/images/sroie-test-X51008042779.jpg": {
+  "height": 1708,
+  "page": 0,
+  "problem": null,
+  "sha": "86fce4660f4662a1fdb52a0c",
+  "width": 794
+ },
+ "public/sroie/images/sroie-test-X51008042780.jpg": {
+  "height": 1731,
+  "page": 0,
+  "problem": null,
+  "sha": "e9ca8a79b6d22ae51b017bdc",
+  "width": 791
+ },
+ "public/sroie/images/sroie-test-X51008042781.jpg": {
+  "height": 1471,
+  "page": 0,
+  "problem": null,
+  "sha": "736b96149f7002e0944fb4c6",
+  "width": 793
+ },
+ "public/sroie/images/sroie-test-X51008099090.jpg": {
+  "height": 1659,
+  "page": 0,
+  "problem": null,
+  "sha": "ef48cec173af6fe3c2d74685",
+  "width": 932
+ },
+ "public/sroie/images/sroie-test-X51008099100.jpg": {
+  "height": 2191,
+  "page": 0,
+  "problem": null,
+  "sha": "4c554ad208fcb7476fd3ffac",
+  "width": 932
+ },
+ "public/sroie/images/sroie-test-X51009008091.jpg": {
+  "height": 1824,
+  "page": 0,
+  "problem": null,
+  "sha": "1a0bfb1ade2aa37a33ccba07",
+  "width": 746
+ },
+ "public/sroie/images/sroie-test-X51009008095.jpg": {
+  "height": 1286,
+  "page": 0,
+  "problem": null,
+  "sha": "3c867120ac3499b731fb2ae4",
+  "width": 744
+ },
+ "stress/images/stress-calib-001.jpg": {
+  "height": 1000,
+  "page": 0,
+  "problem": null,
+  "sha": "7db9fe3767267c8e44a37563",
+  "width": 1241
+ },
+ "stress/images/stress-calib-002.jpg": {
+  "height": 1755,
+  "page": 0,
+  "problem": null,
+  "sha": "0e05f4850c5d66ac74557c3c",
+  "width": 1241
+ },
+ "stress/images/stress-calib-003.jpg": {
+  "height": 1281,
+  "page": 0,
+  "problem": null,
+  "sha": "4a300c340da33016b65013e2",
+  "width": 1241
+ },
+ "stress/images/stress-calib-004.jpg": {
+  "height": 1755,
+  "page": 0,
+  "problem": null,
+  "sha": "b0b9a20438bd772c0a8fcc7a",
+  "width": 1241
+ },
+ "stress/images/stress-calib-005.jpg": {
+  "height": 1755,
+  "page": 0,
+  "problem": null,
+  "sha": "53ac47d2f9ef7b029790419e",
+  "width": 1241
+ },
+ "stress/images/stress-calib-006.jpg": {
+  "height": 1755,
+  "page": 0,
+  "problem": null,
+  "sha": "db782c64c961ec9d2553080e",
+  "width": 1241
+ },
+ "stress/images/stress-calib-007.jpg": {
+  "height": 1000,
+  "page": 0,
+  "problem": null,
+  "sha": "a2172a6cf3f556ccdcd5328e",
+  "width": 1241
+ },
+ "stress/images/stress-calib-008.jpg": {
+  "height": 1281,
+  "page": 0,
+  "problem": null,
+  "sha": "b34a14168e33dea1844b84db",
+  "width": 1241
+ },
+ "stress/images/stress-calib-009.jpg": {
+  "height": 1755,
+  "page": 0,
+  "problem": null,
+  "sha": "80aa310cd4d3ef974734eefe",
+  "width": 1241
+ },
+ "stress/images/stress-calib-010.jpg": {
+  "height": 1755,
+  "page": 0,
+  "problem": null,
+  "sha": "f2fe2006b5e77da06245933d",
+  "width": 1241
+ },
+ "stress/images/stress-calib-011.jpg": {
+  "height": 1504,
+  "page": 0,
+  "problem": null,
+  "sha": "32016146bb5ea5561ea2e5b6",
+  "width": 1073
+ },
+ "stress/images/stress-calib-012.jpg": {
+  "height": 1503,
+  "page": 0,
+  "problem": null,
+  "sha": "bbbe0eae17625e3d12c68d7c",
+  "width": 1071
+ },
+ "stress/images/stress-calib-013.jpg": {
+  "height": 861,
+  "page": 0,
+  "problem": null,
+  "sha": "c9ddca22b9870d2f46023c08",
+  "width": 1063
+ },
+ "stress/images/stress-calib-014.jpg": {
+  "height": 1495,
+  "page": 0,
+  "problem": null,
+  "sha": "7f207244ed856f59cccbd252",
+  "width": 1059
+ },
+ "stress/images/stress-calib-015.jpg": {
+  "height": 1093,
+  "page": 0,
+  "problem": null,
+  "sha": "8bd7021eb56d4a688a56204f",
+  "width": 1059
+ },
+ "stress/images/stress-calib-016.jpg": {
+  "height": 1501,
+  "page": 0,
+  "problem": null,
+  "sha": "10dfbc5378848ee0d18be6e2",
+  "width": 1068
+ },
+ "stress/images/stress-calib-017.jpg": {
+  "height": 1491,
+  "page": 0,
+  "problem": null,
+  "sha": "97ca4e9e8452635f36e4bd58",
+  "width": 1054
+ },
+ "stress/images/stress-calib-018.jpg": {
+  "height": 1494,
+  "page": 0,
+  "problem": null,
+  "sha": "0fac7e6873f66960cacd6c6a",
+  "width": 1058
+ },
+ "stress/images/stress-calib-019.jpg": {
+  "height": 853,
+  "page": 0,
+  "problem": null,
+  "sha": "5c6df05e11ce453fec903e97",
+  "width": 1057
+ },
+ "stress/images/stress-calib-020.jpg": {
+  "height": 1109,
+  "page": 0,
+  "problem": null,
+  "sha": "b0a898e84b42799fd22b2c86",
+  "width": 1076
+ },
+ "stress/images/stress-calib-021.jpg": {
+  "height": 1501,
+  "page": 0,
+  "problem": null,
+  "sha": "732541c37e569ee28912f45e",
+  "width": 1068
+ },
+ "stress/images/stress-calib-022.jpg": {
+  "height": 1507,
+  "page": 0,
+  "problem": null,
+  "sha": "ad18621fca4cf289009a42ea",
+  "width": 1077
+ },
+ "stress/images/stress-calib-023.jpg": {
+  "height": 1508,
+  "page": 0,
+  "problem": null,
+  "sha": "e86801d844889cc859216d08",
+  "width": 1079
+ },
+ "stress/images/stress-calib-024.jpg": {
+  "height": 1470,
+  "page": 0,
+  "problem": null,
+  "sha": "ae806632e0292a0112f66859",
+  "width": 1058
+ },
+ "stress/images/stress-calib-025.jpg": {
+  "height": 808,
+  "page": 0,
+  "problem": null,
+  "sha": "0b8c6bbce1c754abd123f540",
+  "width": 972
+ },
+ "stress/images/stress-calib-026.jpg": {
+  "height": 1422,
+  "page": 0,
+  "problem": null,
+  "sha": "7cb6b763da453892b00ac698",
+  "width": 1024
+ },
+ "stress/images/stress-calib-027.jpg": {
+  "height": 1006,
+  "page": 0,
+  "problem": null,
+  "sha": "b049608666ff6eb03ece44ab",
+  "width": 992
+ },
+ "stress/images/stress-calib-028.jpg": {
+  "height": 1366,
+  "page": 0,
+  "problem": null,
+  "sha": "3a371852c709df36ac7fa7f1",
+  "width": 1015
+ },
+ "stress/images/stress-calib-029.jpg": {
+  "height": 1536,
+  "page": 0,
+  "problem": null,
+  "sha": "b7c2048984c7108a6a0236e7",
+  "width": 1105
+ },
+ "stress/images/stress-calib-030.jpg": {
+  "height": 1526,
+  "page": 0,
+  "problem": null,
+  "sha": "41bbecf1b8f4f09268cc3a37",
+  "width": 1098
+ },
+ "stress/images/stress-calib-031.jpg": {
+  "height": 799,
+  "page": 0,
+  "problem": null,
+  "sha": "a3dadae6bd0e8cd53cc14790",
+  "width": 963
+ },
+ "stress/images/stress-calib-032.jpg": {
+  "height": 1020,
+  "page": 0,
+  "problem": null,
+  "sha": "dccc00d5c51a06d63c87a3da",
+  "width": 1005
+ },
+ "stress/images/stress-calib-033.jpg": {
+  "height": 1456,
+  "page": 0,
+  "problem": null,
+  "sha": "34ec819737201a6bfaccba58",
+  "width": 1048
+ },
+ "stress/images/stress-calib-034.jpg": {
+  "height": 1441,
+  "page": 0,
+  "problem": null,
+  "sha": "fd1f0a271ac5896aee478775",
+  "width": 1104
+ },
+ "stress/images/stress-calib-035.jpg": {
+  "height": 1365,
+  "page": 0,
+  "problem": null,
+  "sha": "10dda5a3e6ed4853a68f5bac",
+  "width": 982
+ },
+ "stress/images/stress-calib-036.jpg": {
+  "height": 1251,
+  "page": 0,
+  "problem": null,
+  "sha": "5ad39a6aaa119e2ff0e7f54e",
+  "width": 894
+ },
+ "stress/images/stress-calib-037.jpg": {
+  "height": 743,
+  "page": 0,
+  "problem": null,
+  "sha": "549c6c256b7e2d080f99d5fb",
+  "width": 922
+ },
+ "stress/images/stress-calib-038.jpg": {
+  "height": 1341,
+  "page": 0,
+  "problem": null,
+  "sha": "5358cc0673fa71394f391dc0",
+  "width": 953
+ },
+ "stress/images/stress-calib-039.jpg": {
+  "height": 946,
+  "page": 0,
+  "problem": null,
+  "sha": "06187bd61bca31577bf690f5",
+  "width": 917
+ },
+ "stress/images/stress-calib-040.jpg": {
+  "height": 1345,
+  "page": 0,
+  "problem": null,
+  "sha": "cf9ba2246509b6efa65650e8",
+  "width": 965
+ },
+ "stress/images/stress-calib-041.jpg": {
+  "height": 1301,
+  "page": 0,
+  "problem": null,
+  "sha": "9d02302194c1c63e736f047d",
+  "width": 921
+ },
+ "stress/images/stress-calib-042.jpg": {
+  "height": 1346,
+  "page": 0,
+  "problem": null,
+  "sha": "04c35738b308e00312412a9f",
+  "width": 959
+ },
+ "stress/images/stress-calib-043.jpg": {
+  "height": 773,
+  "page": 0,
+  "problem": null,
+  "sha": "4e373b109a032c8f35369def",
+  "width": 953
+ },
+ "stress/images/stress-calib-044.jpg": {
+  "height": 960,
+  "page": 0,
+  "problem": null,
+  "sha": "0b343baff946e5e9c808b1c4",
+  "width": 930
+ },
+ "stress/images/stress-calib-045.jpg": {
+  "height": 1281,
+  "page": 0,
+  "problem": null,
+  "sha": "db04bd68f32abddadba73452",
+  "width": 909
+ },
+ "stress/images/stress-calib-046.jpg": {
+  "height": 1277,
+  "page": 0,
+  "problem": null,
+  "sha": "32c39a4a83ca29b0b2c17069",
+  "width": 909
+ },
+ "stress/images/stress-calib-047.jpg": {
+  "height": 1261,
+  "page": 0,
+  "problem": null,
+  "sha": "1dabc33e57fa4ace8a7caa7a",
+  "width": 907
+ },
+ "stress/images/stress-calib-048.jpg": {
+  "height": 1318,
+  "page": 0,
+  "problem": null,
+  "sha": "d96e5b4262e45ccfdf64ec90",
+  "width": 951
+ },
+ "stress/images/stress-calib-049.jpg": {
+  "height": 721,
+  "page": 0,
+  "problem": null,
+  "sha": "c0635baad395e114d82f1ce2",
+  "width": 890
+ },
+ "stress/images/stress-calib-050.jpg": {
+  "height": 1285,
+  "page": 0,
+  "problem": null,
+  "sha": "6f9c671846f743f6712842f6",
+  "width": 918
+ },
+ "stress/images/stress-calib-051.jpg": {
+  "height": 613,
+  "page": 0,
+  "problem": null,
+  "sha": "af055e676c339e26400a341e",
+  "width": 594
+ },
+ "stress/images/stress-calib-052.jpg": {
+  "height": 862,
+  "page": 0,
+  "problem": null,
+  "sha": "6e7d260d92538d508f34154d",
+  "width": 611
+ },
+ "stress/images/stress-calib-053.jpg": {
+  "height": 850,
+  "page": 0,
+  "problem": null,
+  "sha": "85b1845c152571cbc8461463",
+  "width": 607
+ },
+ "stress/images/stress-calib-054.jpg": {
+  "height": 752,
+  "page": 0,
+  "problem": null,
+  "sha": "2182d4d2fc4789cdcb2fb5d1",
+  "width": 542
+ },
+ "stress/images/stress-calib-055.jpg": {
+  "height": 434,
+  "page": 0,
+  "problem": null,
+  "sha": "dff251c21fe0bd338f5e03c2",
+  "width": 538
+ },
+ "stress/images/stress-calib-056.jpg": {
+  "height": 624,
+  "page": 0,
+  "problem": null,
+  "sha": "8a227c6419040caa66275305",
+  "width": 605
+ },
+ "stress/images/stress-calib-057.jpg": {
+  "height": 710,
+  "page": 0,
+  "problem": null,
+  "sha": "7ff6f7fb38bdab5b4fa2cfcb",
+  "width": 508
+ },
+ "stress/images/stress-calib-058.jpg": {
+  "height": 890,
+  "page": 0,
+  "problem": null,
+  "sha": "9d1ed1c144e698891249c8f9",
+  "width": 639
+ },
+ "stress/images/stress-calib-059.jpg": {
+  "height": 772,
+  "page": 0,
+  "problem": null,
+  "sha": "2798032304ab13706c87e8ec",
+  "width": 551
+ },
+ "stress/images/stress-calib-060.jpg": {
+  "height": 739,
+  "page": 0,
+  "problem": null,
+  "sha": "8a8a18e441b59060c34bcbef",
+  "width": 530
+ },
+ "stress/images/stress-calib-061.jpg": {
+  "height": 414,
+  "page": 0,
+  "problem": null,
+  "sha": "304850a10425d85b4d4d7135",
+  "width": 512
+ },
+ "stress/images/stress-calib-062.jpg": {
+  "height": 820,
+  "page": 0,
+  "problem": null,
+  "sha": "48beeb6ebd9dd07cc7aaa0af",
+  "width": 589
+ },
+ "stress/images/stress-calib-063.jpg": {
+  "height": 593,
+  "page": 0,
+  "problem": null,
+  "sha": "abb7d3949db9f0c3a5d0eeab",
+  "width": 575
+ },
+ "stress/images/stress-calib-064.jpg": {
+  "height": 746,
+  "page": 0,
+  "problem": null,
+  "sha": "fe15e75c316a48fb30c5ef40",
+  "width": 535
+ },
+ "stress/images/stress-calib-065.jpg": {
+  "height": 828,
+  "page": 0,
+  "problem": null,
+  "sha": "2bef050aa56054363799d160",
+  "width": 586
+ },
+ "stress/images/stress-calib-066.jpg": {
+  "height": 1350,
+  "page": 0,
+  "problem": null,
+  "sha": "4e1496a9f2ae7ee2107c7cff",
+  "width": 953
+ },
+ "stress/images/stress-calib-067.jpg": {
+  "height": 970,
+  "page": 0,
+  "problem": null,
+  "sha": "d5405e2cd6f0ded63b1becd0",
+  "width": 1054
+ },
+ "stress/images/stress-calib-068.jpg": {
+  "height": 1353,
+  "page": 0,
+  "problem": null,
+  "sha": "da46cf1f0e928eedf63b1878",
+  "width": 957
+ },
+ "stress/images/stress-calib-069.jpg": {
+  "height": 1209,
+  "page": 0,
+  "problem": null,
+  "sha": "c00522e0c86838b3678e9f74",
+  "width": 1055
+ },
+ "stress/images/stress-calib-070.jpg": {
+  "height": 1350,
+  "page": 0,
+  "problem": null,
+  "sha": "5a79351b5c72f1e835a0893f",
+  "width": 953
+ },
+ "stress/images/stress-calib-071.jpg": {
+  "height": 971,
+  "page": 0,
+  "problem": null,
+  "sha": "341c86ab5bb8162a0578a623",
+  "width": 1056
+ },
+ "stress/images/stress-calib-072.jpg": {
+  "height": 1358,
+  "page": 0,
+  "problem": null,
+  "sha": "634175f27e26b1dd806f742d",
+  "width": 963
+ },
+ "stress/images/stress-calib-073.jpg": {
+  "height": 1208,
+  "page": 0,
+  "problem": null,
+  "sha": "c5e213ffba5e8e6acc2e863b",
+  "width": 1054
+ },
+ "stress/images/stress-calib-074.jpg": {
+  "height": 1360,
+  "page": 0,
+  "problem": null,
+  "sha": "693b8e0ac0b1777fc167bdab",
+  "width": 966
+ },
+ "stress/images/stress-calib-075.jpg": {
+  "height": 982,
+  "page": 0,
+  "problem": null,
+  "sha": "762b4069593053f90b538df0",
+  "width": 1065
+ },
+ "stress/images/stress-calib-076.jpg": {
+  "height": 1354,
+  "page": 0,
+  "problem": null,
+  "sha": "3c3f5126ac5dae9a160e56eb",
+  "width": 957
+ },
+ "stress/images/stress-calib-077.jpg": {
+  "height": 1216,
+  "page": 0,
+  "problem": null,
+  "sha": "a17a69bf16c35807c0a30ae5",
+  "width": 1064
+ },
+ "stress/images/stress-calib-078.jpg": {
+  "height": 1362,
+  "page": 0,
+  "problem": null,
+  "sha": "e7c7e7448c2ef081e08970d5",
+  "width": 969
+ },
+ "stress/images/stress-calib-079.jpg": {
+  "height": 981,
+  "page": 0,
+  "problem": null,
+  "sha": "2c5aab56f979ec4b2d9b6273",
+  "width": 1065
+ },
+ "stress/images/stress-calib-080.jpg": {
+  "height": 1359,
+  "page": 0,
+  "problem": null,
+  "sha": "ef2ecfa706fbaf6c235c7277",
+  "width": 965
+ },
+ "stress/images/stress-calib-081.jpg": {
+  "height": 1222,
+  "page": 0,
+  "problem": null,
+  "sha": "55feb4dadfda62b2f4fb3fa3",
+  "width": 1070
+ },
+ "stress/images/stress-calib-082.jpg": {
+  "height": 1360,
+  "page": 0,
+  "problem": null,
+  "sha": "4f5f2e5be367d542192bf4ea",
+  "width": 966
+ },
+ "stress/images/stress-calib-083.jpg": {
+  "height": 1497,
+  "page": 0,
+  "problem": null,
+  "sha": "2f0c69e945018aef2fc14fdb",
+  "width": 1063
+ },
+ "stress/images/stress-calib-084.jpg": {
+  "height": 854,
+  "page": 0,
+  "problem": null,
+  "sha": "1d25bd0f8a58d466f4c23979",
+  "width": 1058
+ },
+ "stress/images/stress-calib-085.jpg": {
+  "height": 1099,
+  "page": 0,
+  "problem": null,
+  "sha": "4932106a5b18d4188a3492c7",
+  "width": 1066
+ },
+ "stress/images/stress-calib-086.jpg": {
+  "height": 1499,
+  "page": 0,
+  "problem": null,
+  "sha": "a3a90f8a46960d861aa3f48e",
+  "width": 1065
+ },
+ "stress/images/stress-calib-087.jpg": {
+  "height": 1497,
+  "page": 0,
+  "problem": null,
+  "sha": "a82032f367816a6645c9f76a",
+  "width": 1063
+ },
+ "stress/images/stress-calib-088.jpg": {
+  "height": 1503,
+  "page": 0,
+  "problem": null,
+  "sha": "5acfac31f3db24d2913557b3",
+  "width": 1072
+ },
+ "stress/images/stress-calib-089.jpg": {
+  "height": 1497,
+  "page": 0,
+  "problem": null,
+  "sha": "39ce1357bec67335124a37d3",
+  "width": 1063
+ },
+ "stress/images/stress-calib-090.jpg": {
+  "height": 852,
+  "page": 0,
+  "problem": null,
+  "sha": "af6f8dec752d75976efa6bfe",
+  "width": 1056
+ },
+ "stress/images/stress-calib-091.jpg": {
+  "height": 1501,
+  "page": 0,
+  "problem": null,
+  "sha": "57e90aec982121e22592b9a1",
+  "width": 1069
+ },
+ "stress/images/stress-calib-092.jpg": {
+  "height": 1095,
+  "page": 0,
+  "problem": null,
+  "sha": "e35bf0ab255b11e9d25ca221",
+  "width": 1061
+ },
+ "stress/images/stress-calib-093.jpg": {
+  "height": 1496,
+  "page": 0,
+  "problem": null,
+  "sha": "203a968369eefe60215e33be",
+  "width": 1061
+ },
+ "stress/images/stress-calib-094.jpg": {
+  "height": 1500,
+  "page": 0,
+  "problem": null,
+  "sha": "b5f02d7b4cbcbe0d7e221453",
+  "width": 1066
+ },
+ "stress/images/stress-calib-095.jpg": {
+  "height": 1503,
+  "page": 0,
+  "problem": null,
+  "sha": "5f3a4939d0f1d50283ff910e",
+  "width": 1071
+ },
+ "stress/images/stress-calib-096.jpg": {
+  "height": 851,
+  "page": 0,
+  "problem": null,
+  "sha": "9430b0de448223fd5aff44b0",
+  "width": 1055
+ },
+ "stress/images/stress-calib-097.jpg": {
+  "height": 1094,
+  "page": 0,
+  "problem": null,
+  "sha": "941819538ebeefcb8e004fd5",
+  "width": 1060
+ },
+ "stress/images/stress-calib-098.jpg": {
+  "height": 1496,
+  "page": 0,
+  "problem": null,
+  "sha": "7355864cb0b98e16e6dd49da",
+  "width": 1060
+ },
+ "stress/images/stress-calib-099.jpg": {
+  "height": 1499,
+  "page": 0,
+  "problem": null,
+  "sha": "ea183403cc23b29d99823712",
+  "width": 1065
+ },
+ "stress/images/stress-calib-100.jpg": {
+  "height": 1493,
+  "page": 0,
+  "problem": null,
+  "sha": "7cae7470df6d2fd9349bb485",
+  "width": 1057
+ },
+ "stress/images/stress-calib-101.jpg": {
+  "height": 1504,
+  "page": 0,
+  "problem": null,
+  "sha": "015c280194dab0f7bfaa9edc",
+  "width": 1073
+ },
+ "stress/images/stress-calib-102.jpg": {
+  "height": 864,
+  "page": 0,
+  "problem": null,
+  "sha": "2e1cacb888874e850e127927",
+  "width": 1065
+ },
+ "stress/images/stress-calib-103.jpg": {
+  "height": 1496,
+  "page": 0,
+  "problem": null,
+  "sha": "a10625806013421625066491",
+  "width": 1062
+ },
+ "stress/images/stress-calib-104.jpg": {
+  "height": 1093,
+  "page": 0,
+  "problem": null,
+  "sha": "1937fc2fecf8c1a495c52dbc",
+  "width": 1059
+ },
+ "stress/images/stress-calib-105.jpg": {
+  "height": 1493,
+  "page": 0,
+  "problem": null,
+  "sha": "17a3ee57001bc409544c06db",
+  "width": 1057
+ },
+ "stress/images/stress-calib-106.jpg": {
+  "height": 1491,
+  "page": 0,
+  "problem": null,
+  "sha": "9e9731202671e90afad5219f",
+  "width": 1054
+ },
+ "stress/images/stress-calib-107.jpg": {
+  "height": 1505,
+  "page": 0,
+  "problem": null,
+  "sha": "3c908d81a25f16e86c6a6fca",
+  "width": 1074
+ },
+ "stress/images/stress-calib-108.jpg": {
+  "height": 855,
+  "page": 0,
+  "problem": null,
+  "sha": "822588e10aee8ffb7f707e60",
+  "width": 1059
+ },
+ "stress/images/stress-calib-109.jpg": {
+  "height": 1102,
+  "page": 0,
+  "problem": null,
+  "sha": "0a442dab3062a0b36d104210",
+  "width": 1069
+ },
+ "stress/images/stress-calib-110.jpg": {
+  "height": 1493,
+  "page": 0,
+  "problem": null,
+  "sha": "e136fee549fe5781300ca69e",
+  "width": 1057
+ },
+ "stress/images/stress-calib-111.jpg": {
+  "height": 1497,
+  "page": 0,
+  "problem": null,
+  "sha": "99dde50f4ca3d7562921dcc9",
+  "width": 1063
+ },
+ "stress/images/stress-calib-112.jpg": {
+  "height": 1492,
+  "page": 0,
+  "problem": null,
+  "sha": "ae9104e572b034bfbdececf8",
+  "width": 1056
+ },
+ "stress/images/stress-calib-113.jpg": {
+  "height": 1501,
+  "page": 0,
+  "problem": null,
+  "sha": "ceeb4bd34ae68f0618158b83",
+  "width": 1068
+ },
+ "stress/images/stress-calib-114.jpg": {
+  "height": 862,
+  "page": 0,
+  "problem": null,
+  "sha": "7736c43802d1920892ae10bb",
+  "width": 1065
+ },
+ "stress/images/stress-calib-115.jpg": {
+  "height": 1501,
+  "page": 0,
+  "problem": null,
+  "sha": "add5ccb9034c0526b5e3e227",
+  "width": 1069
+ },
+ "stress/images/stress-calib-116.jpg": {
+  "height": 1090,
+  "page": 0,
+  "problem": null,
+  "sha": "0b16f9ef2c807ada7dfcb658",
+  "width": 1057
+ },
+ "stress/images/stress-calib-117.jpg": {
+  "height": 1503,
+  "page": 0,
+  "problem": null,
+  "sha": "44dcc1ed7f5396a47a56b1c2",
+  "width": 1071
+ },
+ "stress/images/stress-calib-118.jpg": {
+  "height": 1497,
+  "page": 0,
+  "problem": null,
+  "sha": "9fabe971a31f77bf12bc9c7d",
+  "width": 1062
+ },
+ "stress/images/stress-calib-119.jpg": {
+  "height": 1504,
+  "page": 0,
+  "problem": null,
+  "sha": "5c0829509e6a70b2bbbc2924",
+  "width": 1073
+ },
+ "stress/images/stress-calib-120.jpg": {
+  "height": 1502,
+  "page": 0,
+  "problem": null,
+  "sha": "42a66b32d268c60142c41edc",
+  "width": 1071
+ },
+ "stress/images/stress-calib-121.jpg": {
+  "height": 1501,
+  "page": 0,
+  "problem": null,
+  "sha": "cc3719dc22c96a4814bc299b",
+  "width": 1069
+ },
+ "stress/images/stress-calib-122.jpg": {
+  "height": 1493,
+  "page": 0,
+  "problem": null,
+  "sha": "214024c47ea39c9deea90eec",
+  "width": 1057
+ },
+ "stress/images/stress-calib-123.jpg": {
+  "height": 1497,
+  "page": 0,
+  "problem": null,
+  "sha": "3dae44b35fe166bcc4309205",
+  "width": 1063
+ },
+ "stress/images/stress-calib-124.jpg": {
+  "height": 1498,
+  "page": 0,
+  "problem": null,
+  "sha": "3511f121f56fdf216fabf248",
+  "width": 1065
+ },
+ "stress/images/stress-calib-125.jpg": {
+  "height": 1501,
+  "page": 0,
+  "problem": null,
+  "sha": "fbd4a055a707b9bed83c34d9",
+  "width": 1067
+ },
+ "stress/images/stress-calib-126.jpg": {
+  "height": 1503,
+  "page": 0,
+  "problem": null,
+  "sha": "088470c6649670f4061da102",
+  "width": 1071
+ },
+ "stress/images/stress-calib-127.jpg": {
+  "height": 1491,
+  "page": 0,
+  "problem": null,
+  "sha": "bdceea731f67480c0e1c8170",
+  "width": 1055
+ },
+ "stress/images/stress-calib-128.jpg": {
+  "height": 1501,
+  "page": 0,
+  "problem": null,
+  "sha": "d455c16002c13de3c8f82163",
+  "width": 1068
+ },
+ "stress/images/stress-calib-129.jpg": {
+  "height": 855,
+  "page": 0,
+  "problem": null,
+  "sha": "104b49772954b2d85b4234cc",
+  "width": 1059
+ },
+ "stress/images/stress-calib-130.jpg": {
+  "height": 1501,
+  "page": 0,
+  "problem": null,
+  "sha": "2b1866169cca66a505bd5ff6",
+  "width": 1070
+ },
+ "stress/images/stress-calib-131.jpg": {
+  "height": 1102,
+  "page": 0,
+  "problem": null,
+  "sha": "121391d5fa14ce60a444caec",
+  "width": 1069
+ },
+ "stress/images/stress-calib-132.jpg": {
+  "height": 1501,
+  "page": 0,
+  "problem": null,
+  "sha": "749c7342952bd6a6ffe17588",
+  "width": 1070
+ },
+ "stress/images/stress-calib-133.jpg": {
+  "height": 1501,
+  "page": 0,
+  "problem": null,
+  "sha": "26a919478dcb55c258eabf8e",
+  "width": 1069
+ },
+ "stress/images/stress-calib-134.jpg": {
+  "height": 1496,
+  "page": 0,
+  "problem": null,
+  "sha": "23ccba80b79904c15ab2c218",
+  "width": 1060
+ },
+ "stress/images/stress-calib-135.jpg": {
+  "height": 859,
+  "page": 0,
+  "problem": null,
+  "sha": "847728717cabb29554ef00df",
+  "width": 1062
+ },
+ "stress/images/stress-calib-136.jpg": {
+  "height": 1088,
+  "page": 0,
+  "problem": null,
+  "sha": "afc9e21952746db7b95f00eb",
+  "width": 1054
+ },
+ "stress/images/stress-calib-137.jpg": {
+  "height": 1495,
+  "page": 0,
+  "problem": null,
+  "sha": "49e747b987279317cf102842",
+  "width": 1059
+ },
+ "stress/images/stress-calib-138.jpg": {
+  "height": 1501,
+  "page": 0,
+  "problem": null,
+  "sha": "7dc4feeb3df89d2f289e06a4",
+  "width": 1069
+ },
+ "stress/images/stress-calib-139.jpg": {
+  "height": 1502,
+  "page": 0,
+  "problem": null,
+  "sha": "c710b2c70fd487866cd413b4",
+  "width": 1071
+ },
+ "stress/images/stress-calib-140.jpg": {
+  "height": 1493,
+  "page": 0,
+  "problem": null,
+  "sha": "e7aaa82fe2c0f445f1e0cffe",
+  "width": 1056
+ },
+ "stress/images/stress-calib-141.jpg": {
+  "height": 852,
+  "page": 0,
+  "problem": null,
+  "sha": "68f953ab8af933656fb2f22f",
+  "width": 1056
+ },
+ "stress/images/stress-calib-142.jpg": {
+  "height": 1499,
+  "page": 0,
+  "problem": null,
+  "sha": "c8d2765cfab9a52265abc98e",
+  "width": 1065
+ },
+ "stress/images/stress-calib-143.jpg": {
+  "height": 1100,
+  "page": 0,
+  "problem": null,
+  "sha": "95cc585b93690aa9e5c114d9",
+  "width": 1067
+ },
+ "stress/images/stress-calib-144.jpg": {
+  "height": 1495,
+  "page": 0,
+  "problem": null,
+  "sha": "395f46e9ecc069674d3295c0",
+  "width": 1059
+ },
+ "stress/images/stress-calib-145.jpg": {
+  "height": 1491,
+  "page": 0,
+  "problem": null,
+  "sha": "d4d2027a79d97fe74d00e561",
+  "width": 1055
+ },
+ "stress/images/stress-calib-146.jpg": {
+  "height": 1495,
+  "page": 0,
+  "problem": null,
+  "sha": "5ddb07ef14a2a1e0a7366bc4",
+  "width": 1059
+ },
+ "stress/images/stress-test-001.jpg": {
+  "height": 1755,
+  "page": 0,
+  "problem": null,
+  "sha": "4a156c2d72b0591868f6009f",
+  "width": 1241
+ },
+ "stress/images/stress-test-002.jpg": {
+  "height": 1755,
+  "page": 0,
+  "problem": null,
+  "sha": "030ece2a5e79c5af063b34ae",
+  "width": 1241
+ },
+ "stress/images/stress-test-003.jpg": {
+  "height": 1125,
+  "page": 0,
+  "problem": null,
+  "sha": "5b48b2e09762fbddfaf2c691",
+  "width": 1241
+ },
+ "stress/images/stress-test-004.jpg": {
+  "height": 1344,
+  "page": 0,
+  "problem": null,
+  "sha": "cf71636b97021441d846ee97",
+  "width": 1241
+ },
+ "stress/images/stress-test-005.jpg": {
+  "height": 1755,
+  "page": 0,
+  "problem": null,
+  "sha": "b7d1d69499667e1da3c6e0d1",
+  "width": 1241
+ },
+ "stress/images/stress-test-006.jpg": {
+  "height": 1755,
+  "page": 0,
+  "problem": null,
+  "sha": "50da3dd1e71c1966fc1d4f5a",
+  "width": 1241
+ },
+ "stress/images/stress-test-007.jpg": {
+  "height": 1755,
+  "page": 0,
+  "problem": null,
+  "sha": "7c8aba18597abdce06e8afb6",
+  "width": 1241
+ },
+ "stress/images/stress-test-008.jpg": {
+  "height": 1125,
+  "page": 0,
+  "problem": null,
+  "sha": "2a3add352d7d9a40197ab294",
+  "width": 1241
+ },
+ "stress/images/stress-test-009.jpg": {
+  "height": 1755,
+  "page": 0,
+  "problem": null,
+  "sha": "dc05bba406a88c19876c8e6c",
+  "width": 1241
+ },
+ "stress/images/stress-test-010.jpg": {
+  "height": 1755,
+  "page": 0,
+  "problem": null,
+  "sha": "5627aa2a20b5494d08a0079c",
+  "width": 1241
+ },
+ "stress/images/stress-test-011.jpg": {
+  "height": 1344,
+  "page": 0,
+  "problem": null,
+  "sha": "ec18655d17f9403f04752065",
+  "width": 1241
+ },
+ "stress/images/stress-test-012.jpg": {
+  "height": 1493,
+  "page": 0,
+  "problem": null,
+  "sha": "e5b9143dd789903ce7e87761",
+  "width": 1058
+ },
+ "stress/images/stress-test-013.jpg": {
+  "height": 1499,
+  "page": 0,
+  "problem": null,
+  "sha": "1d9bbc67a5d7264defedabaf",
+  "width": 1065
+ },
+ "stress/images/stress-test-014.jpg": {
+  "height": 1508,
+  "page": 0,
+  "problem": null,
+  "sha": "056f7eb1cff27c37bb6fbfce",
+  "width": 1078
+ },
+ "stress/images/stress-test-015.jpg": {
+  "height": 962,
+  "page": 0,
+  "problem": null,
+  "sha": "ecc4d65ac679f7fd72df33d6",
+  "width": 1059
+ },
+ "stress/images/stress-test-016.jpg": {
+  "height": 1158,
+  "page": 0,
+  "problem": null,
+  "sha": "a6509f0bf622f8434362b20c",
+  "width": 1071
+ },
+ "stress/images/stress-test-017.jpg": {
+  "height": 1508,
+  "page": 0,
+  "problem": null,
+  "sha": "36e795398cd26c2e25998bc5",
+  "width": 1079
+ },
+ "stress/images/stress-test-018.jpg": {
+  "height": 1511,
+  "page": 0,
+  "problem": null,
+  "sha": "f96dbcdbb8d3f931efe14f15",
+  "width": 1082
+ },
+ "stress/images/stress-test-019.jpg": {
+  "height": 1500,
+  "page": 0,
+  "problem": null,
+  "sha": "507e2a07d75a9b24b42729ab",
+  "width": 1067
+ },
+ "stress/images/stress-test-020.jpg": {
+  "height": 966,
+  "page": 0,
+  "problem": null,
+  "sha": "0df24591851daeb3734b5705",
+  "width": 1064
+ },
+ "stress/images/stress-test-021.jpg": {
+  "height": 1500,
+  "page": 0,
+  "problem": null,
+  "sha": "303f89eb8f5129ab5dfa3f93",
+  "width": 1066
+ },
+ "stress/images/stress-test-022.jpg": {
+  "height": 1507,
+  "page": 0,
+  "problem": null,
+  "sha": "f3dbc032a5195129975be5bb",
+  "width": 1076
+ },
+ "stress/images/stress-test-023.jpg": {
+  "height": 1162,
+  "page": 0,
+  "problem": null,
+  "sha": "8e2345eaf11bedde8ed79de1",
+  "width": 1077
+ },
+ "stress/images/stress-test-024.jpg": {
+  "height": 1496,
+  "page": 0,
+  "problem": null,
+  "sha": "c9a4208d95d044d5ffba6f64",
+  "width": 1062
+ },
+ "stress/images/stress-test-025.jpg": {
+  "height": 1498,
+  "page": 0,
+  "problem": null,
+  "sha": "5cc6ffd16682e241f8787350",
+  "width": 1065
+ },
+ "stress/images/stress-test-026.jpg": {
+  "height": 1510,
+  "page": 0,
+  "problem": null,
+  "sha": "239b1de7e35ae6e57222c2b4",
+  "width": 1081
+ },
+ "stress/images/stress-test-027.jpg": {
+  "height": 983,
+  "page": 0,
+  "problem": null,
+  "sha": "94d5404909dd180e0b8b732f",
+  "width": 1103
+ },
+ "stress/images/stress-test-028.jpg": {
+  "height": 1055,
+  "page": 0,
+  "problem": null,
+  "sha": "4df7b41e3001478f224dbc07",
+  "width": 993
+ },
+ "stress/images/stress-test-029.jpg": {
+  "height": 1428,
+  "page": 0,
+  "problem": null,
+  "sha": "9f17459e86b2e9fdf9bd28fe",
+  "width": 1028
+ },
+ "stress/images/stress-test-030.jpg": {
+  "height": 1474,
+  "page": 0,
+  "problem": null,
+  "sha": "ab8390cda0fbc34a14eaeaa0",
+  "width": 1061
+ },
+ "stress/images/stress-test-031.jpg": {
+  "height": 1336,
+  "page": 0,
+  "problem": null,
+  "sha": "844b3de324f8a630dc8f9a59",
+  "width": 1017
+ },
+ "stress/images/stress-test-032.jpg": {
+  "height": 930,
+  "page": 0,
+  "problem": null,
+  "sha": "182426c111e0cff2a6dbde83",
+  "width": 1045
+ },
+ "stress/images/stress-test-033.jpg": {
+  "height": 1439,
+  "page": 0,
+  "problem": null,
+  "sha": "c34a286167e558a6c9ae7623",
+  "width": 1035
+ },
+ "stress/images/stress-test-034.jpg": {
+  "height": 1364,
+  "page": 0,
+  "problem": null,
+  "sha": "46332d724128322f52fa0b6c",
+  "width": 1024
+ },
+ "stress/images/stress-test-035.jpg": {
+  "height": 1068,
+  "page": 0,
+  "problem": null,
+  "sha": "86ab63bd7acb06c1fa0dd6bb",
+  "width": 1003
+ },
+ "stress/images/stress-test-036.jpg": {
+  "height": 1438,
+  "page": 0,
+  "problem": null,
+  "sha": "a8f79a2748aad2349c6c581d",
+  "width": 1034
+ },
+ "stress/images/stress-test-037.jpg": {
+  "height": 1401,
+  "page": 0,
+  "problem": null,
+  "sha": "45ab7a65f38550ac543014cb",
+  "width": 1046
+ },
+ "stress/images/stress-test-038.jpg": {
+  "height": 1478,
+  "page": 0,
+  "problem": null,
+  "sha": "cbecb8be7c6d7d5440815185",
+  "width": 1064
+ },
+ "stress/images/stress-test-039.jpg": {
+  "height": 963,
+  "page": 0,
+  "problem": null,
+  "sha": "3e1ac312ecb1d3c235aa3401",
+  "width": 1081
+ },
+ "stress/images/stress-test-040.jpg": {
+  "height": 1073,
+  "page": 0,
+  "problem": null,
+  "sha": "8b8b2912f6067fcf3bb31d0a",
+  "width": 1001
+ },
+ "stress/images/stress-test-041.jpg": {
+  "height": 1332,
+  "page": 0,
+  "problem": null,
+  "sha": "3fd38eb3ada09e0a5eabdecc",
+  "width": 956
+ },
+ "stress/images/stress-test-042.jpg": {
+  "height": 1217,
+  "page": 0,
+  "problem": null,
+  "sha": "61044f73bc83d0261ca330ef",
+  "width": 866
+ },
+ "stress/images/stress-test-043.jpg": {
+  "height": 1342,
+  "page": 0,
+  "problem": null,
+  "sha": "c7e3a31dd826fb91d87e9fa9",
+  "width": 962
+ },
+ "stress/images/stress-test-044.jpg": {
+  "height": 759,
+  "page": 0,
+  "problem": null,
+  "sha": "f35a48c77415916589bd9719",
+  "width": 834
+ },
+ "stress/images/stress-test-045.jpg": {
+  "height": 1176,
+  "page": 0,
+  "problem": null,
+  "sha": "dcc8a834e28f7787bf2cda2f",
+  "width": 835
+ },
+ "stress/images/stress-test-046.jpg": {
+  "height": 1217,
+  "page": 0,
+  "problem": null,
+  "sha": "131708318b43f8bf8fa55e8b",
+  "width": 878
+ },
+ "stress/images/stress-test-047.jpg": {
+  "height": 1055,
+  "page": 0,
+  "problem": null,
+  "sha": "28121f2dbb8a4d7c27e9fc23",
+  "width": 976
+ },
+ "stress/images/stress-test-048.jpg": {
+  "height": 1274,
+  "page": 0,
+  "problem": null,
+  "sha": "4309e5851d89ac4ae848e913",
+  "width": 903
+ },
+ "stress/images/stress-test-049.jpg": {
+  "height": 1272,
+  "page": 0,
+  "problem": null,
+  "sha": "88c811696f24099b5728df0d",
+  "width": 914
+ },
+ "stress/images/stress-test-050.jpg": {
+  "height": 1372,
+  "page": 0,
+  "problem": null,
+  "sha": "37525c57fa18a7c63c16aa10",
+  "width": 984
+ },
+ "stress/images/stress-test-051.jpg": {
+  "height": 754,
+  "page": 0,
+  "problem": null,
+  "sha": "b9e508d5880cae23599fe45d",
+  "width": 830
+ },
+ "stress/images/stress-test-052.jpg": {
+  "height": 953,
+  "page": 0,
+  "problem": null,
+  "sha": "7d68c1835b8db151f1947993",
+  "width": 884
+ },
+ "stress/images/stress-test-053.jpg": {
+  "height": 1238,
+  "page": 0,
+  "problem": null,
+  "sha": "b738921df782fcc7b08f53a0",
+  "width": 889
+ },
+ "stress/images/stress-test-054.jpg": {
+  "height": 1394,
+  "page": 0,
+  "problem": null,
+  "sha": "1e77e80de95f2bcece2e25aa",
+  "width": 1008
+ },
+ "stress/images/stress-test-055.jpg": {
+  "height": 1328,
+  "page": 0,
+  "problem": null,
+  "sha": "ef2c95905b01a6162e8541e7",
+  "width": 952
+ },
+ "stress/images/stress-test-056.jpg": {
+  "height": 757,
+  "page": 0,
+  "problem": null,
+  "sha": "3d2c07df9aeaeacab6b9ff9b",
+  "width": 834
+ },
+ "stress/images/stress-test-057.jpg": {
+  "height": 875,
+  "page": 0,
+  "problem": null,
+  "sha": "ca5d8b4e6ff306dce2884865",
+  "width": 626
+ },
+ "stress/images/stress-test-058.jpg": {
+  "height": 821,
+  "page": 0,
+  "problem": null,
+  "sha": "05bb0e5b593bdc1f8adee352",
+  "width": 588
+ },
+ "stress/images/stress-test-059.jpg": {
+  "height": 556,
+  "page": 0,
+  "problem": null,
+  "sha": "a71e00f0b132c727f11f0316",
+  "width": 514
+ },
+ "stress/images/stress-test-060.jpg": {
+  "height": 749,
+  "page": 0,
+  "problem": null,
+  "sha": "e199b08500f1458a56e4a33e",
+  "width": 530
+ },
+ "stress/images/stress-test-061.jpg": {
+  "height": 822,
+  "page": 0,
+  "problem": null,
+  "sha": "6f30d2c47b6c7726fdf26ebc",
+  "width": 585
+ },
+ "stress/images/stress-test-062.jpg": {
+  "height": 880,
+  "page": 0,
+  "problem": null,
+  "sha": "cc2158c4f4ab970605d888df",
+  "width": 625
+ },
+ "stress/images/stress-test-063.jpg": {
+  "height": 497,
+  "page": 0,
+  "problem": null,
+  "sha": "3379a173cb30fe8d215357ee",
+  "width": 546
+ },
+ "stress/images/stress-test-064.jpg": {
+  "height": 592,
+  "page": 0,
+  "problem": null,
+  "sha": "7989c2c3505404c0a8c332ce",
+  "width": 546
+ },
+ "stress/images/stress-test-065.jpg": {
+  "height": 826,
+  "page": 0,
+  "problem": null,
+  "sha": "51af63dd7f366f6ca43ede35",
+  "width": 595
+ },
+ "stress/images/stress-test-066.jpg": {
+  "height": 728,
+  "page": 0,
+  "problem": null,
+  "sha": "d60aec792017817c733ae35d",
+  "width": 521
+ },
+ "stress/images/stress-test-067.jpg": {
+  "height": 825,
+  "page": 0,
+  "problem": null,
+  "sha": "7c1cb18a807639a63b12e69f",
+  "width": 593
+ },
+ "stress/images/stress-test-068.jpg": {
+  "height": 482,
+  "page": 0,
+  "problem": null,
+  "sha": "7c39283aa3261b2d929f7fc5",
+  "width": 530
+ },
+ "stress/images/stress-test-069.jpg": {
+  "height": 729,
+  "page": 0,
+  "problem": null,
+  "sha": "f10d7ff210f7535d9397bcf5",
+  "width": 522
+ },
+ "stress/images/stress-test-070.jpg": {
+  "height": 827,
+  "page": 0,
+  "problem": null,
+  "sha": "09e662e2c4914f70eaa8ddfc",
+  "width": 587
+ },
+ "stress/images/stress-test-071.jpg": {
+  "height": 632,
+  "page": 0,
+  "problem": null,
+  "sha": "7c8eddcf3ba299d8f0476d6d",
+  "width": 584
+ },
+ "stress/images/stress-test-072.jpg": {
+  "height": 815,
+  "page": 0,
+  "problem": null,
+  "sha": "4cc6cd98bb5e3c70771d0932",
+  "width": 578
+ },
+ "stress/images/stress-test-073.jpg": {
+  "height": 1358,
+  "page": 0,
+  "problem": null,
+  "sha": "2986d3f17947ec8fa3a2e27a",
+  "width": 964
+ },
+ "stress/images/stress-test-074.jpg": {
+  "height": 1084,
+  "page": 0,
+  "problem": null,
+  "sha": "c21c49a89dc05a8c5fb3151b",
+  "width": 1063
+ },
+ "stress/images/stress-test-075.jpg": {
+  "height": 1362,
+  "page": 0,
+  "problem": null,
+  "sha": "c4ef42131b5d612c2fa22288",
+  "width": 969
+ },
+ "stress/images/stress-test-076.jpg": {
+  "height": 1616,
+  "page": 0,
+  "problem": null,
+  "sha": "3aad813b1cb5d13903e531e4",
+  "width": 1064
+ },
+ "stress/images/stress-test-077.jpg": {
+  "height": 1355,
+  "page": 0,
+  "problem": null,
+  "sha": "f592b3a719a5e24c1cb00742",
+  "width": 960
+ },
+ "stress/images/stress-test-078.jpg": {
+  "height": 1080,
+  "page": 0,
+  "problem": null,
+  "sha": "857fb6b91a4d6f6366994d68",
+  "width": 1059
+ },
+ "stress/images/stress-test-079.jpg": {
+  "height": 1357,
+  "page": 0,
+  "problem": null,
+  "sha": "325e1bc25c13e902f83bfae8",
+  "width": 963
+ },
+ "stress/images/stress-test-080.jpg": {
+  "height": 1615,
+  "page": 0,
+  "problem": null,
+  "sha": "7b72b8b1c7482b5d199f90c3",
+  "width": 1060
+ },
+ "stress/images/stress-test-081.jpg": {
+  "height": 1353,
+  "page": 0,
+  "problem": null,
+  "sha": "2e1db2f00adbe7bbd474f123",
+  "width": 957
+ },
+ "stress/images/stress-test-082.jpg": {
+  "height": 1082,
+  "page": 0,
+  "problem": null,
+  "sha": "53467cb639530674b2d7a5ce",
+  "width": 1060
+ },
+ "stress/images/stress-test-083.jpg": {
+  "height": 1357,
+  "page": 0,
+  "problem": null,
+  "sha": "4c3128fc33a645dbb9a3620c",
+  "width": 962
+ },
+ "stress/images/stress-test-084.jpg": {
+  "height": 1623,
+  "page": 0,
+  "problem": null,
+  "sha": "402cc2012dfd7b1497b8872c",
+  "width": 1074
+ },
+ "stress/images/stress-test-085.jpg": {
+  "height": 1350,
+  "page": 0,
+  "problem": null,
+  "sha": "e716091345c886d745222747",
+  "width": 952
+ },
+ "stress/images/stress-test-086.jpg": {
+  "height": 1083,
+  "page": 0,
+  "problem": null,
+  "sha": "c6bb87b7e9b47a02999de27a",
+  "width": 1063
+ },
+ "stress/images/stress-test-087.jpg": {
+  "height": 1360,
+  "page": 0,
+  "problem": null,
+  "sha": "0dfab57e7a804b2fd61bcef8",
+  "width": 967
+ },
+ "stress/images/stress-test-088.jpg": {
+  "height": 1622,
+  "page": 0,
+  "problem": null,
+  "sha": "d473f4cd2de4df19b408d9c6",
+  "width": 1073
+ },
+ "stress/images/stress-test-089.jpg": {
+  "height": 1504,
+  "page": 0,
+  "problem": null,
+  "sha": "f3a3ea5dabed6bda72921337",
+  "width": 1072
+ },
+ "stress/images/stress-test-090.jpg": {
+  "height": 1496,
+  "page": 0,
+  "problem": null,
+  "sha": "36933d014bb94393d5823eb8",
+  "width": 1061
+ },
+ "stress/images/stress-test-091.jpg": {
+  "height": 969,
+  "page": 0,
+  "problem": null,
+  "sha": "f625ea6060a6d1a4634f0a76",
+  "width": 1066
+ },
+ "stress/images/stress-test-092.jpg": {
+  "height": 1152,
+  "page": 0,
+  "problem": null,
+  "sha": "72b7e76972c890e54b1d641f",
+  "width": 1065
+ },
+ "stress/images/stress-test-093.jpg": {
+  "height": 1500,
+  "page": 0,
+  "problem": null,
+  "sha": "ddcd2620ec70de0aefeaf395",
+  "width": 1066
+ },
+ "stress/images/stress-test-094.jpg": {
+  "height": 1495,
+  "page": 0,
+  "problem": null,
+  "sha": "bff754962e7c9f5eac045179",
+  "width": 1059
+ },
+ "stress/images/stress-test-095.jpg": {
+  "height": 1501,
+  "page": 0,
+  "problem": null,
+  "sha": "d39793ad3c54f008f925a858",
+  "width": 1070
+ },
+ "stress/images/stress-test-096.jpg": {
+  "height": 960,
+  "page": 0,
+  "problem": null,
+  "sha": "9c2bc162a75a8481e2fe09b3",
+  "width": 1058
+ },
+ "stress/images/stress-test-097.jpg": {
+  "height": 1500,
+  "page": 0,
+  "problem": null,
+  "sha": "60acb9d0346ad91c239480bc",
+  "width": 1067
+ },
+ "stress/images/stress-test-098.jpg": {
+  "height": 1502,
+  "page": 0,
+  "problem": null,
+  "sha": "7b8dba7d91b786beec5304cb",
+  "width": 1070
+ },
+ "stress/images/stress-test-099.jpg": {
+  "height": 1149,
+  "page": 0,
+  "problem": null,
+  "sha": "b2754013c1c903e71ce330c9",
+  "width": 1061
+ },
+ "stress/images/stress-test-100.jpg": {
+  "height": 1504,
+  "page": 0,
+  "problem": null,
+  "sha": "83fb736aeef5c46e1b9ceb92",
+  "width": 1073
+ },
+ "stress/images/stress-test-101.jpg": {
+  "height": 1504,
+  "page": 0,
+  "problem": null,
+  "sha": "adc417c058198bacd32626ba",
+  "width": 1073
+ },
+ "stress/images/stress-test-102.jpg": {
+  "height": 1496,
+  "page": 0,
+  "problem": null,
+  "sha": "40adbb5c69b0d1b6077bd20d",
+  "width": 1061
+ },
+ "stress/images/stress-test-103.jpg": {
+  "height": 963,
+  "page": 0,
+  "problem": null,
+  "sha": "9d22631f16b200c1435e034a",
+  "width": 1061
+ },
+ "stress/images/stress-test-104.jpg": {
+  "height": 1155,
+  "page": 0,
+  "problem": null,
+  "sha": "b03c7cb58bbf7f8fcce9794d",
+  "width": 1069
+ },
+ "stress/images/stress-test-105.jpg": {
+  "height": 1500,
+  "page": 0,
+  "problem": null,
+  "sha": "503c24bb36b2ffbffa570e01",
+  "width": 1066
+ },
+ "stress/images/stress-test-106.jpg": {
+  "height": 1501,
+  "page": 0,
+  "problem": null,
+  "sha": "62c9222cca6b37d9e2841cce",
+  "width": 1068
+ },
+ "stress/images/stress-test-107.jpg": {
+  "height": 1494,
+  "page": 0,
+  "problem": null,
+  "sha": "a81d63701507853789b2fbde",
+  "width": 1058
+ },
+ "stress/images/stress-test-108.jpg": {
+  "height": 963,
+  "page": 0,
+  "problem": null,
+  "sha": "5bab35327d9c2760c55dbf29",
+  "width": 1061
+ },
+ "stress/images/stress-test-109.jpg": {
+  "height": 1491,
+  "page": 0,
+  "problem": null,
+  "sha": "fb7b5b01f8ddea03a3df4b4e",
+  "width": 1054
+ },
+ "stress/images/stress-test-110.jpg": {
+  "height": 1495,
+  "page": 0,
+  "problem": null,
+  "sha": "093acd39707234739f68d46d",
+  "width": 1059
+ },
+ "stress/images/stress-test-111.jpg": {
+  "height": 1142,
+  "page": 0,
+  "problem": null,
+  "sha": "a7b5947fb311553eedfda38a",
+  "width": 1054
+ },
+ "stress/images/stress-test-112.jpg": {
+  "height": 1498,
+  "page": 0,
+  "problem": null,
+  "sha": "78caa181f9ec584749b6e6bb",
+  "width": 1064
+ },
+ "stress/images/stress-test-113.jpg": {
+  "height": 1499,
+  "page": 0,
+  "problem": null,
+  "sha": "f4979a5c5cb105b66640f782",
+  "width": 1065
+ },
+ "stress/images/stress-test-114.jpg": {
+  "height": 1494,
+  "page": 0,
+  "problem": null,
+  "sha": "0fc040c108991cde649ac3df",
+  "width": 1058
+ },
+ "stress/images/stress-test-115.jpg": {
+  "height": 961,
+  "page": 0,
+  "problem": null,
+  "sha": "65d2ac4c67675eae59eb7efe",
+  "width": 1059
+ },
+ "stress/images/stress-test-116.jpg": {
+  "height": 1147,
+  "page": 0,
+  "problem": null,
+  "sha": "272b4570aa6b1ae8ead77cd1",
+  "width": 1060
+ },
+ "stress/images/stress-test-117.jpg": {
+  "height": 1499,
+  "page": 0,
+  "problem": null,
+  "sha": "6292482ba68300633a6e65f1",
+  "width": 1065
+ },
+ "stress/images/stress-test-118.jpg": {
+  "height": 1501,
+  "page": 0,
+  "problem": null,
+  "sha": "020c7dcfc4370cecdaa4e221",
+  "width": 1070
+ },
+ "stress/images/stress-test-119.jpg": {
+  "height": 1505,
+  "page": 0,
+  "problem": null,
+  "sha": "9e77403711d0b261f1495d02",
+  "width": 1074
+ },
+ "stress/images/stress-test-120.jpg": {
+  "height": 963,
+  "page": 0,
+  "problem": null,
+  "sha": "b192535b3200b4f0e6c2ecab",
+  "width": 1061
+ },
+ "stress/images/stress-test-121.jpg": {
+  "height": 1492,
+  "page": 0,
+  "problem": null,
+  "sha": "8c4b4cb5a839719ec6c082c6",
+  "width": 1056
+ },
+ "stress/images/stress-test-122.jpg": {
+  "height": 1500,
+  "page": 0,
+  "problem": null,
+  "sha": "0c37b6e11fd271e0816e4dec",
+  "width": 1066
+ },
+ "stress/images/stress-test-123.jpg": {
+  "height": 1156,
+  "page": 0,
+  "problem": null,
+  "sha": "4e08cd7417b8b3810a7b8401",
+  "width": 1069
+ },
+ "stress/images/stress-test-124.jpg": {
+  "height": 1494,
+  "page": 0,
+  "problem": null,
+  "sha": "69ad500fb2d0f0ded8f3353e",
+  "width": 1059
+ },
+ "stress/images/stress-test-125.jpg": {
+  "height": 1496,
+  "page": 0,
+  "problem": null,
+  "sha": "c660a89f6afd5a7b1ac2c96c",
+  "width": 1060
+ },
+ "stress/images/stress-test-126.jpg": {
+  "height": 1498,
+  "page": 0,
+  "problem": null,
+  "sha": "b62a288e77de8eb47bcb5425",
+  "width": 1064
+ },
+ "stress/images/stress-test-127.jpg": {
+  "height": 1505,
+  "page": 0,
+  "problem": null,
+  "sha": "e244f6511cd5612835053705",
+  "width": 1075
+ },
+ "stress/images/stress-test-128.jpg": {
+  "height": 1491,
+  "page": 0,
+  "problem": null,
+  "sha": "31b772d2394c6f1960049b68",
+  "width": 1054
+ },
+ "stress/images/stress-test-129.jpg": {
+  "height": 1492,
+  "page": 0,
+  "problem": null,
+  "sha": "bb7b794fa910e2301ce7ff18",
+  "width": 1056
+ },
+ "stress/images/stress-test-130.jpg": {
+  "height": 1493,
+  "page": 0,
+  "problem": null,
+  "sha": "5785b1b1563091fd397c747c",
+  "width": 1057
+ },
+ "stress/images/stress-test-131.jpg": {
+  "height": 1498,
+  "page": 0,
+  "problem": null,
+  "sha": "4d8ca4751551ec06d564c951",
+  "width": 1064
+ },
+ "stress/images/stress-test-132.jpg": {
+  "height": 1498,
+  "page": 0,
+  "problem": null,
+  "sha": "25cc08805caeb01685f3b8cd",
+  "width": 1065
+ },
+ "stress/images/stress-test-133.jpg": {
+  "height": 1498,
+  "page": 0,
+  "problem": null,
+  "sha": "b8b9e46354f3161c0d94fc4b",
+  "width": 1065
+ },
+ "stress/images/stress-test-134.jpg": {
+  "height": 1503,
+  "page": 0,
+  "problem": null,
+  "sha": "d86a8146cd73ab300fd18dac",
+  "width": 1072
+ },
+ "stress/images/stress-test-135.jpg": {
+  "height": 1503,
+  "page": 0,
+  "problem": null,
+  "sha": "a44456afe2625f66f1582693",
+  "width": 1071
+ },
+ "stress/images/stress-test-136.jpg": {
+  "height": 1495,
+  "page": 0,
+  "problem": null,
+  "sha": "be45fcaa59a9bf14fe618b0a",
+  "width": 1059
+ },
+ "stress/images/stress-test-137.jpg": {
+  "height": 1143,
+  "page": 0,
+  "problem": null,
+  "sha": "d0f17bd094b7c18d0bd4bd0b",
+  "width": 1055
+ },
+ "stress/images/stress-test-138.jpg": {
+  "height": 1500,
+  "page": 0,
+  "problem": null,
+  "sha": "be83e003d8005bdb8fa2ef79",
+  "width": 1067
+ },
+ "stress/images/stress-test-139.jpg": {
+  "height": 1502,
+  "page": 0,
+  "problem": null,
+  "sha": "be60585afa90650369af5073",
+  "width": 1070
+ },
+ "stress/images/stress-test-140.jpg": {
+  "height": 1492,
+  "page": 0,
+  "problem": null,
+  "sha": "a404354e13a805cea690974e",
+  "width": 1055
+ },
+ "stress/images/stress-test-141.jpg": {
+  "height": 961,
+  "page": 0,
+  "problem": null,
+  "sha": "9937c29284cce7b503ce709a",
+  "width": 1059
+ },
+ "stress/images/stress-test-142.jpg": {
+  "height": 1154,
+  "page": 0,
+  "problem": null,
+  "sha": "33e317f704d5698b74ef74a8",
+  "width": 1067
+ },
+ "stress/images/stress-test-143.jpg": {
+  "height": 1496,
+  "page": 0,
+  "problem": null,
+  "sha": "dfb1fd9eb755cc82bc5a3c10",
+  "width": 1061
+ },
+ "stress/images/stress-test-144.jpg": {
+  "height": 1494,
+  "page": 0,
+  "problem": null,
+  "sha": "da5484f45fc2f62e09d6d05d",
+  "width": 1058
+ },
+ "stress/images/stress-test-145.jpg": {
+  "height": 1493,
+  "page": 0,
+  "problem": null,
+  "sha": "b14ae17de0ffeb75a0a75025",
+  "width": 1057
+ },
+ "stress/images/stress-test-146.jpg": {
+  "height": 956,
+  "page": 0,
+  "problem": null,
+  "sha": "413381fdfaa9cde047ea60f3",
+  "width": 1054
+ },
+ "stress/images/stress-test-147.jpg": {
+  "height": 1500,
+  "page": 0,
+  "problem": null,
+  "sha": "861b783fd0d3ed6b449d8059",
+  "width": 1067
+ },
+ "stress/images/stress-test-148.jpg": {
+  "height": 1496,
+  "page": 0,
+  "problem": null,
+  "sha": "35179cddb8c5fd45bb6c7b73",
+  "width": 1060
+ },
+ "stress/images/stress-test-149.jpg": {
+  "height": 1151,
+  "page": 0,
+  "problem": null,
+  "sha": "bfc3a55c9a2e4ea2cd140482",
+  "width": 1065
+ },
+ "stress/images/stress-test-150.jpg": {
+  "height": 1504,
+  "page": 0,
+  "problem": null,
+  "sha": "5430e6cc9aa0ee0a97724f82",
+  "width": 1072
+ },
+ "stress/images/stress-test-151.jpg": {
+  "height": 1503,
+  "page": 0,
+  "problem": null,
+  "sha": "156cce79ef349043788d96d0",
+  "width": 1072
+ },
+ "stress/images/stress-test-152.jpg": {
+  "height": 1492,
+  "page": 0,
+  "problem": null,
+  "sha": "3783661a02f173844f2632b3",
+  "width": 1056
+ },
+ "stress/images/stress-test-153.jpg": {
+  "height": 969,
+  "page": 0,
+  "problem": null,
+  "sha": "beeef70e522fb40b8a9d727c",
+  "width": 1066
+ },
+ "stress/images/stress-test-154.jpg": {
+  "height": 1154,
+  "page": 0,
+  "problem": null,
+  "sha": "2987473d9c9501940eb9e2c1",
+  "width": 1068
+ },
+ "stress/images/stress-test-155.jpg": {
+  "height": 1495,
+  "page": 0,
+  "problem": null,
+  "sha": "1e26326ced03a13ebf10c71b",
+  "width": 1059
+ },
+ "stress/images/stress-test-156.jpg": {
+  "height": 1498,
+  "page": 0,
+  "problem": null,
+  "sha": "275834482b56a423f4d8dead",
+  "width": 1064
+ },
+ "stress/images/stress-test-157.jpg": {
+  "height": 1501,
+  "page": 0,
+  "problem": null,
+  "sha": "c548da21e1d9d16851762b2f",
+  "width": 1068
+ },
+ "stress/images/stress-test-158.jpg": {
+  "height": 967,
+  "page": 0,
+  "problem": null,
+  "sha": "28454975324eecd1ed849b22",
+  "width": 1065
+ },
+ "stress/images/stress-test-159.jpg": {
+  "height": 1501,
+  "page": 0,
+  "problem": null,
+  "sha": "1c78cd1a36bd02ba5e83732b",
+  "width": 1067
+ },
+ "stress/images/stress-test-160.jpg": {
+  "height": 1499,
+  "page": 0,
+  "problem": null,
+  "sha": "87caa8351d3a28edeba39fa7",
+  "width": 1065
+ },
+ "stress/images/stress-test-161.jpg": {
+  "height": 1147,
+  "page": 0,
+  "problem": null,
+  "sha": "72482be2184a819cce974698",
+  "width": 1060
+ },
+ "stress/images/stress-test-162.jpg": {
+  "height": 1501,
+  "page": 0,
+  "problem": null,
+  "sha": "81b7c4234e8ecd324f07165d",
+  "width": 1069
+ }
+}

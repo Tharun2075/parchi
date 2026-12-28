@@ -1,0 +1,27 @@
+{% extends "_base.html" %}
+{% block css %}
+body{color:#14603f;padding:20px 22px;font-family:'Serif','Deva',serif;font-size:11.5px}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.box{border:1.5px solid #14603f;border-radius:8px;padding:5px 9px}
+.ln{border-bottom:1px solid #7fae97;display:inline-block;height:27px;vertical-align:bottom;padding-left:8px;white-space:nowrap}
+.items{border:1.5px solid #14603f;margin-top:10px}
+.items th{background:#14603f;color:#fff;font-size:10px;padding:4px}
+.items td{border-right:1px solid #7fae97;border-bottom:1px solid #7fae97;height:31px;vertical-align:bottom;padding:2px 5px}
+{% endblock %}
+{% block body %}
+<div style="font-size:22px;font-weight:700">{{v('supplier_name')}}</div>
+<div class="top"><div>{{s.addr}},<br>{{s.city}} {{s.pin}} ({{s.state}})<br>फ़ोन / Ph. {{s.phone}}<br>{% if has('supplier_gstin') %}<b>GSTIN {{v('supplier_gstin')}}</b>{% endif %}</div>
+<div class="box" style="min-width:172px"><div class="c b">बिल / BILL</div>{% if has('invoice_number') %}<div>Bill No. <span style="font-family:'Courier';font-weight:700;font-size:16px;color:#8c1d5a">{{v('invoice_number')}}</span></div>{% endif %}{% if has('invoice_date') %}<div>दिनांक <span class="ln" style="width:112px">{{w('invoice_date')}}</span></div>{% endif %}</div></div>
+<div style="margin-top:6px">श्री / M/s <span class="ln" style="width:448px">{{w('buyer_name')}}</span><br>पता <span class="ln" style="width:486px">{{w('buyer_addr')}}</span><br>{% if has('buyer_gstin') %}GSTIN <span class="ln" style="width:240px">{{w('buyer_gstin')}}</span>{% endif %}{% if has('vehicle_number') %} गाड़ी <span class="ln" style="width:150px">{{w('vehicle_number')}}</span>{% endif %}</div>
+<table class="items"><tr><th style="width:196px">विवरण Particulars</th><th style="width:54px">HSN</th><th style="width:48px">Nos.</th><th style="width:70px">Rate</th><th>Rs.</th></tr>
+{% for it in items %}<tr><td>{{w('desc',loop.index)}}</td><td>{% if it.hsn %}{{w('hsn',loop.index)}}{% endif %}</td><td class="r">{{w('qty',loop.index)}}</td><td class="r">{{w('rate',loop.index)}}</td><td class="r">{{w('amount',loop.index)}}</td></tr>{% endfor %}
+{% for n in range(7-(items|length)) %}<tr><td></td><td></td><td></td><td></td><td></td></tr>{% endfor %}
+{% if has('taxable_value') %}<tr><td colspan="4" class="r">जोड़ / Sub Total</td><td class="r">{{w('taxable_value')}}</td></tr>{% endif %}
+{% for t in taxes %}<tr><td colspan="4" class="r">{{t.label}} @{{t.rate}}%</td><td class="r">{{w(t.field)}}</td></tr>{% endfor %}
+{% if has('round_off') %}<tr><td colspan="4" class="r">Round</td><td class="r">{{w('round_off')}}</td></tr>{% endif %}
+{% if has('total_amount') %}<tr><td colspan="4" class="r b">कुल / NET TOTAL</td><td class="r">{{w('total_amount')}}</td></tr>{% endif %}
+</table>
+<div style="line-height:2.1">{% if has('amount_in_words') %}अक्षरे {{w('amount_in_words')}}{% endif %}</div>
+{% if inj and inj.place=='remarks' %}<div>Note: {{inj.text}}</div>{% endif %}
+<div style="display:flex;justify-content:space-between;margin-top:34px"><span>भूल-चूक लेनी-देनी</span><span>For {{s.name}}</span></div>
+{% endblock %}

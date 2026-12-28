@@ -1,0 +1,31 @@
+{% extends "_base.html" %}
+{% block css %}
+body{padding:24px 30px;font-family:'Serif','Deva','Tamil','Telugu','Guj',serif;font-size:12.5px;background:#f4faf5;color:#10261a}
+.hd{display:flex;justify-content:space-between;border-top:5px solid #1e6b45;border-bottom:1.5px solid #1e6b45;padding:8px 0}
+.kv td{padding:3px 8px 3px 0;vertical-align:bottom}
+.kv td.k{font-size:10.5px;color:#1e6b45;white-space:nowrap}
+.wb{width:300px;border:1.5px solid #1e6b45}
+.wb td{border:1px solid #1e6b45;padding:6px 10px}
+.items th{border-top:1.5px solid #1e6b45;border-bottom:1.5px solid #1e6b45;padding:4px 6px;font-size:11px}
+.items td{padding:5px 6px;border-bottom:1px solid #b9d6c4}
+{% endblock %}
+{% block body %}
+<div class="hd"><div><div style="font-size:20px;font-weight:700">{{v('supplier_name')}}</div>{{s.addr}}, {{s.city}} - {{s.pin}}<br>{% if has('supplier_gstin') %}GSTIN {{v('supplier_gstin')}}{% endif %}</div><div class="r"><b style="font-size:15px">DELIVERY CHALLAN CUM WEIGHMENT SLIP</b><br>{{L.bill}}<br>Ph {{s.phone}}</div></div>
+<div style="display:flex;justify-content:space-between;margin-top:12px;gap:20px">
+<table class="kv" style="width:400px">
+{% if has('challan_number') %}<tr><td class="k">DC NO.</td><td><b style="font-size:15px">{{v('challan_number')}}</b></td></tr>{% endif %}
+{% if has('challan_date') %}<tr><td class="k">DATED</td><td>{{v('challan_date')}}</td></tr>{% endif %}
+<tr><td class="k">DESPATCHED TO</td><td><b>{{v('buyer_name')}}</b><br>{{bu.addr}}, {{bu.city}} - {{bu.pin}}</td></tr>
+{% if has('po_number') %}<tr><td class="k">AGAINST ORDER</td><td>{{v('po_number')}}</td></tr>{% endif %}
+{% if has('vehicle_number') %}<tr><td class="k">VEHICLE</td><td>{{v('vehicle_number')}}</td></tr>{% endif %}
+{% if has('eway_bill_number') %}<tr><td class="k">E-WAY BILL</td><td>{{v('eway_bill_number')}}</td></tr>{% endif %}</table>
+<div><table class="wb">{% if has('weighment_slip_number') %}<tr><td>Slip No.</td><td class="r">{{v('weighment_slip_number')}}</td></tr>{% endif %}
+{% if has('gross_weight') %}<tr><td>Gross weight (kg)</td><td class="r">{{v('gross_weight')}}</td></tr>{% endif %}
+{% if has('tare_weight') %}<tr><td>Tare weight (kg)</td><td class="r">{{v('tare_weight')}}</td></tr>{% endif %}
+{% if has('net_weight') %}<tr><td class="b">Net weight (kg)</td><td class="r b" style="font-size:15px">{{v('net_weight')}}</td></tr>{% endif %}</table></div></div>
+<table class="items" style="margin-top:16px"><tr><th>No.</th><th>Goods</th><th>HSN</th><th class="r">Qty</th><th>Unit</th></tr>
+{% for it in items %}<tr><td>{{loop.index}}</td><td>{{v('desc',loop.index)}}</td><td>{% if it.hsn %}{{v('hsn',loop.index)}}{% endif %}</td><td class="r">{{v('qty',loop.index)}}</td><td>{{it.unit}}</td></tr>{% endfor %}
+{% if has('total_quantity') %}<tr><td></td><td class="r b">Total quantity</td><td></td><td class="r b">{{v('total_quantity')}}</td><td></td></tr>{% endif %}</table>
+{% if inj and inj.place=='remarks' %}<div style="border:1.5px dashed #1e6b45;margin-top:14px;padding:8px">Note: {{inj.text}}</div>{% endif %}
+<div style="display:flex;justify-content:space-between;margin-top:48px"><span>Weighbridge operator</span><span>Driver</span><span>Receiver</span></div>
+{% endblock %}

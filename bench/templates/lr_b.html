@@ -1,0 +1,23 @@
+{% extends "_base.html" %}
+{% block css %}
+body{padding:22px 28px;font-family:'Courier','Deva',monospace;font-size:12px}
+.hd{display:flex;justify-content:space-between;border:2px solid #222;padding:8px 12px}
+.g{display:flex;flex-wrap:wrap;margin-top:8px;border-top:1px solid #222;border-left:1px solid #222}
+.g div{width:50%;border-right:1px solid #222;border-bottom:1px solid #222;padding:4px 8px;min-height:25px}
+{% endblock %}
+{% block body %}
+<div class="hd"><div><div style="font-size:18px;font-weight:700">{{v('supplier_name')}}</div>{{s.addr}}, {{s.city}}-{{s.pin}}<br>PH {{s.phone}}{% if has('supplier_gstin') %}  GSTIN {{v('supplier_gstin')}}{% endif %}</div><div class="r">लॉरी रसीद<br><b>LORRY RECEIPT</b><br>CONSIGNEE COPY</div></div>
+<div class="g">
+<div>{% if has('lr_number') %}LR NO    : {{v('lr_number')}}{% endif %}</div><div>{% if has('lr_date') %}BKG DATE : {{v('lr_date')}}{% endif %}</div>
+<div>SENDER   : {{v('consignor_name')}}</div><div>RECEIVER : {{v('consignee_name')}}</div>
+<div>ORIGIN   : {{v('from_city')}}</div><div>DEST     : {{v('to_city')}}</div>
+<div>{% if has('vehicle_number') %}LORRY NO : {{v('vehicle_number')}}{% endif %}</div><div>{% if has('invoice_reference') %}INV REF  : {{v('invoice_reference')}}{% endif %}</div>
+<div>PKGS     : {{v('packages')}}</div><div>{% if has('actual_weight') %}ACT.WT KG: {{v('actual_weight')}}{% endif %}</div>
+<div>{% if has('charged_weight') %}CHG.WT KG: {{v('charged_weight')}}{% endif %}</div><div>PAY MODE : TO PAY</div>
+<div style="width:100%">GOODS    : {{v('goods')}}</div></div>
+<table style="width:330px;margin:10px 0 0 auto"><tr><td>BASIC FREIGHT</td><td class="r">{{v('freight_amount')}}</td></tr><tr><td>LOADING/UNLOADING</td><td class="r">{{v('loading_charges')}}</td></tr><tr><td>ST. CHARGES</td><td class="r">{{v('docket_charges')}}</td></tr>
+{% if has('total_amount') %}<tr><td class="b" style="border-top:1px solid #222">TOTAL PAYABLE</td><td class="r b" style="border-top:1px solid #222;font-size:14px">{{v('total_amount')}}</td></tr>{% endif %}
+{% if has('advance_paid') %}<tr><td>LESS ADVANCE</td><td class="r">{{v('advance_paid')}}</td></tr>{% endif %}{% if has('balance_amount') %}<tr><td class="b">BALANCE DUE</td><td class="r b">{{v('balance_amount')}}</td></tr>{% endif %}</table>
+<div style="margin-top:6px">{% if inj and inj.place=='remarks' %}REMARKS: {{inj.text}}{% else %}GST PAYABLE BY CONSIGNEE UNDER REVERSE CHARGE.{% endif %}</div>
+<div style="display:flex;justify-content:space-between;margin-top:36px"><span>DRIVER SIGN</span><span>FOR {{s.name}}</span></div>
+{% endblock %}

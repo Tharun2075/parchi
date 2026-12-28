@@ -1,0 +1,36 @@
+{% extends "_base.html" %}
+{% block css %}
+body{padding:30px 40px;font-family:'Archivo','Deva','Tamil','Telugu','Guj',sans-serif;font-size:12px}
+.strip{display:flex;border-bottom:6px solid #0a5c8f;padding-bottom:8px;justify-content:space-between;align-items:flex-end}
+.tile{border:1.5px solid #0a5c8f;border-radius:10px;padding:10px 14px;flex:1}
+.tile .k{font-size:10px;color:#0a5c8f}
+.row{display:flex;justify-content:space-between;border-bottom:1px dotted #777;padding:4px 0}
+.col{width:340px}
+{% endblock %}
+{% block body %}
+<div class="strip"><div><div style="font-size:21px;font-weight:700;color:#0a5c8f">{{v('supplier_name')}}</div>{{s.city}}, {{s.state}} · {{s.phone}}</div><div class="r" style="font-size:15px">ENERGY BILL<br>{{L.power}}</div></div>
+<div style="margin:12px 0"><b style="font-size:14px">{{v('buyer_name')}}</b><br>{{bu.addr}}, {{bu.city}} {{bu.pin}}</div>
+<div style="display:flex;gap:12px">
+{% if has('total_amount') %}<div class="tile"><div class="k">AMOUNT PAYABLE (₹)</div><div style="font-size:25px;font-weight:700">{{v('total_amount')}}</div></div>{% endif %}
+{% if has('due_date') %}<div class="tile"><div class="k">PAY ON OR BEFORE</div><div style="font-size:19px">{{v('due_date')}}</div></div>{% endif %}
+{% if has('units_consumed') %}<div class="tile"><div class="k">UNITS</div><div style="font-size:25px">{{v('units_consumed')}}</div></div>{% endif %}</div>
+<div style="display:flex;justify-content:space-between;margin-top:18px">
+<div class="col"><b>Connection details</b>
+{% if has('consumer_number') %}<div class="row"><span>USC No.</span><span>{{v('consumer_number')}}</span></div>{% endif %}
+{% if has('bill_number') %}<div class="row"><span>Bill Ref.</span><span>{{v('bill_number')}}</span></div>{% endif %}
+{% if has('bill_date') %}<div class="row"><span>Issued on</span><span>{{v('bill_date')}}</span></div>{% endif %}
+<div class="row"><span>Meter Serial</span><span>{{v('meter_number')}}</span></div>
+<div class="row"><span>Initial reading</span><span>{{v('previous_reading')}}</span></div>
+{% if has('present_reading') %}<div class="row"><span>Final reading</span><span>{{v('present_reading')}}</span></div>{% endif %}
+{% if has('reading_date') %}<div class="row"><span>Read on</span><span>{{v('reading_date')}}</span></div>{% endif %}
+{% if has('sanctioned_load') %}<div class="row"><span>Contracted load (sanctioned), kW</span><span>{{v('sanctioned_load')}}</span></div>{% endif %}
+{% if has('connected_load') %}<div class="row"><span>Connected load, kW</span><span>{{v('connected_load')}}</span></div>{% endif %}</div>
+<div class="col"><b>Bill break-up (₹)</b>
+<div class="row"><span>Consumption charges</span><span>{{v('energy_charges')}}</span></div>
+<div class="row"><span>Demand / fixed charges</span><span>{{v('fixed_charges')}}</span></div>
+<div class="row"><span>Govt. duty</span><span>{{v('duty_amount')}}</span></div>
+<div class="row"><span>Previous dues</span><span>{{v('arrears')}}</span></div></div></div>
+{% if inj and inj.place=='remarks' %}<div style="background:#eef6fb;border-radius:8px;margin-top:20px;padding:10px 12px">Message: {{inj.text}}</div>{% endif %}
+<div style="margin-top:24px;border-top:2px dashed #555;padding-top:8px;font-size:11px">✂ Counterfoil — keep this slip with your payment receipt. Cheques are not accepted at the counter after the last date.
+<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12px"><span>{% if has('consumer_number') %}USC {{v('consumer_number')}}{% endif %}</span><span>{% if has('bill_number') %}Ref {{v('bill_number')}}{% endif %}</span><span>{% if has('total_amount') %}₹ {{v('total_amount')}}{% endif %}</span></div></div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "_base.html" %}
+{% block css %}
+body{padding:40px 48px}
+.hd{display:flex;justify-content:space-between;border-bottom:4px solid {{accent}};padding-bottom:10px}
+td,th{border:1px solid #888;padding:5px 7px}
+th{background:#e8e8e8;font-size:11px}
+{% endblock %}
+{% block body %}
+<div class="hd"><div><div style="font-size:19px;font-weight:700">{{v('buyer_name')}}</div>{{bu.addr}}, {{bu.city}} - {{bu.pin}}, {{bu.state}}<br>{% if has('buyer_gstin') %}GSTIN: {{v('buyer_gstin')}}{% endif %}</div><div class="r"><div style="font-size:21px;font-weight:800;color:{{accent}}">PURCHASE ORDER</div>{{L.order}}</div></div>
+<div style="display:flex;justify-content:space-between;margin:16px 0">
+<div style="width:380px"><b>Vendor</b><br>{{v('supplier_name')}}<br>{{s.addr}}, {{s.city}} - {{s.pin}}, {{s.state}}<br>{% if has('supplier_gstin') %}GSTIN: {{v('supplier_gstin')}}{% endif %}</div>
+<div>{% if has('po_number') %}PO No.: <b>{{v('po_number')}}</b><br>{% endif %}{% if has('po_date') %}PO Date: {{v('po_date')}}<br>{% endif %}{% if has('delivery_date') %}Deliver by: {{v('delivery_date')}}<br>{% endif %}{% if has('quotation_number') %}Your quotation: {{v('quotation_number')}}<br>{% endif %}{% if has('quotation_date') %}Quotation date: {{v('quotation_date')}}<br>{% endif %}Payment: as per agreed terms</div></div>
+<p style="margin-bottom:8px">Please supply the following goods at the rates shown.</p>
+<table><tr><th>#</th><th>Item description</th><th>HSN</th><th class="r">Qty</th><th class="r">Unit rate</th><th class="r">Amount (Rs.)</th></tr>
+{% for it in items %}<tr><td>{{loop.index}}</td><td>{{v('desc',loop.index)}}</td><td>{% if it.hsn %}{{v('hsn',loop.index)}}{% endif %}</td><td class="r nw">{{v('qty',loop.index)}} {{it.unit}}</td><td class="r">{{v('rate',loop.index)}}</td><td class="r">{{v('amount',loop.index)}}</td></tr>{% endfor %}
+{% if has('taxable_value') %}<tr><td colspan="5" class="r">Basic value</td><td class="r">{{v('taxable_value')}}</td></tr>{% endif %}
+{% for t in taxes %}<tr><td colspan="5" class="r">{{t.label}} {{t.rate}}%</td><td class="r">{{v(t.field)}}</td></tr>{% endfor %}
+{% if has('round_off') %}<tr><td colspan="5" class="r">Round off</td><td class="r">{{v('round_off')}}</td></tr>{% endif %}
+{% if has('total_amount') %}<tr><td colspan="5" class="r b">Order total</td><td class="r b">{{v('total_amount')}}</td></tr>{% endif %}
+</table>
+{% if has('amount_in_words') %}<p style="margin-top:10px">{{v('amount_in_words')}}</p>{% endif %}
+{% if inj and inj.place=='remarks' %}<div style="border:1px solid #888;margin-top:16px;padding:8px"><b>Special instructions:</b> {{inj.text}}</div>{% endif %}
+{% if has('advance_amount') %}<p style="margin-top:12px">Advance released against this order: Rs. {{v('advance_amount')}}</p>{% endif %}
+<p style="margin-top:16px;font-size:11px">1. Quote this order number on your invoice and challan.<br>2. Material is subject to inspection on receipt.</p>
+<div class="r" style="margin-top:56px">Purchase In-charge<br>{{bu.name}}</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "_base.html" %}
+{% block css %}
+body{padding:0;font-family:'Archivo','Deva','Tamil','Telugu','Guj',sans-serif;font-size:13px}
+.top{background:#22303c;color:#fff;padding:22px 40px;display:flex;justify-content:space-between}
+.in{padding:18px 40px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #22303c}
+.meta div{padding:7px 10px;border-right:1px solid #22303c;border-bottom:1px solid #22303c;min-height:46px}
+.meta .k{display:block;font-size:9.5px;color:#667}
+.items th{background:#dde3e8;padding:6px;font-size:11px}
+.items td{padding:6px;border-bottom:1px solid #ccd}
+{% endblock %}
+{% block body %}
+<div class="top"><div><div style="font-size:22px;font-weight:700">{{v('buyer_name')}}</div>{{bu.addr}}, {{bu.city}} {{bu.pin}}, {{bu.state}}<br>{% if has('buyer_gstin') %}GSTIN {{v('buyer_gstin')}}{% endif %}</div><div class="r" style="font-size:24px;font-weight:700">SUPPLY ORDER<div style="font-size:13px;font-weight:400">{{L.order}}</div></div></div>
+<div class="in">
+<div class="meta">
+<div>{% if has('po_number') %}<span class="k">Order number</span><b>{{v('po_number')}}</b>{% endif %}</div><div>{% if has('po_date') %}<span class="k">Order date</span>{{v('po_date')}}{% endif %}</div><div>{% if has('delivery_date') %}<span class="k">Delivery required by</span>{{v('delivery_date')}}{% endif %}</div>
+<div>{% if has('quotation_number') %}<span class="k">Your quotation</span>{{v('quotation_number')}}{% endif %}</div><div>{% if has('quotation_date') %}<span class="k">Quotation dated</span>{{v('quotation_date')}}{% endif %}</div><div>{% if has('advance_amount') %}<span class="k">Advance released (₹)</span>{{v('advance_amount')}}{% endif %}</div></div>
+<p style="margin:14px 0 4px;color:#667;font-size:11px">TO</p><b>{{v('supplier_name')}}</b><br>{{s.addr}}, {{s.city}} - {{s.pin}}, {{s.state}}{% if has('supplier_gstin') %}<br>GSTIN {{v('supplier_gstin')}}{% endif %}
+<table class="items" style="margin-top:14px"><tr><th>Sl</th><th>Material</th><th>HSN code</th><th class="r">Order qty</th><th class="r">Rate</th><th class="r">Value</th></tr>
+{% for it in items %}<tr><td>{{loop.index}}</td><td>{{v('desc',loop.index)}}</td><td>{% if it.hsn %}{{v('hsn',loop.index)}}{% endif %}</td><td class="r nw">{{v('qty',loop.index)}} {{it.unit}}</td><td class="r">{{v('rate',loop.index)}}</td><td class="r">{{v('amount',loop.index)}}</td></tr>{% endfor %}</table>
+<table style="width:300px;margin:12px 0 0 auto">
+{% if has('taxable_value') %}<tr><td>Sub total</td><td class="r">{{v('taxable_value')}}</td></tr>{% endif %}
+{% for t in taxes %}<tr><td>{{t.label}} @ {{t.rate}}%</td><td class="r">{{v(t.field)}}</td></tr>{% endfor %}
+{% if has('round_off') %}<tr><td>Rounding</td><td class="r">{{v('round_off')}}</td></tr>{% endif %}
+{% if has('total_amount') %}<tr><td class="b" style="border-top:2px solid #22303c;font-size:15px">ORDER VALUE ₹</td><td class="r b" style="border-top:2px solid #22303c;font-size:15px">{{v('total_amount')}}</td></tr>{% endif %}</table>
+{% if has('amount_in_words') %}<div style="margin-top:8px">{{v('amount_in_words')}}</div>{% endif %}
+{% if inj and inj.place=='remarks' %}<div style="background:#f1f3f5;margin-top:16px;padding:9px 11px"><b>Remarks:</b> {{inj.text}}</div>{% endif %}
+<div style="margin-top:44px;display:flex;justify-content:space-between;font-size:11.5px"><span>Please acknowledge this order within 3 days.</span><span>Authorised buyer, {{bu.name}}</span></div>
+</div>
+{% endblock %}

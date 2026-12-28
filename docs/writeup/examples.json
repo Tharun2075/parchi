@@ -1,0 +1,52 @@
+{
+ "missing": {
+  "doc": "stress-calib-106",
+  "field": "invoice_number",
+  "question": "What is the invoice number?",
+  "gold": null,
+  "answer": "PO/29/7394",
+  "lowest_token_probability": 0.9986,
+  "record_answer": "ee03a76abbe2b9c5f2a831a9e094f3dc",
+  "label_reply": "PO NUMBER",
+  "record_label": "5b79e3c7685c004d3b218541efcfd425"
+ },
+ "row": {
+  "doc": "stress-calib-033",
+  "field": "item3_qty",
+  "question": "What quantity of “Red Chilli Whole Teja” is listed?",
+  "gold": [
+   "289"
+  ],
+  "answer": "236 Pkt",
+  "lowest_token_probability": 0.9316,
+  "record_answer": "972d59a36f7bee623bc2f96152d1878c",
+  "label_reply": "Quantity",
+  "record_label": "84b42048f9eb250ced95ddc06cad3ff4"
+ },
+ "digit": {
+  "doc": "stress-calib-076",
+  "field": "invoice_date",
+  "question": "What is the invoice date?",
+  "gold": [
+   "21/01/2026"
+  ],
+  "answer": "27/01/2026",
+  "lowest_token_probability": 0.9208,
+  "record_answer": "789e4b4aec670b761bcaea0104403624",
+  "label_reply": "Date",
+  "record_label": "5f455ea82339e162612791842f2d6f01"
+ },
+ "held": {
+  "doc": "stress-calib-029",
+  "field": "sgst",
+  "question": "What is the SGST amount?",
+  "gold": [
+   "9,670.00"
+  ],
+  "answer": "9,670.00",
+  "lowest_token_probability": 0.9894,
+  "record_answer": "540ba7663248a62da072df3e6cf63dbf",
+  "label_reply": "CGST 2.5%",
+  "record_label": "68f6a4d5df8bf87d7e8dc246eca58fa5"
+ }
+}
