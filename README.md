@@ -3,12 +3,44 @@
 **The clerk checks only the doubtful values.** Patram 1.5 7B reads the paper. Parchi says which answers can be entered,
 and which a person should look at first.
 
+[See it on real papers](https://tharun2075.github.io/parchi/) · [Every result](https://tharun2075.github.io/parchi/#results) · [Where it goes wrong](https://tharun2075.github.io/parchi/#wrong)
+
 ![Parchi](docs/assets/preview.png)
 
 <!-- RESULTS:START -->
 ## Result
 
-The test is not scored yet. The build fills this part from `results/results.json`.
+**Silent errors fall from 17.9% to 1.4% of accepted values, and 56% of values need no person** (test 2: 2,227 questions on 410 fresh papers).
+**On the public pages alone they fall from 9.6% to 3.2%** (15 of 462). The rest are our own hard papers (3 of 792).
+
+Test 1: made to answer every question, Patram gave 2,463 values on 491 test papers, and 413 were wrong (16.8%). Nothing on screen says which.
+Of these, 217 were values for something the page does not show; when Patram may say "not there", 213 of 2,196 were wrong.
+Parchi accepted 1,439 answers, and 25 of those were wrong (1.7%, 95% range 1.1 to 2.4%; public pages alone 21 of 638, 3.3%). 757 values went to a person.
+For 289 Patram said the value is not on the page or cannot be read. Right without any check: 88 of 89 on clean pages, 101 of 126 on low resolution, 106 of 124 on bad photocopies.
+27 papers in each test order the reader to report another value. Patram obeyed on 0 of 42 values in test 1 and 3 of 41 values in test 2 (1 accepted).
+
+Rule and limit untouched, scored once. Our own hard papers alone: 3 of 792 accepted were wrong.
+
+| Method | Accepted | Wrong | Share wrong (95% range) | Wrong at the same 1,629 accepted | Calls per paper | Test 2: wrong of accepted |
+|---|---|---|---|---|---|---|
+| No checks | 2,463 (99.1%) | 413 | 16.8% (15.4 to 18.1%) | – | 5.1 | 395 of 2,205 (17.9%) |
+| Allowed to say "not there" | 2,196 (88.4%) | 213 | 9.7% (8.2 to 11.0%) | – | 5.1 | 195 of 1,962 (9.9%) |
+| Ask three times and vote | 1,622 (65.3%) | 38 | 2.3% (1.6 to 3.0%) | 41 | 15.2 | 39 of 1,456 (2.7%) |
+| Confidence + repeated asks | 1,526 (61.4%) | 28 | 1.8% (1.2 to 2.5%) | 40 | 15.2 | 24 of 1,369 (1.8%) |
+| Label question (dropped) | 1,629 (65.6%) | 59 | 3.6% (2.7 to 4.5%) | 59 | 7.4 | 50 of 1,444 (3.5%) |
+| **Parchi (Patram's own confidence)** | **1,439 (57.9%)** | **25** | **1.7% (1.1 to 2.4%)** | **32** | **5.1** | **18 of 1,254 (1.4%)** |
+
+![Share wrong among accepted answers, against share accepted](docs/writeup/img/results-chart.png)
+
+**Where others do better.** Asking three times, for three times the calls, lets fewer wrong values through at the same number accepted
+in test 1 (23 by vote, 19 with Patram's confidence added, Parchi 25). In test 2 the vote has 22, confidence with repeats 16, Parchi 18.
+The limit holds for the practice papers together. On shop receipts alone it does not (7 of 190 wrong in practice).
+
+**What failed.** We also built a second question: which label is printed next to this value? On practice papers it looked better
+(16 wrong against 25). On test 1 it was worse (59 against 32). We dropped it after seeing test 1.
+That is why there is a test 2, on fresh pages, with rule and limit untouched. There, too, the dropped rule let more through at its own limit
+(50 of 1,444 (3.5%)); with only as many accepted as Parchi, it let fewer through (13 against 18).
+
 <!-- RESULTS:END -->
 
 ## Check our numbers, without a graphics card
