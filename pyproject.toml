@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parchi"
+version = "0.1.0"
+description = "Patram reads the paper; Parchi marks each value: accept, review or abstain."
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+dependencies = [
+  "pillow>=10",     # MIT-CMU
+  "pypdfium2>=4",   # Apache-2.0 / BSD-3-Clause
+]
+
+[project.optional-dependencies]
+fetch = ["huggingface_hub>=0.34", "pyarrow>=16"]
+# Only needed to run the model itself with plain Transformers (--backend hf)
+hf = ["torch>=2.6", "torchvision", "transformers==4.57.6", "accelerate", "einops", "huggingface_hub"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+parchi = "parchi.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+parchi = ["frozen.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

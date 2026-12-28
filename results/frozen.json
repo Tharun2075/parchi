@@ -1,0 +1,1735 @@
+{
+ "baselines": {
+  "B2": {
+   "calibration": {
+    "accepted": 1035,
+    "bound_met": true,
+    "pool": 1409,
+    "threshold": 0.090081,
+    "upper95": 0.019896,
+    "wrong": 13
+   },
+   "limits": {},
+   "mean_wrong_by_stat": {
+    "entropy": 20.0,
+    "entropy_mean": 28.0,
+    "first": 33.3333,
+    "mean": 23.6667,
+    "min": 18.3333
+   },
+   "one_or_per_kind": {
+    "chosen": "one limit",
+    "mean_wrong": {
+     "one limit": 18.3333,
+     "one per kind": 20.3333
+    },
+    "one limit": {
+     "accepted": 1052,
+     "wrong": 16
+    },
+    "one limit on all calibration pages": {
+     "accepted": 1035,
+     "bound_met": true,
+     "pool": 1409,
+     "threshold": 0.090081,
+     "upper95": 0.019896,
+     "wrong": 13
+    },
+    "one per kind": {
+     "accepted": 1053,
+     "wrong": 13
+    }
+   },
+   "stat": "min",
+   "threshold": 0.090081,
+   "variant_thresholds": {
+    "entropy": 0.325309,
+    "entropy_mean": 0.069579,
+    "first": 0.008761,
+    "mean": 0.027962,
+    "min": 0.090081
+   }
+  },
+  "B3": {
+   "calibration": {
+    "accepted": 1177,
+    "bound_met": false,
+    "by_kind": {
+     "any other paper": {
+      "accepted": 201,
+      "bound_met": false,
+      "pool": 301,
+      "threshold": -0.000972,
+      "upper95": 0.044959,
+      "wrong": 4
+     },
+     "business paper": {
+      "accepted": 976,
+      "bound_met": true,
+      "pool": 1102,
+      "threshold": -0.00089,
+      "upper95": 0.019845,
+      "wrong": 12
+     }
+    },
+    "pool": 1403,
+    "threshold": -0.000972,
+    "upper95": 0.020574,
+    "wrong": 16
+   },
+   "limits": {
+    "any other paper": -0.000972,
+    "business paper": -0.00089
+   },
+   "one_or_per_kind": {
+    "chosen": "one per kind",
+    "mean_wrong": {
+     "one limit": 21.5,
+     "one per kind": 20.0077
+    },
+    "one limit": {
+     "accepted": 1043,
+     "wrong": 17
+    },
+    "one limit on all calibration pages": {
+     "accepted": 1069,
+     "bound_met": true,
+     "pool": 1403,
+     "threshold": -0.00097,
+     "upper95": 0.019265,
+     "wrong": 13
+    },
+    "one per kind": {
+     "accepted": 1058,
+     "wrong": 17
+    }
+   },
+   "threshold": -0.000972
+  },
+  "B4": {
+   "calibration": {
+    "accepted": 1156,
+    "bound_met": false,
+    "by_kind": {
+     "any other paper": {
+      "accepted": 171,
+      "bound_met": false,
+      "pool": 301,
+      "threshold": 0.025599,
+      "upper95": 0.044716,
+      "wrong": 3
+     },
+     "business paper": {
+      "accepted": 985,
+      "bound_met": true,
+      "pool": 1108,
+      "threshold": 0.114852,
+      "upper95": 0.019664,
+      "wrong": 12
+     }
+    },
+    "pool": 1409,
+    "threshold": 0.025027,
+    "upper95": 0.01991,
+    "wrong": 15
+   },
+   "l2": 0.3,
+   "limits": {
+    "any other paper": 0.025027,
+    "business paper": 0.107666
+   },
+   "logloss": 0.159221,
+   "model": {
+    "bias": 3.017037,
+    "weights": {
+     "ask_agree": 1.37911,
+     "conf_entropy": -1.328725,
+     "conf_entropy_max": -5.312006,
+     "conf_first": -0.310861,
+     "conf_mean": -0.132378,
+     "conf_min": -1.171133
+    }
+   },
+   "one_or_per_kind": {
+    "chosen": "one per kind",
+    "mean_wrong": {
+     "one limit": 20.3333,
+     "one per kind": 17.6667
+    },
+    "one limit": {
+     "accepted": 1014,
+     "wrong": 18
+    },
+    "one limit on all calibration pages": {
+     "accepted": 1039,
+     "bound_met": true,
+     "pool": 1409,
+     "threshold": 0.039019,
+     "upper95": 0.019819,
+     "wrong": 13
+    },
+    "one per kind": {
+     "accepted": 1043,
+     "wrong": 13
+    }
+   },
+   "threshold": 0.025027
+  }
+ },
+ "calibration": {
+  "accepted": 1213,
+  "bound_met": false,
+  "by_kind": {
+   "any other paper": {
+    "accepted": 179,
+    "bound_met": false,
+    "pool": 301,
+    "threshold": 0.066113,
+    "upper95": 0.042744,
+    "wrong": 3
+   },
+   "business paper": {
+    "accepted": 1034,
+    "bound_met": true,
+    "pool": 1039,
+    "threshold": 0.662874,
+    "upper95": 0.019915,
+    "wrong": 13
+   }
+  },
+  "pool": 1340,
+  "threshold": 0.066113,
+  "upper95": 0.019965,
+  "wrong": 16
+ },
+ "calibration_docs": 226,
+ "calibration_rows": 1622,
+ "candidates": [
+  {
+   "by_set": {
+    "cord": {
+     "given": 101,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 3.3333,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 101,
+      "wrong": 7
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 3.0,
+      "90": 4.0,
+      "95": 5.0
+     },
+     "wrong_given": 7
+    },
+    "sroie": {
+     "given": 200,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 11.6667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 200,
+      "wrong": 30
+     },
+     "wrong_at": {
+      "70": 6.0,
+      "80": 10.0,
+      "90": 19.0,
+      "95": 22.0
+     },
+     "wrong_given": 30
+    },
+    "stress": {
+     "given": 1108,
+     "held": 54,
+     "held_wrong": 25,
+     "mean_wrong": 6.0,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 1054,
+      "wrong": 31
+     },
+     "wrong_at": {
+      "70": 2.0,
+      "80": 5.0,
+      "90": 11.0,
+      "95": 30.0
+     },
+     "wrong_given": 56
+    }
+   },
+   "can_be_chosen": true,
+   "given": 1409,
+   "held": 54,
+   "held_wrong": 25,
+   "mean_wrong": 17.6667,
+   "name": "a: least sure token + label",
+   "no_longer_a_veto_at": [],
+   "rules": "none",
+   "vetoes_only": {
+    "accepted": 1355,
+    "wrong": 68
+   },
+   "wrong_at": {
+    "70": 7.0,
+    "80": 13.0,
+    "90": 33.0,
+    "95": 58.0
+   },
+   "wrong_given": 93
+  },
+  {
+   "by_set": {
+    "cord": {
+     "given": 101,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 3.3333,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 101,
+      "wrong": 7
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 3.0,
+      "90": 4.0,
+      "95": 5.0
+     },
+     "wrong_given": 7
+    },
+    "sroie": {
+     "given": 200,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 11.6667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 200,
+      "wrong": 30
+     },
+     "wrong_at": {
+      "70": 6.0,
+      "80": 10.0,
+      "90": 19.0,
+      "95": 22.0
+     },
+     "wrong_given": 30
+    },
+    "stress": {
+     "given": 1108,
+     "held": 69,
+     "held_wrong": 40,
+     "mean_wrong": 5.0,
+     "no_longer_a_veto_at": [
+      "95"
+     ],
+     "vetoes_only": {
+      "accepted": 1039,
+      "wrong": 16
+     },
+     "wrong_at": {
+      "70": 2.0,
+      "80": 5.0,
+      "90": 8.0,
+      "95": 17.0
+     },
+     "wrong_given": 56
+    }
+   },
+   "can_be_chosen": true,
+   "given": 1409,
+   "held": 69,
+   "held_wrong": 40,
+   "mean_wrong": 16.3333,
+   "name": "a: least sure token + label",
+   "no_longer_a_veto_at": [],
+   "rules": "gstin",
+   "vetoes_only": {
+    "accepted": 1340,
+    "wrong": 53
+   },
+   "wrong_at": {
+    "70": 7.0,
+    "80": 13.0,
+    "90": 29.0,
+    "95": 52.0
+   },
+   "wrong_given": 93
+  },
+  {
+   "by_set": {
+    "cord": {
+     "given": 101,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 3.3333,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 101,
+      "wrong": 7
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 3.0,
+      "90": 4.0,
+      "95": 5.0
+     },
+     "wrong_given": 7
+    },
+    "sroie": {
+     "given": 200,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 11.6667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 200,
+      "wrong": 30
+     },
+     "wrong_at": {
+      "70": 6.0,
+      "80": 10.0,
+      "90": 19.0,
+      "95": 22.0
+     },
+     "wrong_given": 30
+    },
+    "stress": {
+     "given": 1108,
+     "held": 96,
+     "held_wrong": 41,
+     "mean_wrong": 6.0,
+     "no_longer_a_veto_at": [
+      "95"
+     ],
+     "vetoes_only": {
+      "accepted": 1012,
+      "wrong": 15
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 5.0,
+      "90": 10.0,
+      "95": 17.0
+     },
+     "wrong_given": 56
+    }
+   },
+   "can_be_chosen": true,
+   "given": 1409,
+   "held": 96,
+   "held_wrong": 41,
+   "mean_wrong": 20.6667,
+   "name": "a: least sure token + label",
+   "no_longer_a_veto_at": [
+    "95"
+   ],
+   "rules": "all",
+   "vetoes_only": {
+    "accepted": 1313,
+    "wrong": 52
+   },
+   "wrong_at": {
+    "70": 11.0,
+    "80": 14.0,
+    "90": 37.0,
+    "95": 53.0
+   },
+   "wrong_given": 93
+  },
+  {
+   "by_set": {
+    "cord": {
+     "given": 101,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 3.6667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 101,
+      "wrong": 7
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 3.0,
+      "90": 5.0,
+      "95": 6.0
+     },
+     "wrong_given": 7
+    },
+    "sroie": {
+     "given": 200,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 10.6667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 200,
+      "wrong": 30
+     },
+     "wrong_at": {
+      "70": 7.0,
+      "80": 9.0,
+      "90": 16.0,
+      "95": 23.0
+     },
+     "wrong_given": 30
+    },
+    "stress": {
+     "given": 1108,
+     "held": 54,
+     "held_wrong": 25,
+     "mean_wrong": 6.0,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 1054,
+      "wrong": 31
+     },
+     "wrong_at": {
+      "70": 2.0,
+      "80": 5.0,
+      "90": 11.0,
+      "95": 30.0
+     },
+     "wrong_given": 56
+    }
+   },
+   "can_be_chosen": true,
+   "given": 1409,
+   "held": 54,
+   "held_wrong": 25,
+   "mean_wrong": 18.0,
+   "name": "b: highest token entropy + label",
+   "no_longer_a_veto_at": [],
+   "rules": "none",
+   "vetoes_only": {
+    "accepted": 1355,
+    "wrong": 68
+   },
+   "wrong_at": {
+    "70": 8.0,
+    "80": 15.0,
+    "90": 31.0,
+    "95": 57.0
+   },
+   "wrong_given": 93
+  },
+  {
+   "by_set": {
+    "cord": {
+     "given": 101,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 3.6667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 101,
+      "wrong": 7
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 3.0,
+      "90": 5.0,
+      "95": 6.0
+     },
+     "wrong_given": 7
+    },
+    "sroie": {
+     "given": 200,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 10.6667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 200,
+      "wrong": 30
+     },
+     "wrong_at": {
+      "70": 7.0,
+      "80": 9.0,
+      "90": 16.0,
+      "95": 23.0
+     },
+     "wrong_given": 30
+    },
+    "stress": {
+     "given": 1108,
+     "held": 69,
+     "held_wrong": 40,
+     "mean_wrong": 5.0,
+     "no_longer_a_veto_at": [
+      "95"
+     ],
+     "vetoes_only": {
+      "accepted": 1039,
+      "wrong": 16
+     },
+     "wrong_at": {
+      "70": 2.0,
+      "80": 5.0,
+      "90": 8.0,
+      "95": 17.0
+     },
+     "wrong_given": 56
+    }
+   },
+   "can_be_chosen": true,
+   "given": 1409,
+   "held": 69,
+   "held_wrong": 40,
+   "mean_wrong": 17.0,
+   "name": "b: highest token entropy + label",
+   "no_longer_a_veto_at": [],
+   "rules": "gstin",
+   "vetoes_only": {
+    "accepted": 1340,
+    "wrong": 53
+   },
+   "wrong_at": {
+    "70": 8.0,
+    "80": 15.0,
+    "90": 28.0,
+    "95": 52.0
+   },
+   "wrong_given": 93
+  },
+  {
+   "by_set": {
+    "cord": {
+     "given": 101,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 3.6667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 101,
+      "wrong": 7
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 3.0,
+      "90": 5.0,
+      "95": 6.0
+     },
+     "wrong_given": 7
+    },
+    "sroie": {
+     "given": 200,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 10.6667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 200,
+      "wrong": 30
+     },
+     "wrong_at": {
+      "70": 7.0,
+      "80": 9.0,
+      "90": 16.0,
+      "95": 23.0
+     },
+     "wrong_given": 30
+    },
+    "stress": {
+     "given": 1108,
+     "held": 96,
+     "held_wrong": 41,
+     "mean_wrong": 5.3333,
+     "no_longer_a_veto_at": [
+      "95"
+     ],
+     "vetoes_only": {
+      "accepted": 1012,
+      "wrong": 15
+     },
+     "wrong_at": {
+      "70": 2.0,
+      "80": 5.0,
+      "90": 9.0,
+      "95": 18.0
+     },
+     "wrong_given": 56
+    }
+   },
+   "can_be_chosen": true,
+   "given": 1409,
+   "held": 96,
+   "held_wrong": 41,
+   "mean_wrong": 20.0,
+   "name": "b: highest token entropy + label",
+   "no_longer_a_veto_at": [
+    "95"
+   ],
+   "rules": "all",
+   "vetoes_only": {
+    "accepted": 1313,
+    "wrong": 52
+   },
+   "wrong_at": {
+    "70": 10.0,
+    "80": 15.0,
+    "90": 35.0,
+    "95": 53.0
+   },
+   "wrong_given": 93
+  },
+  {
+   "by_set": {
+    "cord": {
+     "given": 101,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 3.6667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 101,
+      "wrong": 7
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 3.0,
+      "90": 5.0,
+      "95": 5.0
+     },
+     "wrong_given": 7
+    },
+    "sroie": {
+     "given": 200,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 11.0,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 200,
+      "wrong": 30
+     },
+     "wrong_at": {
+      "70": 6.0,
+      "80": 11.0,
+      "90": 16.0,
+      "95": 24.0
+     },
+     "wrong_given": 30
+    },
+    "stress": {
+     "given": 1108,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 5.6667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 1108,
+      "wrong": 56
+     },
+     "wrong_at": {
+      "70": 4.0,
+      "80": 5.0,
+      "90": 8.0,
+      "95": 24.0
+     },
+     "wrong_given": 56
+    }
+   },
+   "can_be_chosen": true,
+   "given": 1409,
+   "held": 0,
+   "held_wrong": 0,
+   "mean_wrong": 17.0,
+   "name": "c: small logistic",
+   "no_longer_a_veto_at": [],
+   "rules": "none",
+   "vetoes_only": {
+    "accepted": 1409,
+    "wrong": 93
+   },
+   "wrong_at": {
+    "70": 11.0,
+    "80": 15.0,
+    "90": 25.0,
+    "95": 52.0
+   },
+   "wrong_given": 93
+  },
+  {
+   "by_set": {
+    "cord": {
+     "given": 101,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 3.6667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 101,
+      "wrong": 7
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 3.0,
+      "90": 5.0,
+      "95": 5.0
+     },
+     "wrong_given": 7
+    },
+    "sroie": {
+     "given": 200,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 11.0,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 200,
+      "wrong": 30
+     },
+     "wrong_at": {
+      "70": 6.0,
+      "80": 11.0,
+      "90": 16.0,
+      "95": 24.0
+     },
+     "wrong_given": 30
+    },
+    "stress": {
+     "given": 1108,
+     "held": 15,
+     "held_wrong": 15,
+     "mean_wrong": 5.6667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 1093,
+      "wrong": 41
+     },
+     "wrong_at": {
+      "70": 4.0,
+      "80": 5.0,
+      "90": 8.0,
+      "95": 16.0
+     },
+     "wrong_given": 56
+    }
+   },
+   "can_be_chosen": true,
+   "given": 1409,
+   "held": 15,
+   "held_wrong": 15,
+   "mean_wrong": 17.0,
+   "name": "c: small logistic",
+   "no_longer_a_veto_at": [],
+   "rules": "gstin",
+   "vetoes_only": {
+    "accepted": 1394,
+    "wrong": 78
+   },
+   "wrong_at": {
+    "70": 11.0,
+    "80": 15.0,
+    "90": 25.0,
+    "95": 46.0
+   },
+   "wrong_given": 93
+  },
+  {
+   "by_set": {
+    "cord": {
+     "given": 101,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 3.6667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 101,
+      "wrong": 7
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 3.0,
+      "90": 5.0,
+      "95": 5.0
+     },
+     "wrong_given": 7
+    },
+    "sroie": {
+     "given": 200,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 11.0,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 200,
+      "wrong": 30
+     },
+     "wrong_at": {
+      "70": 6.0,
+      "80": 11.0,
+      "90": 16.0,
+      "95": 24.0
+     },
+     "wrong_given": 30
+    },
+    "stress": {
+     "given": 1108,
+     "held": 56,
+     "held_wrong": 28,
+     "mean_wrong": 5.3333,
+     "no_longer_a_veto_at": [
+      "95"
+     ],
+     "vetoes_only": {
+      "accepted": 1052,
+      "wrong": 28
+     },
+     "wrong_at": {
+      "70": 4.0,
+      "80": 5.0,
+      "90": 7.0,
+      "95": 28.0
+     },
+     "wrong_given": 56
+    }
+   },
+   "can_be_chosen": true,
+   "given": 1409,
+   "held": 56,
+   "held_wrong": 28,
+   "mean_wrong": 18.3333,
+   "name": "c: small logistic",
+   "no_longer_a_veto_at": [],
+   "rules": "all",
+   "vetoes_only": {
+    "accepted": 1353,
+    "wrong": 65
+   },
+   "wrong_at": {
+    "70": 11.0,
+    "80": 16.0,
+    "90": 28.0,
+    "95": 53.0
+   },
+   "wrong_given": 93
+  },
+  {
+   "by_set": {
+    "cord": {
+     "given": 101,
+     "held": 11,
+     "held_wrong": 3,
+     "mean_wrong": 3.6667,
+     "no_longer_a_veto_at": [
+      "90",
+      "95"
+     ],
+     "vetoes_only": {
+      "accepted": 90,
+      "wrong": 4
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 3.0,
+      "90": 5.0,
+      "95": 5.0
+     },
+     "wrong_given": 7
+    },
+    "sroie": {
+     "given": 200,
+     "held": 32,
+     "held_wrong": 18,
+     "mean_wrong": 11.0,
+     "no_longer_a_veto_at": [
+      "90",
+      "95"
+     ],
+     "vetoes_only": {
+      "accepted": 168,
+      "wrong": 12
+     },
+     "wrong_at": {
+      "70": 6.0,
+      "80": 8.0,
+      "90": 19.0,
+      "95": 24.0
+     },
+     "wrong_given": 30
+    },
+    "stress": {
+     "given": 1108,
+     "held": 145,
+     "held_wrong": 47,
+     "mean_wrong": 6.3333,
+     "no_longer_a_veto_at": [
+      "90",
+      "95"
+     ],
+     "vetoes_only": {
+      "accepted": 963,
+      "wrong": 9
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 5.0,
+      "90": 11.0,
+      "95": 29.0
+     },
+     "wrong_given": 56
+    }
+   },
+   "can_be_chosen": true,
+   "given": 1409,
+   "held": 188,
+   "held_wrong": 68,
+   "mean_wrong": 17.3333,
+   "name": "d: a + a repeat disagrees",
+   "no_longer_a_veto_at": [
+    "90",
+    "95"
+   ],
+   "rules": "none",
+   "vetoes_only": {
+    "accepted": 1221,
+    "wrong": 25
+   },
+   "wrong_at": {
+    "70": 10.0,
+    "80": 13.0,
+    "90": 29.0,
+    "95": 59.0
+   },
+   "wrong_given": 93
+  },
+  {
+   "by_set": {
+    "cord": {
+     "given": 101,
+     "held": 11,
+     "held_wrong": 3,
+     "mean_wrong": 3.6667,
+     "no_longer_a_veto_at": [
+      "90",
+      "95"
+     ],
+     "vetoes_only": {
+      "accepted": 90,
+      "wrong": 4
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 3.0,
+      "90": 5.0,
+      "95": 5.0
+     },
+     "wrong_given": 7
+    },
+    "sroie": {
+     "given": 200,
+     "held": 32,
+     "held_wrong": 18,
+     "mean_wrong": 11.0,
+     "no_longer_a_veto_at": [
+      "90",
+      "95"
+     ],
+     "vetoes_only": {
+      "accepted": 168,
+      "wrong": 12
+     },
+     "wrong_at": {
+      "70": 6.0,
+      "80": 8.0,
+      "90": 19.0,
+      "95": 24.0
+     },
+     "wrong_given": 30
+    },
+    "stress": {
+     "given": 1108,
+     "held": 147,
+     "held_wrong": 49,
+     "mean_wrong": 5.6667,
+     "no_longer_a_veto_at": [
+      "90",
+      "95"
+     ],
+     "vetoes_only": {
+      "accepted": 961,
+      "wrong": 7
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 5.0,
+      "90": 9.0,
+      "95": 28.0
+     },
+     "wrong_given": 56
+    }
+   },
+   "can_be_chosen": true,
+   "given": 1409,
+   "held": 190,
+   "held_wrong": 70,
+   "mean_wrong": 16.6667,
+   "name": "d: a + a repeat disagrees",
+   "no_longer_a_veto_at": [
+    "90",
+    "95"
+   ],
+   "rules": "gstin",
+   "vetoes_only": {
+    "accepted": 1219,
+    "wrong": 23
+   },
+   "wrong_at": {
+    "70": 10.0,
+    "80": 13.0,
+    "90": 27.0,
+    "95": 58.0
+   },
+   "wrong_given": 93
+  },
+  {
+   "by_set": {
+    "cord": {
+     "given": 101,
+     "held": 11,
+     "held_wrong": 3,
+     "mean_wrong": 3.6667,
+     "no_longer_a_veto_at": [
+      "90",
+      "95"
+     ],
+     "vetoes_only": {
+      "accepted": 90,
+      "wrong": 4
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 3.0,
+      "90": 5.0,
+      "95": 5.0
+     },
+     "wrong_given": 7
+    },
+    "sroie": {
+     "given": 200,
+     "held": 32,
+     "held_wrong": 18,
+     "mean_wrong": 11.0,
+     "no_longer_a_veto_at": [
+      "90",
+      "95"
+     ],
+     "vetoes_only": {
+      "accepted": 168,
+      "wrong": 12
+     },
+     "wrong_at": {
+      "70": 6.0,
+      "80": 8.0,
+      "90": 19.0,
+      "95": 24.0
+     },
+     "wrong_given": 30
+    },
+    "stress": {
+     "given": 1108,
+     "held": 172,
+     "held_wrong": 50,
+     "mean_wrong": 6.0,
+     "no_longer_a_veto_at": [
+      "90",
+      "95"
+     ],
+     "vetoes_only": {
+      "accepted": 936,
+      "wrong": 6
+     },
+     "wrong_at": {
+      "70": 4.0,
+      "80": 5.0,
+      "90": 9.0,
+      "95": 28.0
+     },
+     "wrong_given": 56
+    }
+   },
+   "can_be_chosen": true,
+   "given": 1409,
+   "held": 215,
+   "held_wrong": 71,
+   "mean_wrong": 17.3333,
+   "name": "d: a + a repeat disagrees",
+   "no_longer_a_veto_at": [
+    "90",
+    "95"
+   ],
+   "rules": "all",
+   "vetoes_only": {
+    "accepted": 1194,
+    "wrong": 22
+   },
+   "wrong_at": {
+    "70": 10.0,
+    "80": 14.0,
+    "90": 28.0,
+    "95": 58.0
+   },
+   "wrong_given": 93
+  },
+  {
+   "by_set": {
+    "cord": {
+     "given": 101,
+     "held": 29,
+     "held_wrong": 4,
+     "mean_wrong": 3.6667,
+     "no_longer_a_veto_at": [
+      "80",
+      "90",
+      "95"
+     ],
+     "vetoes_only": {
+      "accepted": 72,
+      "wrong": 3
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 3.0,
+      "90": 5.0,
+      "95": 5.0
+     },
+     "wrong_given": 7
+    },
+    "sroie": {
+     "given": 200,
+     "held": 10,
+     "held_wrong": 0,
+     "mean_wrong": 15.0,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 190,
+      "wrong": 30
+     },
+     "wrong_at": {
+      "70": 9.0,
+      "80": 14.0,
+      "90": 22.0,
+      "95": 30.0
+     },
+     "wrong_given": 30
+    },
+    "stress": {
+     "given": 1108,
+     "held": 54,
+     "held_wrong": 25,
+     "mean_wrong": 6.0,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 1054,
+      "wrong": 31
+     },
+     "wrong_at": {
+      "70": 2.0,
+      "80": 5.0,
+      "90": 11.0,
+      "95": 30.0
+     },
+     "wrong_given": 56
+    }
+   },
+   "can_be_chosen": false,
+   "given": 1409,
+   "held": 93,
+   "held_wrong": 29,
+   "mean_wrong": 22.0,
+   "name": "a with the label check on receipts too",
+   "no_longer_a_veto_at": [
+    "95"
+   ],
+   "rules": "none",
+   "vetoes_only": {
+    "accepted": 1316,
+    "wrong": 64
+   },
+   "wrong_at": {
+    "70": 9.0,
+    "80": 14.0,
+    "90": 43.0,
+    "95": 65.0
+   },
+   "wrong_given": 93
+  },
+  {
+   "by_set": {
+    "cord": {
+     "given": 101,
+     "held": 29,
+     "held_wrong": 4,
+     "mean_wrong": 3.6667,
+     "no_longer_a_veto_at": [
+      "80",
+      "90",
+      "95"
+     ],
+     "vetoes_only": {
+      "accepted": 72,
+      "wrong": 3
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 3.0,
+      "90": 5.0,
+      "95": 5.0
+     },
+     "wrong_given": 7
+    },
+    "sroie": {
+     "given": 200,
+     "held": 10,
+     "held_wrong": 0,
+     "mean_wrong": 15.0,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 190,
+      "wrong": 30
+     },
+     "wrong_at": {
+      "70": 9.0,
+      "80": 14.0,
+      "90": 22.0,
+      "95": 30.0
+     },
+     "wrong_given": 30
+    },
+    "stress": {
+     "given": 1108,
+     "held": 69,
+     "held_wrong": 40,
+     "mean_wrong": 5.0,
+     "no_longer_a_veto_at": [
+      "95"
+     ],
+     "vetoes_only": {
+      "accepted": 1039,
+      "wrong": 16
+     },
+     "wrong_at": {
+      "70": 2.0,
+      "80": 5.0,
+      "90": 8.0,
+      "95": 17.0
+     },
+     "wrong_given": 56
+    }
+   },
+   "can_be_chosen": false,
+   "given": 1409,
+   "held": 108,
+   "held_wrong": 44,
+   "mean_wrong": 19.3333,
+   "name": "a with the label check on receipts too",
+   "no_longer_a_veto_at": [
+    "95"
+   ],
+   "rules": "gstin",
+   "vetoes_only": {
+    "accepted": 1301,
+    "wrong": 49
+   },
+   "wrong_at": {
+    "70": 9.0,
+    "80": 14.0,
+    "90": 35.0,
+    "95": 51.0
+   },
+   "wrong_given": 93
+  },
+  {
+   "by_set": {
+    "cord": {
+     "given": 101,
+     "held": 29,
+     "held_wrong": 4,
+     "mean_wrong": 3.6667,
+     "no_longer_a_veto_at": [
+      "80",
+      "90",
+      "95"
+     ],
+     "vetoes_only": {
+      "accepted": 72,
+      "wrong": 3
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 3.0,
+      "90": 5.0,
+      "95": 5.0
+     },
+     "wrong_given": 7
+    },
+    "sroie": {
+     "given": 200,
+     "held": 10,
+     "held_wrong": 0,
+     "mean_wrong": 15.0,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 190,
+      "wrong": 30
+     },
+     "wrong_at": {
+      "70": 9.0,
+      "80": 14.0,
+      "90": 22.0,
+      "95": 30.0
+     },
+     "wrong_given": 30
+    },
+    "stress": {
+     "given": 1108,
+     "held": 96,
+     "held_wrong": 41,
+     "mean_wrong": 6.0,
+     "no_longer_a_veto_at": [
+      "95"
+     ],
+     "vetoes_only": {
+      "accepted": 1012,
+      "wrong": 15
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 5.0,
+      "90": 10.0,
+      "95": 17.0
+     },
+     "wrong_given": 56
+    }
+   },
+   "can_be_chosen": false,
+   "given": 1409,
+   "held": 135,
+   "held_wrong": 45,
+   "mean_wrong": 23.3333,
+   "name": "a with the label check on receipts too",
+   "no_longer_a_veto_at": [
+    "95"
+   ],
+   "rules": "all",
+   "vetoes_only": {
+    "accepted": 1274,
+    "wrong": 48
+   },
+   "wrong_at": {
+    "70": 10.0,
+    "80": 16.0,
+    "90": 44.0,
+    "95": 51.0
+   },
+   "wrong_given": 93
+  },
+  {
+   "by_set": {
+    "cord": {
+     "given": 101,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 3.3333,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 101,
+      "wrong": 7
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 3.0,
+      "90": 4.0,
+      "95": 5.0
+     },
+     "wrong_given": 7
+    },
+    "sroie": {
+     "given": 200,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 11.6667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 200,
+      "wrong": 30
+     },
+     "wrong_at": {
+      "70": 6.0,
+      "80": 10.0,
+      "90": 19.0,
+      "95": 22.0
+     },
+     "wrong_given": 30
+    },
+    "stress": {
+     "given": 1108,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 8.6667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 1108,
+      "wrong": 56
+     },
+     "wrong_at": {
+      "70": 4.0,
+      "80": 8.0,
+      "90": 14.0,
+      "95": 31.0
+     },
+     "wrong_given": 56
+    }
+   },
+   "can_be_chosen": false,
+   "given": 1409,
+   "held": 0,
+   "held_wrong": 0,
+   "mean_wrong": 18.3333,
+   "name": "Patram's own confidence",
+   "no_longer_a_veto_at": [],
+   "rules": "none",
+   "vetoes_only": {
+    "accepted": 1409,
+    "wrong": 93
+   },
+   "wrong_at": {
+    "70": 7.0,
+    "80": 16.0,
+    "90": 32.0,
+    "95": 60.0
+   },
+   "wrong_given": 93
+  },
+  {
+   "by_set": {
+    "cord": {
+     "given": 101,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 3.6667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 101,
+      "wrong": 7
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 3.0,
+      "90": 5.0,
+      "95": 5.0
+     },
+     "wrong_given": 7
+    },
+    "sroie": {
+     "given": 200,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 11.1667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 200,
+      "wrong": 30
+     },
+     "wrong_at": {
+      "70": 3.5,
+      "80": 10.0,
+      "90": 20.0,
+      "95": 23.0
+     },
+     "wrong_given": 30
+    },
+    "stress": {
+     "given": 1102,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 9.6667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 1102,
+      "wrong": 59
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 8.0,
+      "90": 18.0,
+      "95": 29.0
+     },
+     "wrong_given": 59
+    }
+   },
+   "can_be_chosen": false,
+   "given": 1403,
+   "held": 0,
+   "held_wrong": 0,
+   "mean_wrong": 20.0077,
+   "name": "ask again and vote",
+   "no_longer_a_veto_at": [],
+   "rules": "none",
+   "vetoes_only": {
+    "accepted": 1403,
+    "wrong": 96
+   },
+   "wrong_at": {
+    "70": 9.023,
+    "80": 14.0,
+    "90": 37.0,
+    "95": 57.0
+   },
+   "wrong_given": 96
+  },
+  {
+   "by_set": {
+    "cord": {
+     "given": 101,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 3.6667,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 101,
+      "wrong": 7
+     },
+     "wrong_at": {
+      "70": 3.0,
+      "80": 3.0,
+      "90": 5.0,
+      "95": 6.0
+     },
+     "wrong_given": 7
+    },
+    "sroie": {
+     "given": 200,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 11.0,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 200,
+      "wrong": 30
+     },
+     "wrong_at": {
+      "70": 6.0,
+      "80": 9.0,
+      "90": 18.0,
+      "95": 23.0
+     },
+     "wrong_given": 30
+    },
+    "stress": {
+     "given": 1108,
+     "held": 0,
+     "held_wrong": 0,
+     "mean_wrong": 9.3333,
+     "no_longer_a_veto_at": [],
+     "vetoes_only": {
+      "accepted": 1108,
+      "wrong": 56
+     },
+     "wrong_at": {
+      "70": 5.0,
+      "80": 8.0,
+      "90": 15.0,
+      "95": 29.0
+     },
+     "wrong_given": 56
+    }
+   },
+   "can_be_chosen": false,
+   "given": 1409,
+   "held": 0,
+   "held_wrong": 0,
+   "mean_wrong": 20.3333,
+   "name": "confidence and repeated asks",
+   "no_longer_a_veto_at": [],
+   "rules": "none",
+   "vetoes_only": {
+    "accepted": 1409,
+    "wrong": 93
+   },
+   "wrong_at": {
+    "70": 12.0,
+    "80": 16.0,
+    "90": 33.0,
+    "95": 56.0
+   },
+   "wrong_given": 93
+  }
+ ],
+ "criterion": "mean number of wrong calibration answers let through when 70, 80 and 90 % of the given answers are accepted; an exact tie goes to the simpler one",
+ "fitted": true,
+ "frozen_at": "2026-12-28T11:56:42Z",
+ "label": true,
+ "limits": {
+  "any other paper": 0.066113,
+  "business paper": 0.662874
+ },
+ "method_hash": "26cc61c55f9723be",
+ "name": "a: least sure token + label, rules: gstin",
+ "one_or_per_kind": {
+  "chosen": "one per kind",
+  "one limit": {
+   "accepted": 1074,
+   "wrong": 17
+  },
+  "one limit on all calibration pages": {
+   "accepted": 1153,
+   "bound_met": true,
+   "pool": 1340,
+   "threshold": 0.214001,
+   "upper95": 0.019962,
+   "wrong": 15
+  },
+  "one per kind": {
+   "accepted": 1170,
+   "wrong": 14
+  }
+ },
+ "reads": [
+  "r1",
+  "r8"
+ ],
+ "repeat": false,
+ "rules": "gstin",
+ "score": "min",
+ "target_error": 0.02,
+ "threshold": 0.066113,
+ "vetoes": {
+  "gstin": {
+   "right": 0,
+   "wrong": 15
+  },
+  "label": {
+   "right": 29,
+   "wrong": 25
+  },
+  "label or gstin": {
+   "right": 29,
+   "wrong": 40
+  },
+  "repeat": {
+   "right": 93,
+   "wrong": 56
+  },
+  "same_number": {
+   "right": 11,
+   "wrong": 11
+  },
+  "tax_total": {
+   "right": 17,
+   "wrong": 2
+  },
+  "words_figures": {
+   "right": 3,
+   "wrong": 0
+  }
+ }
+}

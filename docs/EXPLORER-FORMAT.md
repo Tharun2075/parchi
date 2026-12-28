@@ -12,7 +12,8 @@ Any key marked *optional* may be left out or `null`: the page then says "not mea
   "model": {"name": "Patram 1.5", "id": "<hf id>", "revision": "<sha>"},      // id, revision optional
 
   "policy": {                           // the setting frozen on the practice (calib) documents
-    "threshold": 0.12,                  // accept when risk <= threshold
+    "threshold": 0.12,                  // accept when risk <= threshold, for every kind of paper (risk is on one scale)
+    "limits": {"business paper": 0.6, "any other paper": 0.12},   // the limit on Patram's own doubt per kind; {} = one for all
     "target_error": 0.02,
     "calib": {"n": 0, "accepted": 0, "wrong": 0, "upper95": 0.0, "bound_met": true},  // choose_threshold()
     "format_check": true                // is check 3 (GSTIN check digit etc.) in the frozen method? false removes it from the page
@@ -42,12 +43,13 @@ Any key marked *optional* may be left out or `null`: the page then says "not mea
         }
       ],
 
-      // the results row: b2 and b4 at the SAME number of accepted answers as ours. Set ids start with stress, sroie, cord, realdoc.
-      "equal_acceptance": {"ours": {"accepted": 0, "wrong": 0}, "b2": {"accepted": 0, "wrong": 0}, "b4": {"accepted": 0, "wrong": 0},
-                           "b2_minus_ours_wrong_ci95": [0, 0]},
+      // the results row: b2, b3 (ask three times, take the majority) and b4 (confidence and repeated asks) at the SAME number of accepted answers as ours. Set ids start with stress, sroie, cord, realdoc.
+      "equal_acceptance": {"ours": {"accepted": 0, "wrong": 0}, "b2": {"accepted": 0, "wrong": 0}, "b3": {}, "b4": {},
+                           "b2_minus_ours_wrong_ci95": [0, 0]},       // the same for b3 and b4
 
       // optional: papers on which EVERY asked value was accepted and right, at the same number of accepted answers
-      "perfect_docs": {"ours": 0, "b2": 0},
+      "perfect_docs": {"ours": 0, "b2": 0, "b3": 0, "b4": 0, "of": 0},
+      "perfect_docs_blanks_count": {},  // the same, where a blank for a value that is not on the paper is fine too
 
       // optional: the same counts for a group of fields, e.g. values that no sum or check digit can test.
       // b2 = "Model certainty only" at the same number of accepted answers as ours (or the closest it can get).
@@ -85,7 +87,6 @@ Any key marked *optional* may be left out or `null`: the page then says "not mea
           "risk": 0.03,
           "hard": false,                // true = held by the label question or a format check, so no limit can accept it
           "reasons": ["Patram was sure of the characters it wrote"],
-          "evidence": {"line": "Total 1,500.00", "box": [0.0, 0.42, 1.0, 0.56]},   // optional; box = x0,y0,x1,y1 as fractions
           "gold": ["1,500.00"],         // null = not on the page, or unreadable
           "correct": true,              // value given: does it match gold. abstain: true when gold is null
           "plain": {"value": "1,500.00", "correct": true},  // B0: what the model says with no checks. optional
