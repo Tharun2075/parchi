@@ -151,6 +151,10 @@ def post(url, data, headers={"X-Parchi": "1"}):
 
 def test_server(server, bill_image):
     assert b"Parchi" in urllib.request.urlopen(server + "/").read()
+    assert urllib.request.urlopen(server + "/fonts/atkinson-400.woff2").read()[:4] == b"wOF2"
+    for path in ("/fonts/../style.css", "/fonts/LICENSES.html"):
+        with pytest.raises(urllib.error.HTTPError):
+            urllib.request.urlopen(server + path)
     status, out = post(server + "/api/read?mode=bill", bill_image.read_bytes())
     assert status == 200 and out["images"][0].startswith("data:image/jpeg")
     assert {a["status"] for a in out["answers"]} <= {"accept", "review", "abstain"}
