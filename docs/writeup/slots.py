@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 NOTHING = object()
 
-SETS = {"sroie": "SROIE", "cord": "CORD v2", "realdoc": "RealDoc-Bench", "stress": "Our stress papers", "all": "All test papers"}
+SETS = {"sroie": "SROIE", "cord": "CORD v2", "realdoc": "RealDoc-Bench", "stress": "Our own", "all": "All papers"}
 CONDITIONS = {"clean": "clean pages", "blur": "blur", "skew": "tilted photos", "photocopy": "bad photocopies",
               "lowres": "low resolution", "handwriting": "handwriting style", "stamp": "stamps", "missing": "missing values",
               "contradiction": "totals that contradict", "injection": "a hidden order"}

@@ -45,7 +45,7 @@ def condition_table(slots):
     """How often Patram is right without any check, and what Parchi then lets through."""
     row = lambda c: (f"<tr><td>{CONDITIONS[c][0].upper() + CONDITIONS[c][1:]} ({{{{cond_{c}_docs}}}})</td><td>{{{{cond_{c}_right_n}}}} of {{{{cond_{c}_printed}}}}</td>"          # noqa: E731
                      f"<td>{{{{cond_{c}_wrong}}}} of {{{{cond_{c}_acc_n}}}}</td></tr>")
-    return ('<table class="n keep"><tr><th>Page (papers)</th><th class="nw">Right before</th><th class="nw">Wrong of accepted</th></tr>'
+    return ('<table class="n keep"><tr><th>Page (papers)</th><th class="nw">Right before</th><th class="nw">Wrong accepted</th></tr>'
             + "".join(map(row, CONDITIONS)) + "</table>")
 
 
