@@ -4,6 +4,9 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 runs/live.jsonl
+runs-second/live.jsonl
+results-other-method/
 data/public/*/images/
 data-second/public/*/images/
 docs/brand/
+docs/writeup/*-draft.pdf

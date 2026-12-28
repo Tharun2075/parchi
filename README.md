@@ -20,13 +20,15 @@ python evaluate.py
 ```
 
 It scores the practice pages and both tests from the recorded replies. No network is needed.
-A second run writes the same bytes. If a recorded reply is missing, the script stops and says which one.
+It takes 2 to 5 minutes and prints at the end. A second run writes the same bytes. If a recorded reply is missing, the script stops and says which one.
 What happened, in order, is in `results/NOTES.md`. The plan for test 2 is in `results/second-test/PLAN.md`.
 
 ## How it works
 
 Patram answers a question about a page, or says the value is not there. Parchi then looks at how sure Patram was of the least
-sure piece of its answer, and compares that with one limit. The limit was set on practice papers and frozen before the tests.
+sure piece of its answer, and compares that with one limit. The limit was set on
+practice papers and frozen before any test reply was read. On practice papers as a whole at most 2% of accepted values should be wrong;
+on public pages alone it is about 3%, as the tables show.
 
 - **Accepted:** every piece was sure enough. The value can be entered.
 - **A person checks:** at least one piece was below the limit. A person looks first, and sees why.
@@ -56,6 +58,17 @@ parchi serve --server http://127.0.0.1:8000        # upload page on http://local
 Parchi asks the server for the model name `patram`; set `PATRAM_SERVED_NAME` if yours differs.
 Without vLLM, use `pip install -e ".[hf]"` and `--backend hf`.
 
+To ask Patram again on your own graphics card and compare with the recorded replies:
+
+```
+python evaluate.py --live --limit 60 --server http://127.0.0.1:8000
+python evaluate.py --live --limit 40 --server http://127.0.0.1:8000 --data data-second --runs runs-second
+```
+
+We did this on 28 December at 13:33 UTC: 100 of 100 replies came back word for word the same. Without `--limit` every reply is repeated.
+Pages that are not on disk are skipped. The public pages of test 1 are not in this repository; fetch them with `pip install -e ".[fetch]"` and
+`python bench/fetch_public.py`.
+
 ## When an answer counts as right
 
 One rule for Parchi and for every other method, in `src/parchi/scoring.py`:
@@ -63,6 +76,8 @@ One rule for Parchi and for every other method, in `src/parchi/scoring.py`:
 - amounts, dates and numbers are compared by value: `Rs. 1,200.00` is `1200`, `5 Jan 2026` is `05/01/2026`;
 - other text must be the same apart from capitals, spacing and punctuation at its ends;
 - a dot is read as a decimal point. On four CORD receipts of test 1 Patram copied `88.000` as printed, the answer file says `88,000`, and we count it as wrong;
+- a whole number with a unit counts as the number: `227 Nos` is `227`; a date that can only be month first is read so: `08/22/1997`;
+- markdown marks, a leading `M/s` and words such as `Invoice No` before a number are dropped;
 - a name followed by its printed address counts as the name;
 - a value given for something the page does not show is wrong.
 
@@ -75,6 +90,6 @@ One rule for Parchi and for every other method, in `src/parchi/scoring.py`:
 | `runs`, `runs-second` | the recorded model replies of test 1 and test 2 |
 | `data`, `data-second` | the pages, their answers, and which of them are used (`sample.json`) |
 | `results`, `results/second-test` | tables and notes |
-| `tests` | `python -m pytest` |
+| `tests` | `pip install -e ".[dev]"`, then `python -m pytest` |
 
 By Dr. Tharun Reddy Kandukuri. Code: Apache-2.0. Each data set keeps its own licence, noted in its folder.

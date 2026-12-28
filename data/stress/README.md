@@ -10,7 +10,7 @@ correct check digit and a fictional PAN part ("ZZ"). No Aadhaar, PAN card, bank 
     uv run --with playwright==1.55.0 playwright install chromium   # once
     uv run bench/make_stress.py           # writes data/stress/ from the fixed seed
     uv run bench/make_stress.py --check   # gold vs generation record: sums, check digits, boxes, split separation
-    uv run bench/make_stress.py --sheet   # contact sheet -> ../review/stress-sheet.jpg
+    uv run bench/make_stress.py --sheet   # contact sheet -> data/stress/sheet.jpg
 
 HTML templates are rendered in Chromium, then degraded with Pillow and numpy.
 

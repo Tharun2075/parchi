@@ -6,6 +6,7 @@ from __future__ import annotations
 import hashlib
 import io
 import threading
+import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
@@ -14,6 +15,7 @@ from PIL import Image, ImageOps, ImageStat
 
 MAX_PAGES = 20
 MAX_PIXELS = 60_000_000
+TOO_LARGE = "the image is too large to read safely (over 60 megapixels)"
 MAX_BYTES = 40_000_000
 PDF_LONG_SIDE = 2000
 ZOOM_LONG_SIDE = 2400
@@ -97,13 +99,17 @@ def _rgb(im: Image.Image) -> Image.Image:
 
 def _open_image(data: bytes) -> Image.Image:
     try:
-        im = Image.open(io.BytesIO(data), formats=IMAGE_FORMATS)
+        with warnings.catch_warnings():                 # our own size limit answers in plain words
+            warnings.simplefilter("ignore", Image.DecompressionBombWarning)
+            im = Image.open(io.BytesIO(data), formats=IMAGE_FORMATS)
         if im.width * im.height > MAX_PIXELS:
-            raise BadInput("the image is too large to read safely (over 60 megapixels)")
+            raise BadInput(TOO_LARGE)
         im.load()
         return _rgb(im)
     except BadInput:
         raise
+    except Image.DecompressionBombError as exc:
+        raise BadInput(TOO_LARGE) from exc
     except Exception as exc:  # any decoder failure on a hostile file
         raise BadInput("this file is not an image or PDF that can be read") from exc
 

@@ -23,7 +23,7 @@ Times are UTC on 28 December 2026. Written as the work went along.
 
 ## Changes after the freeze
 The method was frozen at 11:56 UTC on 28 December 2026 (calibration pages sealed 11:56:32, method 11:56:42). One fix to
-the code that decides came after it, at 12:10 UTC, in its own commit. No test reply had been read and no test score
+the code that decides came after it, in its own commit at 12:13:41 UTC. No test reply had been read and no test score
 computed by then; the test pages were still being recorded, and the recording program shows only counts.
 
 - **What was wrong:** when the server could not answer the label question, the value was treated as if the check had
@@ -41,9 +41,19 @@ computed by then; the test pages were still being recorded, and the recording pr
 - 12:32Z **After seeing this** we chose to ship the simpler rule: Patram's own confidence, with the limit frozen for it at 11:56Z (`baselines.B2` in `src/parchi/frozen.json`). `src/parchi/shipped.json` says so. No limit, prompt or reading of replies changed.
 - A rule chosen after a test is not confirmed by that test. So there is one more test, on pages Patram had not been shown. Its plan and pages were committed at 12:37:40Z (`results/second-test/PLAN.md`), its first reply was asked for at 12:37:46Z.
 - For that recording `evaluate.py` learnt to score a folder without practice pages. That changes no decision.
-- `python evaluate.py --config src/parchi/frozen.json` still scores the dropped rule. `results/CHANGES.md` is written by the script itself when the method differs from the one that saw a test first.
+- `python evaluate.py --config src/parchi/frozen.json` still scores the dropped rule and writes to `results-other-method`, not over the results here. `results/CHANGES.md` is written by the script itself when the method differs from the one that saw a test first.
 
 ## Four CORD answers of test 1 that copy the receipt and count as wrong
 Some Indonesian receipts print a dot as the thousands mark. The CORD answer file writes a comma. Our scoring reads a dot as a decimal point, so `88.000` is 88 and not 88,000. Found after test 1 by the independent script; the scoring stays as it is, for every method and for test 2.
 - Accepted by Parchi and counted as wrong: `cord-test-045-q01` 88.000, `cord-test-062-q03` 2.000, `cord-test-083-q03` 2.091, `cord-test-092-q03` 10.000. All four are printed that way on the receipt.
 - They are 4 of the 25 wrong answers. The same thing affects 11 answers with no checks, 10 when Patram may say "not there", and 4 in every other method.
+
+## Test 2, scored once
+- 13:11:34Z last of 11,545 recorded calls, none failed. 13:13:38Z the replies were committed unread. 13:13:45Z scored once. An independent script (own code, no shared scoring) gave the same numbers.
+- 410 pages, 2,227 questions. Parchi accepted 1,254 values, 18 of them wrong (1.4 %, 95 % range 0.7 to 2.3); 708 went to a person, 265 came back with no value. Without checks 395 of 2,205 were wrong (17.9 %).
+- **Public pages alone: 15 of 462 wrong (3.2 %; test 1: 21 of 638, 3.3 %).** Our own papers: 3 of 792 (test 1: 4 of 801). The overall share is low because of our own papers, so the public one is always given with it.
+- At its own limit the dropped rule was worse again: 50 of 1,444 wrong; Parchi has 27 when it accepts that many. With 1,254 accepted it let fewer through: 13 against 18. Confidence with repeated asks let 16 through, the vote 22.
+- On the public pages, each at its own limit: confidence with repeated asks 7 of 416 (1.7 %), vote 15 of 504 (3.0 %), Parchi 15 of 462 (3.2 %).
+- Hidden orders: 41 values on 27 papers. Patram followed 3 when it was allowed to say "I don't know", and Parchi accepted 1 of them. Without checks it followed 4. In test 1 it had followed none.
+- Our own papers in test 2 use the page layouts of test 1 with new names, numbers and damage. The public pages are new.
+- No rule, limit or wording was changed after this test, and there is no third one.

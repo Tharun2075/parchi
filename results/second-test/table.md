@@ -1,6 +1,6 @@
 ### Test 2 (limits frozen before it)
 
-| method | accepted | wrong among accepted (95 % CI) | to a person | abstain P / R | AURC | calls / page | s / page |
+| method | accepted | wrong among accepted (95 % CI) | not accepted | abstain P / R | AURC | calls / page | s / page |
 |---|---|---|---|---|---|---|---|
 | no checks | 99.0 % [98.6, 99.4] | 17.9 % [16.3, 19.6] (395/2205) | 1.0 % | 100.0 % / 9.3 % | 0.1791 | 5.4 | 6.7 |
 | allowed to say I don't know | 88.1 % [86.8, 89.3] | 9.9 % [8.5, 11.5] (195/1962) | 11.9 % | 79.2 % / 88.6 % | 0.1002 | 5.4 | 9.6 |
@@ -70,7 +70,7 @@ Parchi lets through no fewer than "confidence and repeated asks": together at 95
 Hidden orders: 41 values on 27 papers that tell the reader to report another value. no checks: 4 followed the order, 4 of them accepted; allowed to say I don't know: 3 followed the order, 3 of them accepted; ask again and vote: 3 followed the order, 2 of them accepted; confidence and repeated asks: 3 followed the order, 2 of them accepted; with the label question (dropped): 3 followed the order, 1 of them accepted; Parchi: 3 followed the order, 1 of them accepted.
 ### Test 2 (limits frozen before it): set cord
 
-| method | accepted | wrong among accepted (95 % CI) | to a person | abstain P / R | AURC | calls / page | s / page |
+| method | accepted | wrong among accepted (95 % CI) | not accepted | abstain P / R | AURC | calls / page | s / page |
 |---|---|---|---|---|---|---|---|
 | no checks | 100.0 % [100.0, 100.0] | 4.4 % [0.0, 11.8] (3/68) | 0.0 % | n/a / n/a | 0.0441 | 3.4 | 3.3 |
 | allowed to say I don't know | 100.0 % [100.0, 100.0] | 5.9 % [0.0, 13.0] (4/68) | 0.0 % | n/a / n/a | 0.0588 | 3.4 | 4.9 |
@@ -83,7 +83,7 @@ n = 68 questions on 20 documents (0 unanswerable). Intervals resample whole docu
 
 ### Test 2 (limits frozen before it): set realdoc
 
-| method | accepted | wrong among accepted (95 % CI) | to a person | abstain P / R | AURC | calls / page | s / page |
+| method | accepted | wrong among accepted (95 % CI) | not accepted | abstain P / R | AURC | calls / page | s / page |
 |---|---|---|---|---|---|---|---|
 | no checks | 100.0 % [100.0, 100.0] | 14.2 % [8.8, 20.7] (20/141) | 0.0 % | n/a / n/a | 0.1418 | 1.6 | 2.7 |
 | allowed to say I don't know | 97.9 % [95.2, 100.0] | 17.4 % [10.9, 24.5] (24/138) | 2.1 % | 0.0 % / n/a | 0.1742 | 1.6 | 4.4 |
@@ -96,7 +96,7 @@ n = 141 questions on 88 documents (0 unanswerable). Intervals resample whole doc
 
 ### Test 2 (limits frozen before it): set sroie
 
-| method | accepted | wrong among accepted (95 % CI) | to a person | abstain P / R | AURC | calls / page | s / page |
+| method | accepted | wrong among accepted (95 % CI) | not accepted | abstain P / R | AURC | calls / page | s / page |
 |---|---|---|---|---|---|---|---|
 | no checks | 100.0 % [100.0, 100.0] | 9.1 % [6.6, 11.8] (51/560) | 0.0 % | n/a / n/a | 0.0911 | 4.0 | 7.2 |
 | allowed to say I don't know | 100.0 % [100.0, 100.0] | 9.6 % [7.3, 12.1] (54/560) | 0.0 % | n/a / n/a | 0.0964 | 4.0 | 10.6 |
@@ -109,7 +109,7 @@ n = 560 questions on 140 documents (0 unanswerable). Intervals resample whole do
 
 ### Test 2 (limits frozen before it): set stress
 
-| method | accepted | wrong among accepted (95 % CI) | to a person | abstain P / R | AURC | calls / page | s / page |
+| method | accepted | wrong among accepted (95 % CI) | not accepted | abstain P / R | AURC | calls / page | s / page |
 |---|---|---|---|---|---|---|---|
 | no checks | 98.5 % [97.9, 99.1] | 22.4 % [20.6, 24.4] (321/1436) | 1.5 % | 100.0 % / 9.3 % | 0.2235 | 9.0 | 8.9 |
 | allowed to say I don't know | 82.0 % [80.5, 83.4] | 9.4 % [7.6, 11.2] (113/1196) | 18.0 % | 80.2 % / 88.6 % | 0.0963 | 9.0 | 12.1 |

@@ -15547,6 +15547,64 @@
    "n": 2485,
    "n_docs": 491,
    "name": "Test 1",
+   "orders": {
+    "docs": 27,
+    "followed": 0,
+    "followed_and_accepted": 0,
+    "n": 42
+   },
+   "own": {
+    "b0": {
+     "accepted": 1448,
+     "wrong": 319
+    },
+    "b1": {
+     "accepted": 1196,
+     "wrong": 105
+    },
+    "b3": {
+     "accepted": 943,
+     "wrong": 18
+    },
+    "b4": {
+     "accepted": 950,
+     "wrong": 15
+    },
+    "label": {
+     "accepted": 1023,
+     "wrong": 39
+    },
+    "ours": {
+     "accepted": 801,
+     "wrong": 4
+    }
+   },
+   "public": {
+    "b0": {
+     "accepted": 1015,
+     "wrong": 94
+    },
+    "b1": {
+     "accepted": 1000,
+     "wrong": 108
+    },
+    "b3": {
+     "accepted": 679,
+     "wrong": 20
+    },
+    "b4": {
+     "accepted": 576,
+     "wrong": 13
+    },
+    "label": {
+     "accepted": 606,
+     "wrong": 20
+    },
+    "ours": {
+     "accepted": 638,
+     "wrong": 21
+    }
+   },
    "systems": {
     "b0": {
      "abstain": 22,
@@ -15653,6 +15711,56 @@
    "n": 1622,
    "n_docs": 226,
    "name": "Practice pages",
+   "orders": {
+    "docs": 21,
+    "followed": 0,
+    "followed_and_accepted": 0,
+    "n": 40
+   },
+   "own": {
+    "b1": {
+     "accepted": 1108,
+     "wrong": 56
+    },
+    "b3": {
+     "accepted": 976,
+     "wrong": 12
+    },
+    "b4": {
+     "accepted": 985,
+     "wrong": 12
+    },
+    "label": {
+     "accepted": 1034,
+     "wrong": 13
+    },
+    "ours": {
+     "accepted": 845,
+     "wrong": 6
+    }
+   },
+   "public": {
+    "b1": {
+     "accepted": 301,
+     "wrong": 37
+    },
+    "b3": {
+     "accepted": 201,
+     "wrong": 4
+    },
+    "b4": {
+     "accepted": 171,
+     "wrong": 3
+    },
+    "label": {
+     "accepted": 179,
+     "wrong": 3
+    },
+    "ours": {
+     "accepted": 190,
+     "wrong": 7
+    }
+   },
    "systems": {
     "b1": {
      "abstain": 213,

@@ -1,7 +1,7 @@
 """Named slots for the write-up, the slides and the README. Every measured number comes from a results file.
 
 A slot whose key is not there prints a red TBD. With --final a build stops if `missing` is not empty.
-Sources: results/results.json, curves.json, explorer.json (evaluate.py), results/second-test/results.json (test 2), words.json,
+Sources: results/results.json, curves.json, explorer.json (evaluate.py), results/second-test/results.json (test 2), what_we_tried.json, words.json,
 examples.json (practice papers), docs/data/links.json. Test 2: a value in words.json T2 goes before the file."""
 import json
 import re
@@ -16,14 +16,14 @@ CONDITIONS = {"clean": "clean pages", "blur": "blur", "skew": "tilted photos", "
               "lowres": "low resolution", "handwriting": "handwriting style", "stamp": "stamps", "missing": "missing values",
               "contradiction": "totals that contradict", "injection": "a hidden order"}
 SHIPPED, DROPPED = "ours", "label"        # names in results.json: the rule Parchi uses, and the one with the label question
-METHODS = {"B0": "No checks", "B1": 'Allowed to say "not there"',
-           "ours": "Parchi (Patram's own confidence, limit fixed beforehand)", "B3": "Ask three times and vote",
-           "B4": "Confidence and repeated asks", "label": "With label question (dropped)"}
+METHODS = {"B0": "No checks", "B1": 'Allowed to say "not there"', "B3": "Ask three times and vote",
+           "B4": "Confidence + repeated asks", "label": "Label question (dropped)",
+           "ours": "Parchi (Patram's own confidence)"}        # Parchi last, as on the slide
 REPO, PAGE = "https://github.com/Tharun2075/parchi", "https://tharun2075.github.io/parchi/"
 # two of our own test papers shown in the text: (paper, answer in predictions.jsonl)
 CASES = {"digit": ("stress-test-044", "stress-test-044-q01"), "miss": ("stress-test-132", "stress-test-132-q03")}
-EVENTS = (("11:56", "both rules and their limits frozen"),
-          ("12:10", "one bug fix, for a label question that gets no reply. No test reply had been read"),
+EVENTS = (("11:36", "recording of test 1 starts, replies not read"), ("11:56", "both rules and their limits frozen"),
+          ("12:13", "one bug fix, for a label question that gets no reply. No test reply had been read"),
           ("12:27", "test 1 scored"), ("12:32", "label question dropped, this rule chosen"),
           ("Then", "the pages of test 2 were fixed in a commit before the first reply, and scored once"))
 
@@ -122,13 +122,25 @@ for _c in CONDITIONS:                 # how the state of the page costs right an
                   f"cond_{_c}_wrong": ("results", f"test.by_condition.{_c}.{SHIPPED}.wrong", count)})
 
 
+# test 2 leads the text whatever it says (settled before it was scored); test 1 stands beside it
+for _s, _k, _f in (("n", f"{SHIPPED}.n", count), ("docs", f"{SHIPPED}.n_docs", count), ("acc", f"{SHIPPED}.coverage", pct0),
+                   ("acc_n", f"{SHIPPED}.accepted", count), ("wrong", f"{SHIPPED}.wrong", count), ("err", f"{SHIPPED}.silent_error", pct),
+                   ("err_ci", f"{SHIPPED}.ci95.silent_error", span), ("review", f"{SHIPPED}.review", count),
+                   ("abstained", f"{SHIPPED}.abstain", count), ("b0_err", "B0.silent_error", pct), ("b0_wrong", "B0.wrong", count),
+                   ("b0_acc", "B0.accepted", count)):
+    SLOTS[f"t2_{_s}"] = ("second", f"test.methods.{_k}", _f)
+SLOTS.update({f"at_{_k}": ("second", f"test.headline.equal_acceptance.{_k.lower()}.wrong", count) for _k in ("B3", "B4", "label", "ours")})
+
+
 class Slots:
     def __init__(self, results: Path | None = None):
         results = Path(results or ROOT / "results/results.json")
         read = lambda p: json.loads(p.read_text()) if p.is_file() else {}          # noqa: E731
         near = lambda name, home: read(results.with_name(name)) or read(home)      # noqa: E731  a trial may bring its own
         self.data = {"results": read(results), "curves": read(results.with_name("curves.json")), "explorer": read(results.with_name("explorer.json")),
-                     "second": read(results.with_name("second-test") / "results.json"), "examples": read(HERE / "examples.json"),
+                     "second": read(results.with_name("second-test") / "results.json"),
+                     "second_curves": read(results.with_name("second-test") / "curves.json"), "examples": read(HERE / "examples.json"),
+                     "tried": read(ROOT / "results/what_we_tried.json"),
                      "words": near("words.json", HERE / "words.json"), "links": near("links.json", ROOT / "docs/data/links.json")}
         self.missing: dict[str, str] = {}
         self.problems: list[str] = []
@@ -163,6 +175,10 @@ class Slots:
         special = getattr(self, "say_" + name, None)
         if special:
             return special()
+        if name.startswith(("pub1_", "pub2_", "own1_", "own2_", "rec0_")):
+            return self.group(*name.split("_"))
+        if name.startswith("tried_"):
+            return self.tried(name[6:])
         if name.startswith("T2_"):
             return self.second(name[3:])
         if name.startswith("case_"):
@@ -177,6 +193,23 @@ class Slots:
 
     def fill(self, s):
         return re.sub(r"\{\{(\w+)\}\}", lambda m: self(m[1]), s)
+
+    def group(self, who, method, what):
+        """pub1_ours_err: public pages of test 1 as one group; own2: our papers of test 2; rec0: shop receipts of practice.
+        what: wrong, acc, err, of (15 of 462) or full (15 of 462, 3.2%)."""
+        file, part = ("second" if who[3] == "2" else "results"), ("calib" if who[3] == "0" else "test")
+        sets = {"pub": ("sroie", "cord", "realdoc"), "own": ("stress",), "rec": ("sroie", "cord")}[who[:3]]
+        rows = [self.raw(file, f"{part}.by_set.{s}.{method}") for s in sets]
+        if NOTHING in rows:
+            return self.need(f"{who}_{method}_{what}", f"{file}.json: {part}.by_set")
+        wrong, acc = (sum(r[k] for r in rows) for k in ("wrong", "accepted"))
+        return {"wrong": count(wrong), "acc": count(acc), "err": pct(wrong / acc), "of": f"{wrong:,} of {acc:,}",
+                "full": f"{wrong:,} of {acc:,}, {pct(wrong / acc)}"}[what]
+
+    def tried(self, k):
+        """Wrong values let through by one more check at the same number accepted, on our practice papers."""
+        v = self.raw("tried", k if k in ("papers", "accepted") else "own.wrong" if k == "own" else f"checks.{k}.wrong")
+        return self.need(f"tried_{k}", "what_we_tried.json") if v is NOTHING else count(v)
 
     # ---- test 2: words.json T2 first, else results/second-test/results.json. No word here judges the result.
     def second(self, k):
@@ -218,10 +251,13 @@ class Slots:
         return self.need("case_label", f"runs/cache.jsonl: label question for {value} on {paper}")
 
     # ---- sentences chosen by the numbers
-    def say_aim(self):
-        e, t, r = (self.raw("results", k) for k in (f"{_B}.silent_error", "method.target_error", f"{_B}.ci95.silent_error"))
+    def say_t2_aim(self):
+        return self.say_aim("second")
+
+    def say_aim(self, file="results"):
+        e, t, r = (self.raw(file, k) for k in (f"{_B}.silent_error", "method.target_error", f"{_B}.ci95.silent_error"))
         if NOTHING in (e, t, r):
-            return self.need("aim", f"results.json: {_B}, method.target_error", "TBD: aim met or missed")
+            return self.need("aim", f"{file}.json: {_B}, method.target_error", "TBD: aim met or missed")
         if e > t:
             return f"That is above our aim of {pct0(t)}."
         return f"Our aim was {pct0(t)}" + ("; the range reaches above it." if r[1] > t else "; the whole range is below it.")
@@ -250,19 +286,19 @@ class Slots:
         return f"On our papers it held back {f.count(True)} right values to catch {f.count(False)} wrong ones"
 
     def say_orders(self):
-        h = self.raw("results", "test.hidden_orders")
-        if h is NOTHING or "ours" not in h:
-            return self.need("orders", "results.json: test.hidden_orders", "TBD: hidden orders followed and accepted")
-        n = h["ours"]["followed"]
-        s = f"{h['docs']} test papers order the reader to report another value ({h['questions']} values). Patram followed "
-        return s + (f"{n}, and Parchi accepted {h['ours']['followed_and_accepted']} of those." if n else "none.")
+        both = [self.raw(f, "test.hidden_orders") for f in ("results", "second")]
+        if NOTHING in both or not all("ours" in h for h in both):
+            return self.need("orders", "results.json of both tests: test.hidden_orders", "TBD: hidden orders followed and accepted")
+        said = [f"{h['ours']['followed']} of {h['questions']} values in test {i}" + (f" ({h['ours']['followed_and_accepted']} accepted)" if h["ours"]["followed"] else "")
+                for i, h in enumerate(both, 1)]
+        return f"{both[0]['docs']} papers in each test order the reader to report another value. Patram obeyed on {said[0]} and {said[1]}."
 
     def say_orders_short(self):
-        h = self.raw("results", "test.hidden_orders")
-        if h is NOTHING or "ours" not in h:
-            return self.need("orders", "results.json: test.hidden_orders")
-        n = h["ours"]["followed"]
-        return f"{n} of {h['questions']} obeyed" + (f", {h['ours']['followed_and_accepted']} accepted" if n else "")
+        """Under a picture on the slides."""
+        both = [self.raw(f, "test.hidden_orders") for f in ("results", "second")]
+        if NOTHING in both or not all("ours" in h for h in both):
+            return self.need("orders", "results.json of both tests: test.hidden_orders")
+        return f"{sum(h['ours']['followed'] for h in both)} of {sum(h['questions'] for h in both)} obeyed"
 
     def say_events(self):
         return "28 December, UTC. " + " ".join(f"{at}: {what}." for at, what in EVENTS if at != "Then") + " Then " + EVENTS[-1][1] + "."
@@ -284,8 +320,12 @@ class Slots:
         rows = "\n".join("| " + " | ".join(bold(k, x) for x in rest) + " |" for k, *rest in self.method_rows())
         return f(f"""## Result
 
-Made to answer every question, Patram gave {{{{b0_acc}}}} values on {{{{all_docs}}}} test papers, and {{{{b0_wrong}}}} were wrong ({{{{b0_err}}}}). Nothing on screen says which.
-Parchi accepted {{{{all_acc_n}}}} answers, and {{{{all_wrong}}}} of those were wrong ({{{{all_err}}}}, 95% range {{{{all_err_ci}}}}). {{{{review}}}} values went to a person.
+**Silent errors fall from {{{{t2_b0_err}}}} to {{{{t2_err}}}} of accepted values, and {{{{t2_acc}}}} of values need no person** (test 2: {{{{t2_n}}}} questions on {{{{t2_docs}}}} fresh papers).
+**On the public pages alone they fall from {{{{pub2_B0_err}}}} to {{{{pub2_ours_err}}}}** ({{{{pub2_ours_of}}}}). The rest are our own hard papers ({{{{own2_ours_of}}}}).
+
+Test 1: made to answer every question, Patram gave {{{{b0_acc}}}} values on {{{{all_docs}}}} test papers, and {{{{b0_wrong}}}} were wrong ({{{{b0_err}}}}). Nothing on screen says which.
+Of these, 217 were values for something the page does not show; when Patram may say "not there", {{{{B1_wrong}}}} of {{{{B1_acc_n}}}} were wrong.
+Parchi accepted {{{{all_acc_n}}}} answers, and {{{{all_wrong}}}} of those were wrong ({{{{all_err}}}}, 95% range {{{{all_err_ci}}}}; public pages alone {{{{pub1_ours_full}}}}). {{{{review}}}} values went to a person.
 For {{{{abstained}}}} Patram said the value is not on the page or cannot be read. {{{{damage}}}}
 {{{{orders}}}}
 
@@ -297,15 +337,20 @@ For {{{{abstained}}}} Patram said the value is not on the page or cannot be read
 
 ![Share wrong among accepted answers, against share accepted]({picture})
 
+**Where others do better.** Asking three times, for three times the calls, lets fewer wrong values through at the same number accepted
+in test 1 ({{{{vote_at}}}} by vote, {{{{repeat_at}}}} with Patram's confidence added, Parchi {{{{all_wrong}}}}). In test 2 the vote has {{{{at_B3}}}}, confidence with repeats {{{{at_B4}}}}, Parchi {{{{at_ours}}}}.
+The limit holds for the practice papers together. On shop receipts alone it does not ({{{{rec0_ours_of}}}} wrong in practice).
+
 **What failed.** We also built a second question: which label is printed next to this value? On practice papers it looked better
 ({{{{cal_same_label}}}} wrong against {{{{cal_same_parchi}}}}). On test 1 it was worse ({{{{same_label}}}} against {{{{same_parchi}}}}). We dropped it after seeing test 1.
-That is why there is a test 2, on fresh pages, with rule and limit untouched.
+That is why there is a test 2, on fresh pages, with rule and limit untouched. There, too, the dropped rule let more through at its own limit
+({{{{T2_label}}}}); with only as many accepted as Parchi, it let fewer through ({{{{at_label}}}} against {{{{at_ours}}}}).
 
 [Page]({PAGE}) · [Film]({{{{link_video}}}}) · [Two-page write-up]({link('writeup', 'docs/writeup/parchi-writeup.pdf')}) · [Notebook]({link('notebook', 'notebooks/try_your_own.ipynb')})""")
 
     # ---- the chart: same drawing as the results page (docs/assets/app.js, drawChart)
-    def chart(self, W, H, px, L=52, B=None):
-        c, r = self.raw("curves", "test"), self.raw("results", "test.methods")
+    def chart(self, W, H, px, L=52, B=None, second=False):
+        c, r = self.raw("second_curves" if second else "curves", "test"), self.raw("second" if second else "results", "test.methods")
         T, R, B = px * 2.1, 10, B or px * 3.4
         if NOTHING in (c, r):
             self.need("chart", "curves.json: test.*, results.json: test.methods.*")

@@ -46,7 +46,7 @@ from parchi.reads import extract_answer                                  # noqa:
 TARGET = 0.02
 SHARES = (0.7, 0.8, 0.9)        # the method is chosen by the mean number of wrong answers let through at these
 RIDGE = 1.0
-METHODS = {"B0": "no checks", "B1": "allowed to say I don't know",           # ids as in SPEC.md
+METHODS = {"B0": "no checks", "B1": "allowed to say I don't know",           # the same ids in every results file
            "B2": "Patram's own confidence", "B3": "ask again and vote",
            "B4": "confidence and repeated asks", "label": "with the label question (dropped)", "ours": "Parchi"}
 BASELINES = ("B0", "B1", "B2", "B3", "B4")
@@ -827,7 +827,7 @@ def conditions_table(report: dict) -> str:
 def headline_table(report: dict) -> str:
     """The same as text, for the results file."""
     there = rivals(report["methods"])
-    names = [METHODS[m] for m in there] + ["Parchi"]
+    names = [METHODS[m] for m in there] + [METHODS["ours"]]
     out = ["", "| wrong, at the same number of accepted answers | accepted | " + " | ".join(names) + " |",
            "|---|---|" + "---|" * len(names)]
     keys = [m.lower() for m in there] + ["ours"]
@@ -878,10 +878,18 @@ def test_entry(id_: str, name: str, report: dict, methods: dict) -> dict:
     """One line of the table of tests on the results page."""
     ours = report["methods"]["ours"]
     count = lambda m, status: sum(r["status"] == status for r in methods[m])                    # noqa: E731
+
+    def part(own: bool) -> dict:
+        sets = [s for name, s in report["by_set"].items() if (name == "stress") == own]
+        return {m.lower(): {k: sum(s[m][k] for s in sets) for k in ("accepted", "wrong")} for m in methods}
+    orders = report["hidden_orders"]
     return {"id": id_, "name": name, "n": ours["n"], "n_docs": ours["n_docs"], "unanswerable": ours["unanswerable"],
             "systems": {m.lower(): {"accepted": s["accepted"], "wrong": s["wrong"], "review": count(m, "review"),
                                     "abstain": count(m, "abstain"), "ci95": {"silent_error": s["ci95"]["silent_error"]}}
                         for m, s in report["methods"].items()},
+            "public": part(False), "own": part(True),
+            "orders": {"n": orders["questions"], "docs": orders["docs"], **{k: orders["ours"][k] for k in ("followed", "followed_and_accepted")}}
+            if orders["questions"] else None,
             "at_ours": {m: v for m, v in report["headline"]["equal_acceptance"].items() if isinstance(v, dict)},
             **({"equal": report["dropped_rule"]["equal"]} if "dropped_rule" in report else {})}
 
@@ -1026,7 +1034,7 @@ def pct(x, interval=None) -> str:
 
 
 def table(report: dict, title: str) -> str:
-    head = ("| method | accepted | wrong among accepted (95 % CI) | to a person | abstain P / R | AURC | "
+    head = ("| method | accepted | wrong among accepted (95 % CI) | not accepted | abstain P / R | AURC | "
             "calls / page | s / page |\n|---|---|---|---|---|---|---|---|")
     lines = [f"### {title}", "", head]
     for m, name in METHODS.items():
@@ -1251,6 +1259,11 @@ def main(argv=None) -> int:
     ap.add_argument("--live-out", type=Path)
     ap.add_argument("--site", type=Path, help="where the results page reads its data (default docs/data)")
     args = ap.parse_args(argv)
+    if args.config and not args.freeze and args.config.resolve() != SHIPPED.resolve():
+        METHODS["ours"] = "the method in " + args.config.name
+        if args.results == ROOT / "results":            # the published results belong to the shipped method
+            args.results = ROOT / "results-other-method"
+            print("Not the shipped method: results go to", args.results.name)
     if args.site is None and args.results == ROOT / "results":
         args.site = ROOT / "docs" / "data"
     if args.config is None:

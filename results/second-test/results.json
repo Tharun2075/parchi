@@ -7980,6 +7980,64 @@
    "n": 2227,
    "n_docs": 410,
    "name": "Test 2",
+   "orders": {
+    "docs": 27,
+    "followed": 3,
+    "followed_and_accepted": 1,
+    "n": 41
+   },
+   "own": {
+    "b0": {
+     "accepted": 1436,
+     "wrong": 321
+    },
+    "b1": {
+     "accepted": 1196,
+     "wrong": 113
+    },
+    "b3": {
+     "accepted": 952,
+     "wrong": 24
+    },
+    "b4": {
+     "accepted": 953,
+     "wrong": 17
+    },
+    "label": {
+     "accepted": 1003,
+     "wrong": 38
+    },
+    "ours": {
+     "accepted": 792,
+     "wrong": 3
+    }
+   },
+   "public": {
+    "b0": {
+     "accepted": 769,
+     "wrong": 74
+    },
+    "b1": {
+     "accepted": 766,
+     "wrong": 82
+    },
+    "b3": {
+     "accepted": 504,
+     "wrong": 15
+    },
+    "b4": {
+     "accepted": 416,
+     "wrong": 7
+    },
+    "label": {
+     "accepted": 441,
+     "wrong": 12
+    },
+    "ours": {
+     "accepted": 462,
+     "wrong": 15
+    }
+   },
    "systems": {
     "b0": {
      "abstain": 22,

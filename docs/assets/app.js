@@ -407,9 +407,18 @@ function buildTests() {
             return h("tr", { class: w === "ours" ? "us" : null }, h("th", { scope: "row" }, SYSTEM[w][0]), cell(r.accepted),
               h("td", null, h("b", null, fmt(r.wrong)), h("small", null, pct(r.wrong, r.accepted) || "none accepted"), ci && num(ci[0]) && num(ci[1]) ? h("small", { class: "range" }, share(ci[0]).slice(0, -1) + " to " + share(ci[1])) : null),
               cell(r.review), cell(r.abstain));
-          })))]);
+          }))), apart(x)]);
   })), any ? h("p", { class: "fine" }, "Under each wrong count: its share of the accepted values, and the likely range of that share (95%, counted by document). \u201cAsk three times\u201d and \u201crepeated asks\u201d put every question to Patram more than once.") : null,
     TESTS.map(([id, name]) => { const x = testOf(id), e = x && atOurs(x); return e ? dearer(x.name || name, e) : null; }));
+}
+/* Public pages and our own papers are never shown only as one sum: ours pull the overall share down. */
+function apart(x) {
+  if (!x.public || !x.public.ours || !x.public.ours.accepted || !x.public.b0) return null;
+  const say = (name, p) => [h("strong", null, name + ": "), fmt(p.ours.wrong) + " of " + fmt(p.ours.accepted) + " accepted values wrong (" + pct(p.ours.wrong, p.ours.accepted) + "), without checks " + pct(p.b0.wrong, p.b0.accepted) + ". "];
+  const o = x.orders;
+  return h("p", { class: "dearer" }, say("Public pages alone", x.public), x.own && x.own.ours && x.own.ours.accepted ? say("Our own hard papers", x.own) : null,
+    x.public.b3 && x.public.b4 ? "On the public pages, repeated asks let through " + pct(x.public.b3.wrong, x.public.b3.accepted) + " (majority) and " + pct(x.public.b4.wrong, x.public.b4.accepted) + " (with confidence). " : null,
+    o ? "Hidden orders on " + fmt(o.docs) + " papers to report another value: Patram followed " + (o.followed ? fmt(o.followed) + " of " + fmt(o.n) + ", and Parchi accepted " + fmt(o.followed_and_accepted) + " of them." : "none of " + fmt(o.n) + ".") : null);
 }
 /* The two ways that ask three times, at Parchi's own number accepted. Told openly, also where they do better. */
 const atOurs = (x) => { const e = x.at_ours; return e && ["ours", "b3", "b4"].every((k) => e[k] && num(e[k].wrong)) && num(e.ours.accepted) ? e : null; };
@@ -737,9 +746,10 @@ function tidy() {
 function drawHeadline() {
   const done = TESTS.map(([id, name]) => [name, testOf(id)]).filter(([, x]) => x);
   if (!done.length) return;
-  fill($("headline"), data.sample ? "Sample numbers: " : "", done.map(([name, x], i) => {
+  fill($("headline"), data.sample ? "Sample numbers: " : "", done.reverse().map(([name, x], i) => {
     const me = x.systems.ours, b0 = x.systems.b0;
     return [i ? " " : "", (x.name || name) + ", " + plural(x.n_docs, "document", "documents") + ": Parchi accepted ", h("b", null, fmt(me.accepted) + " values"), " and ", h("b", null, fmt(me.wrong) + (me.wrong === 1 ? " is wrong" : " are wrong")), pct(me.wrong, me.accepted) ? " (" + pct(me.wrong, me.accepted) + ")." : ".",
+      x.public && x.public.ours && x.public.ours.accepted ? [" On the public pages alone: ", h("b", null, fmt(x.public.ours.wrong) + " of " + fmt(x.public.ours.accepted)), " (" + pct(x.public.ours.wrong, x.public.ours.accepted) + ")."] : null,
       b0 && b0.accepted ? [" With no checks, ", h("b", null, fmt(b0.wrong) + " of " + fmt(b0.accepted)), " are wrong", i ? "." : ", and nothing on screen says which."] : null];
   }));
   $("headline").hidden = false;

@@ -6,7 +6,7 @@
 
     uv run bench/make_stress.py              # build data/stress/ (deterministic: fixed SEED in this file)
     uv run bench/make_stress.py --check      # verify gold against the generation record
-    uv run bench/make_stress.py --sheet      # contact sheet of the built set -> ../review/stress-sheet.jpg
+    uv run bench/make_stress.py --sheet      # contact sheet of the built set -> data/stress/sheet.jpg
 """
 import argparse
 import collections
@@ -900,7 +900,7 @@ def check():
     return 1 if bad else 0
 
 
-def sheet(out=ROOT.parent / "review" / "stress-sheet.jpg", cols=5, cw=420, ch=560):
+def sheet(out=ROOT / "data" / "stress" / "sheet.jpg", cols=5, cw=420, ch=560):
     """One page per condition and split, chosen so that every template appears."""
     docs = [json.loads(line) for line in open(OUT / "docs.jsonl")]
     images = {r["doc"]: r["image"] for r in map(json.loads, open(OUT / "manifest.jsonl"))}

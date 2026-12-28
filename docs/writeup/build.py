@@ -69,7 +69,7 @@ def fill_readme(slots, target, picture):
 def html(slots):
     s = (HERE / "writeup.html").read_text()
     s = s.replace("{{METHODS}}", "".join(f'<tr class="{k}"><td>{name}</td><td>{acc}</td><td>{wrong}: {share}</td><td>{same}</td><td>{calls}</td><td>{second}</td></tr>'
-                                         for k, name, acc, wrong, share, same, calls, second in slots.method_rows()))
+                                         for k, name, acc, wrong, share, same, calls, second in ((k, n.replace("Patram's own", "own"), a.split(" (")[0], *rest) for k, n, a, *rest in slots.method_rows())))
     s = s.replace("{{CONDITIONS}}", condition_table(slots))
     s = s.replace("{{EVENTS}}", "".join(f"<tr><td>{at}</td><td>{what[0].upper() + what[1:]}.</td></tr>" for at, what in EVENTS))
     s = s.replace("{{ROWS}}", "".join(

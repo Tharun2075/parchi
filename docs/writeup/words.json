@@ -1,7 +1,7 @@
 {
  "_about": "Text and values no program can write. T2 is test 2: leave a value null and the build takes it from results/second-test/results.json; a value here goes before the file. T2.sentence: one plain sentence. T2.B0 no checks, B1 allowed to say 'not there', ours Parchi (the rule we ship), B3 ask three times and vote, B4 confidence and repeated asks, label the dropped label question; write each as '25 of 1,439 (1.7%)', or 'not run'. The --final build stops while any of them is empty.",
  "T2": {
-  "sentence": null,
+  "sentence": "Rule and limit untouched, scored once. Our own hard papers alone: 3 of 792 accepted were wrong.",
   "B0": null,
   "B1": null,
   "ours": null,
