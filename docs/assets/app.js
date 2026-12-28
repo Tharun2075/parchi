@@ -426,7 +426,7 @@ function dearer(name, e) {
   const [o, v, c] = [e.ours.wrong, e.b3.wrong, e.b4.wrong];
   return h("p", { class: "dearer" }, h("strong", null, name + ", with " + fmt(e.ours.accepted) + " values accepted by each: "),
     "asking three times lets " + fmt(v) + " wrong values through, confidence and repeated asks " + fmt(c) + ", Parchi " + fmt(o) + ". ",
-    v < o && c < o ? "Both are a little better than Parchi, for three times the calls to Patram." : "The other two make three times the calls to Patram.");
+    v < o && c < o ? "Both let fewer through than Parchi, for three times the calls to Patram. The 95% ranges of the differences include zero, so none is clear." : "The other two make three times the calls to Patram.");
 }
 
 /* The dropped rule and the shipped one at the same number of accepted values. */
@@ -750,7 +750,8 @@ function drawHeadline() {
     const me = x.systems.ours, b0 = x.systems.b0;
     return [i ? " " : "", (x.name || name) + ", " + plural(x.n_docs, "document", "documents") + ": Parchi accepted ", h("b", null, fmt(me.accepted) + " values"), " and ", h("b", null, fmt(me.wrong) + (me.wrong === 1 ? " is wrong" : " are wrong")), pct(me.wrong, me.accepted) ? " (" + pct(me.wrong, me.accepted) + ")." : ".",
       x.public && x.public.ours && x.public.ours.accepted ? [" On the public pages alone: ", h("b", null, fmt(x.public.ours.wrong) + " of " + fmt(x.public.ours.accepted)), " (" + pct(x.public.ours.wrong, x.public.ours.accepted) + ")."] : null,
-      b0 && b0.accepted ? [" With no checks, ", h("b", null, fmt(b0.wrong) + " of " + fmt(b0.accepted)), " are wrong", i ? "." : ", and nothing on screen says which."] : null];
+      b0 && b0.accepted ? [" With no checks, ", h("b", null, fmt(b0.wrong) + " of " + fmt(b0.accepted)), " are wrong", i ? "." : ", and nothing on screen says which."] : null,
+      x.systems.b1 && x.systems.b1.accepted ? [" When Patram may say \u201cnot there\u201d, with no limit: ", h("b", null, fmt(x.systems.b1.wrong) + " of " + fmt(x.systems.b1.accepted)), "."] : null];
   }));
   $("headline").hidden = false;
 }
@@ -791,7 +792,8 @@ async function links() {
   try { const r = await fetch("data/links.json"); if (r.ok) map = await r.json(); } catch (e) { /* shown as not linked */ }
   for (const el of document.querySelectorAll("[data-link]")) {
     const url = map[el.dataset.link];
-    fill(el, url ? h("a", { href: url }, el.dataset.text) : h("span", { class: "muted" }, el.dataset.text + ": not linked yet"));
+    el.hidden = !url;
+    if (url) fill(el, h("a", { href: url }, el.dataset.text));
   }
 }
 function failed(why) {

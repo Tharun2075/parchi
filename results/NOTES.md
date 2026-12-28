@@ -57,6 +57,7 @@ Some Indonesian receipts print a dot as the thousands mark. The CORD answer file
 - Hidden orders: 41 values on 27 papers. Patram followed 3 when it was allowed to say "I don't know", and Parchi accepted 1 of them. Without checks it followed 4. In test 1 it had followed none.
 - Our own papers in test 2 use the page layouts of test 1 with new names, numbers and damage. The public pages are new.
 - No rule, limit or wording was changed after this test, and there is no third one.
+- The repository went on GitHub at 13:44Z, after both tests. The times above are those of our own commits.
 
 ## One more way to ask, on practice pages only (after test 2, no rule comes from it)
 - `bench/unclear.py`: Patram writes out the page and puts "[unclear]" where a character cannot be read. 146 practice papers of ours, replies in `results/unclear`.

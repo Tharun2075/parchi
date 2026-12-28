@@ -22,7 +22,7 @@ SET_DEFAULTS = {
                "about": "Bills and other business papers we generated ourselves, many of them blurred, "
                         "skewed, photocopied, filled in by hand, stamped over, missing fields, adding up "
                         "wrongly or carrying planted instructions.",
-               "source_url": None, "licence": "Apache-2.0"},
+               "source_url": None, "licence": "CC BY 4.0"},
 }
 
 

@@ -45,8 +45,11 @@ That is why there is a test 2, on fresh pages, with rule and limit untouched. Th
 
 ## Check our numbers, without a graphics card
 
+Needs Python 3.11 or newer.
+
 ```
 git clone https://github.com/Tharun2075/parchi && cd parchi
+python3.11 -m venv .venv && . .venv/bin/activate
 pip install -e .
 python evaluate.py
 ```
@@ -59,7 +62,7 @@ What happened, in order, is in `results/NOTES.md`. The plan for test 2 is in `re
 
 Patram answers a question about a page, or says the value is not there. Parchi then looks at how sure Patram was of the least
 sure piece of its answer, and compares that with one limit. The limit was set on
-practice papers and frozen before any test reply was read. On practice papers as a whole at most 2% of accepted values should be wrong;
+practice papers and frozen before any test reply was read; the recording of test 1 had already started, unopened. On practice papers as a whole at most 2% of accepted values should be wrong;
 on public pages alone it is about 3%, as the tables show.
 
 - **Accepted:** every piece was sure enough. The value can be entered.
@@ -97,9 +100,9 @@ python evaluate.py --live --limit 60 --server http://127.0.0.1:8000
 python evaluate.py --live --limit 40 --server http://127.0.0.1:8000 --data data-second --runs runs-second
 ```
 
-We did this on 28 December at 13:33 UTC: 100 of 100 replies came back word for word the same. Without `--limit` every reply is repeated.
+We did this on 28 December at 14:06 UTC: 99 of 100 replies came back word for word the same. The one that differed answers the label question of the rule we dropped; it listed one more label. Record: `results/live-check.txt`. Without `--limit` every reply is repeated.
 Pages that are not on disk are skipped. The public pages of test 1 are not in this repository; fetch them with `pip install -e ".[fetch]"` and
-`python bench/fetch_public.py`.
+`python bench/fetch_public.py`. For test 2, `python bench/make_second.py` fetches them (it also draws our own papers again).
 
 ## When an answer counts as right
 

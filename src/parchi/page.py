@@ -133,6 +133,8 @@ def load_document(source: str | Path | bytes) -> list[Page]:
         data = source
     else:
         path = Path(source)
+        if path.is_dir():
+            raise BadInput(f"this is a folder, give one file: {path}")
         if not path.is_file():
             raise BadInput(f"no such file: {path}")
         if path.stat().st_size > MAX_BYTES:

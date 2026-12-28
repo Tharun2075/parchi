@@ -1,0 +1,17 @@
+$ python evaluate.py --live --limit 60
+2026-12-28T14:06:18Z
+  25 calls: same text 24, same answer 24
+  50 calls: same text 49, same answer 49
+live check over 60 calls with auto: identical text 98.3 %, same answer 98.3 %; 0 call(s) skipped because the image is not on disk (python bench/fetch_public.py)
+  b3: 20 calls, same text 20, same answer 20
+  r0: 7 calls, same text 7, same answer 7
+  r1: 17 calls, same text 17, same answer 17
+  r8: 16 calls, same text 15, same answer 15
+$ python evaluate.py --live --limit 40 --data data-second --runs runs-second
+2026-12-28T14:07:56Z
+  25 calls: same text 25, same answer 25
+live check over 40 calls with auto: identical text 100.0 %, same answer 100.0 %; 0 call(s) skipped because the image is not on disk (python bench/fetch_public.py)
+  b3: 13 calls, same text 13, same answer 13
+  r0: 10 calls, same text 10, same answer 10
+  r1: 7 calls, same text 7, same answer 7
+  r8: 10 calls, same text 10, same answer 10
