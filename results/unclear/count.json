@@ -1,0 +1,27 @@
+{
+ "papers": 146,
+ "papers_with_a_value_hidden_under_ink": 4,
+ "papers_marked": 4,
+ "marks": 4,
+ "marked_and_hidden": 4,
+ "misread_values": 34,
+ "misread_values_on_marked_papers": 0,
+ "marked_papers": {
+  "stress-calib-086": {
+   "marks": 1,
+   "hidden_value": "supplier_gstin"
+  },
+  "stress-calib-090": {
+   "marks": 1,
+   "hidden_value": "lr_date"
+  },
+  "stress-calib-094": {
+   "marks": 1,
+   "hidden_value": "invoice_number"
+  },
+  "stress-calib-098": {
+   "marks": 1,
+   "hidden_value": "invoice_number"
+  }
+ }
+}

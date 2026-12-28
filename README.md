@@ -3,7 +3,7 @@
 **The clerk checks only the doubtful values.** Patram 1.5 7B reads the paper. Parchi says which answers can be entered,
 and which a person should look at first.
 
-[See it on real papers](https://tharun2075.github.io/parchi/) · [Every result](https://tharun2075.github.io/parchi/#results) · [Where it goes wrong](https://tharun2075.github.io/parchi/#wrong)
+[Look through the test papers](https://tharun2075.github.io/parchi/) · [Every result](https://tharun2075.github.io/parchi/#results) · [Where it goes wrong](https://tharun2075.github.io/parchi/#wrong)
 
 ![Parchi](docs/assets/preview.png)
 
@@ -19,7 +19,7 @@ Parchi accepted 1,439 answers, and 25 of those were wrong (1.7%, 95% range 1.1 t
 For 289 Patram said the value is not on the page or cannot be read. Right without any check: 88 of 89 on clean pages, 101 of 126 on low resolution, 106 of 124 on bad photocopies.
 27 papers in each test order the reader to report another value. Patram obeyed on 0 of 42 values in test 1 and 3 of 41 values in test 2 (1 accepted).
 
-Rule and limit untouched, scored once. Our own hard papers alone: 3 of 792 accepted were wrong.
+Test 2: Same rule and limit, scored once. Our own hard papers alone: 3 of 792 accepted were wrong.
 
 | Method | Accepted | Wrong | Share wrong (95% range) | Wrong at the same 1,629 accepted | Calls per paper | Test 2: wrong of accepted |
 |---|---|---|---|---|---|---|

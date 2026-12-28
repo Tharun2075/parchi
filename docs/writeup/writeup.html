@@ -49,12 +49,13 @@ a{color:var(--accent)}.foot{border-top:1px solid var(--line);padding-top:6px;mar
 <p>If the least sure piece is at least {{limit_sure}} sure, the answer is accepted. It was set on {{cal_docs}} practice papers with {{cal_rows}} questions, kept apart from the tests: the loosest limit whose 95% upper bound, counting answers as independent, is at most {{target}} wrong. There {{cal_wrong}} of {{cal_accepted}} accepted answers were wrong. That holds for all practice papers together, not for the shop receipts alone ({{rec0_ours_of}} wrong).</p>
 <h3>Other ways we asked Patram</h3>
 <p>Wrong values let through on {{tried_papers}} of our own practice papers, each way at {{tried_accepted}} accepted:</p>
-<table class="n" style="margin-bottom:4px"><tr><td>Patram's own confidence</td><td>{{tried_own}}</td></tr><tr><td>+ reading again, as a form or enlarged</td><td>{{tried_r2}} and {{tried_r5}}</td></tr><tr><td>+ looking it up in a full page transcript</td><td>{{tried_r3}}</td></tr><tr><td>+ asking two more times</td><td>{{tried_repeats}}</td></tr><tr><td>+ copying the line it stands on, or covering strips</td><td class="nw">{{tried_r4}} and {{tried_cover}}</td></tr><tr><td>+ asking if the value is printed at all</td><td>{{tried_r6}}</td></tr><tr><td>+ the label question (failed test 1)</td><td>{{tried_r8}}</td></tr></table>
+<table class="n" style="margin-bottom:4px"><tr><td>Patram's own confidence</td><td>{{tried_own}}</td></tr><tr><td>+ reading again, as a form or enlarged</td><td>{{tried_r2}} and {{tried_r5}}</td></tr><tr><td>+ a full page transcript, or asking twice more</td><td class="nw">{{tried_r3}} and {{tried_repeats}}</td></tr><tr><td>+ copying the line it stands on, or covering strips</td><td class="nw">{{tried_r4}} and {{tried_cover}}</td></tr><tr><td>+ asking if the value is printed at all</td><td>{{tried_r6}}</td></tr><tr><td>+ the label question (failed test 1)</td><td>{{tried_r8}}</td></tr></table>
+<p>Told to mark what it cannot read, Patram marked the {{unclear_marked_and_hidden}} papers with a value under ink, none with the {{unclear_misread_values}} it misread.</p>
 <h3>The papers</h3>
 <ul><li><b>Public:</b> SROIE (scanned shop receipts), CORD v2 (photographed Indonesian shop receipts) and RealDoc-Bench (business pages, no practice papers).</li>
 <li><b>Our own stress papers:</b> synthetic, hard on purpose. Five kinds of Indian business paper, ten conditions. None of the practice layouts is in a test.</li>
 <li><b>Test 2:</b> the next public pages, and own papers in test 1's layouts with new names, numbers and damage.</li></ul>
-<p>Right means an exact match, spaces, commas and date styles aside. A value for something the page does not show is wrong.</p>
+<p>Right means an exact match, spaces, commas and date styles aside. A value for something not shown is wrong.</p>
 <h3>What Track 3 asks</h3>
 <p><b>Damaged pages.</b> Our papers of test 1: values Patram read right without any check, and what Parchi then let through.</p>
 {{CONDITIONS}}

@@ -141,6 +141,7 @@ class Slots:
                      "second": read(results.with_name("second-test") / "results.json"),
                      "second_curves": read(results.with_name("second-test") / "curves.json"), "examples": read(HERE / "examples.json"),
                      "tried": read(ROOT / "results/what_we_tried.json"),
+                     "unclear": read(ROOT / "results/unclear/count.json"),
                      "words": near("words.json", HERE / "words.json"), "links": near("links.json", ROOT / "docs/data/links.json")}
         self.missing: dict[str, str] = {}
         self.problems: list[str] = []
@@ -177,6 +178,8 @@ class Slots:
             return special()
         if name.startswith(("pub1_", "pub2_", "own1_", "own2_", "rec0_")):
             return self.group(*name.split("_"))
+        if name.startswith("unclear_"):
+            return self.unclear(name[len("unclear_"):])
         if name.startswith("tried_"):
             return self.tried(name[6:])
         if name.startswith("T2_"):
@@ -205,6 +208,11 @@ class Slots:
         wrong, acc = (sum(r[k] for r in rows) for k in ("wrong", "accepted"))
         return {"wrong": count(wrong), "acc": count(acc), "err": pct(wrong / acc), "of": f"{wrong:,} of {acc:,}",
                 "full": f"{wrong:,} of {acc:,}, {pct(wrong / acc)}"}[what]
+
+    def unclear(self, k):
+        """The page written out with "[unclear]" where Patram cannot read: which practice papers it marked."""
+        v = self.raw("unclear", k)
+        return self.need(f"unclear_{k}", "unclear/count.json") if v is NOTHING else count(v)
 
     def tried(self, k):
         """Wrong values let through by one more check at the same number accepted, on our practice papers."""
@@ -329,7 +337,7 @@ Parchi accepted {{{{all_acc_n}}}} answers, and {{{{all_wrong}}}} of those were w
 For {{{{abstained}}}} Patram said the value is not on the page or cannot be read. {{{{damage}}}}
 {{{{orders}}}}
 
-{{{{T2_sentence}}}}
+Test 2: {{{{T2_sentence}}}}
 
 | Method | Accepted | Wrong | Share wrong (95% range) | Wrong at the same {{{{same_acc}}}} accepted | Calls per paper | Test 2: wrong of accepted |
 |---|---|---|---|---|---|---|
