@@ -62,3 +62,11 @@ Some Indonesian receipts print a dot as the thousands mark. The CORD answer file
 ## One more way to ask, on practice pages only (after test 2, no rule comes from it)
 - `bench/unclear.py`: Patram writes out the page and puts "[unclear]" where a character cannot be read. 146 practice papers of ours, replies in `results/unclear`.
 - It wrote the mark once each on 4 papers: exactly the 4 where a value is hidden under ink. It marked none of the papers that hold the 34 values it misread. It says when something is covered, not when it has misread.
+
+## A second open model as checker, tried after both tests, not shipped
+- Qwen3-VL-8B-Instruct (Apache-2.0, revision 0c351dd01ed8) reads the fields for which Patram gave a value. The value stays Patram's; the second model only agrees or not.
+- 14:32Z the rule was fixed on the practice pages alone (`src/parchi/checker.json`, `results/second-model/choice.md`), and committed at 14:33:01Z. No test page had been shown to the second model. The bar was written in `bench/second_model.py` in the same commit: over both tests 5 points more accepted, with no larger share wrong on either test; or over both tests 30 % fewer wrong at the same number accepted.
+- 15:02:14Z the replies on both tests were committed, 15:03:35Z scored once.
+- Both tests together: 3,268 accepted, 64 wrong (2.0 %). Parchi has 2,693 and 43 (1.6 %). Patram's confidence alone at 3,268 accepted: 84 wrong. That is 20 fewer (24 %; 95 % range 8 to 33 fewer), and on test 1 alone 4 fewer (range 5 more to 13 fewer). It meets neither bar, so Parchi stays as it is.
+- Of 616 newly released values 35 are wrong. In all 35 both models read the same wrong value.
+- The tests had already been scored for Patram alone and we knew those results when this was planned. `python bench/recount_second.py` counts the result again with its own code.

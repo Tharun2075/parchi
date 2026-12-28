@@ -229,9 +229,7 @@ def compare(rows: list[dict], rule: dict) -> dict:
     parts = {"new": new, "today": old,
              "patram_same_n": same_number(pool, lambda r: r["doubt"], n),
              "second_alone_same_n": same_number(second, lambda r: r["second_doubt"], n),
-             "agreement_alone": agreed,
-             "new_at_todays_n": None}
-    del parts["new_at_todays_n"]
+             "agreement_alone": agreed}
     out = {"questions": len(rows), "papers": len({r["doc"] for r in rows}), "answers": len(pool)}
     count: dict = {}
     for name, part in parts.items():

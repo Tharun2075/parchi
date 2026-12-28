@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from slots import CASES, CONDITIONS, EVENTS, ROOT, SETS, THOUSAND, Slots          # noqa: E402
+from slots import CASES, CHECKER, CHECKER_END, CHECKER_ROWS, CONDITIONS, EVENTS, ROOT, SETS, THOUSAND, Slots          # noqa: E402
 
 FONTS = (("Bricolage", "200 800", "bricolage-grotesque"), ("Atkinson", "400", "atkinson-400"), ("Atkinson", "700", "atkinson-700"),
          ("Mono", "400", "jetbrains-mono"), ("Rupee", "400", "noto-sans-rupee"))
@@ -60,8 +60,16 @@ def fill_page(slots):
     said = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", slots.fill(THOUSAND))
     head, rest = page.split("<!-- PICTURE:START -->")
     said = said.replace("\n\n", '</p><p class="intro">')
-    at.write_text(f'{head}<!-- PICTURE:START -->\n    <p class="intro">{said}</p>\n    <div class="picture">{slots.picture(340, 270, 14, col=col)}</div>\n    '
-                  + rest[rest.index("<!-- PICTURE:END -->"):], encoding="utf-8")
+    page = (f'{head}<!-- PICTURE:START -->\n    <p class="intro">{said}</p>\n    <div class="picture">{slots.picture(340, 270, 14, col=col)}</div>\n    '
+            + rest[rest.index("<!-- PICTURE:END -->"):])
+    top, *rows = CHECKER_ROWS
+    body = "".join(f'<tr><th scope="row">{r[0]}</th>' + "".join(f"<td>{x}</td>" for x in r[1:]) + "</tr>" for r in rows)
+    table = ('<table class="second"><thead><tr><td></td>' + "".join(f'<th scope="col">{x}</th>' for x in top[1:]) + "</tr></thead><tbody>"
+             + body + "</tbody></table>")
+    head, rest = page.split("<!-- CHECKER:START -->")
+    at.write_text(head + "<!-- CHECKER:START -->"
+                  + slots.fill(f'\n    <p class="intro">{CHECKER}</p>\n    {table}\n    <p class="intro">{CHECKER_END}</p>\n    ')
+                  + rest[rest.index("<!-- CHECKER:END -->"):], encoding="utf-8")
     print("page:", at)
 
 

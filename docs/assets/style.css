@@ -235,6 +235,9 @@ section{padding-block:clamp(2rem,5vw,3.75rem)}
   .outcome th[scope=row]{grid-column:1/-1;padding:.5rem .25rem 0}
 }
 #equal{max-width:54rem;margin-top:1.5rem}
+.second{max-width:54rem;margin:1.25rem 0}
+.next-try{margin-top:2.5rem}
+#dropped h2+h3{margin-top:1rem}
 #equal td b,#equal td span:not(.slot){font-size:1.25rem}
 .case{margin-top:1.75rem;max-width:54rem;padding:1rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;gap:.9rem 1.5rem}
 .crop{overflow:hidden;border:1px solid var(--line);border-radius:3px;width:100%}

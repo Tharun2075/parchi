@@ -11,7 +11,7 @@ and which a person should look at first.
 ## Result
 
 **Silent errors fall from 17.9% to 1.4% of accepted values, and 56% of values need no person** (test 2: 2,227 questions on 410 fresh papers).
-Part of that is Patram's own doing: allowed to say "not there", with no limit, it has 195 of 1,962 (9.9%) wrong.
+Part of that is Patram's own doing: allowed to say "I don't know", with no limit, it has 195 of 1,962 (9.9%) wrong.
 **On the public pages alone they fall from 9.6% to 3.2%** (15 of 462). The rest are our own hard papers (3 of 792).
 Our own papers in test 2 use the page layouts of test 1, with new names, numbers and damage.
 On public pages alone Parchi misses our 2% aim: 3.3% in test 1 and 3.2% in test 2.
@@ -23,7 +23,7 @@ On public pages alone Parchi misses our 2% aim: 3.3% in test 1 and 3.2% in test 
 Public pages alone: 96 wrong without checks; with Parchi 601 accepted, 20 wrong, 395 to the clerk. These are counts of our test, scaled to 1,000. An office has another mix of papers.
 
 Test 1: made to answer every question, Patram gave 2,463 values on 491 test papers, and 413 were wrong (16.8%). Nothing on screen says which.
-Of these, 217 were values for something the page does not show; when Patram may say "not there", 213 of 2,196 were wrong.
+Of these, 217 were values for something the page does not show; when Patram may say "I don't know", 213 of 2,196 were wrong.
 Parchi accepted 1,439 answers, and 25 of those were wrong (1.7%, 95% range 1.1 to 2.4%; public pages alone 21 of 638, 3.3%). 757 values went to a person.
 For 289 Patram said the value is not on the page or cannot be read. Right without any check: 88 of 89 on clean pages, 101 of 126 on low resolution, 106 of 124 on bad photocopies.
 27 papers in each test order the reader to report another value. Patram obeyed on 0 of 42 values in test 1 and 3 of 41 values in test 2 (1 accepted).
@@ -33,7 +33,7 @@ Test 2: Same rule and limit, scored once. Our own hard papers alone: 3 of 792 ac
 | Method | Accepted | Wrong | Share wrong (95% range) | Wrong at the same 1,629 accepted | Calls per paper | Test 2: wrong of accepted |
 |---|---|---|---|---|---|---|
 | No checks | 2,463 (99.1%) | 413 | 16.8% (15.4 to 18.1%) | – | 5.1 | 395 of 2,205 (17.9%) |
-| Allowed to say "not there" | 2,196 (88.4%) | 213 | 9.7% (8.2 to 11.0%) | – | 5.1 | 195 of 1,962 (9.9%) |
+| Allowed to say "I don't know" | 2,196 (88.4%) | 213 | 9.7% (8.2 to 11.0%) | – | 5.1 | 195 of 1,962 (9.9%) |
 | Ask three times and vote | 1,622 (65.3%) | 38 | 2.3% (1.6 to 3.0%) | 41 | 15.2 | 39 of 1,456 (2.7%) |
 | Confidence + repeated asks | 1,526 (61.4%) | 28 | 1.8% (1.2 to 2.5%) | 40 | 15.2 | 24 of 1,369 (1.8%) |
 | Label question (dropped) | 1,629 (65.6%) | 59 | 3.6% (2.7 to 4.5%) | 59 | 7.4 | 50 of 1,444 (3.5%) |
@@ -50,6 +50,17 @@ The limit holds for the practice papers together. On shop receipts alone it does
 (16 wrong against 25). On test 1 it was worse (59 against 32). We dropped it after seeing test 1.
 That is why there is a test 2, on fresh pages, with rule and limit untouched. There, too, the dropped rule let more through at its own limit
 (50 of 1,444 (3.5%)); with only as many accepted as Parchi, it let fewer through (13 against 18).
+
+**Tried, not shipped: a second open model as checker.** After both tests had been scored for Patram alone, we let Qwen3-VL-8B-Instruct (Apache-2.0) read the same fields. The value stays Patram's; the second model only agrees or not. When it agrees, Patram may be less sure; when it does not, Patram must be surer. This rule was fixed on practice papers before the second model saw a test page. Both tests together:
+
+| Both tests together | Accepted | Wrong | Public pages alone: wrong of accepted |
+|---|---|---|---|
+| Parchi, as it is | 2,693 | 43 (1.6%) | 36 of 1,100, 3.3% |
+| With the second model (tried, not shipped) | 3,268 | 64 (2.0%) | 40 of 1,334, 3.0% |
+| Patram's confidence alone, as many accepted | 3,268 | 84 (2.6%) | 54 of 1,334, 4.0% |
+
+At the same number accepted the second model lets 20 fewer wrong values through (24% fewer; 95% range 8 to 33 values). Before the first test page was asked we had set the bar: 30% fewer wrong at the same number, or more accepted with no larger share wrong. It meets neither, and test 1 alone shows no clear gain. So Parchi stays as it is, with Patram alone.
+The rule, every reply and the counts are in `results/second-model` and `runs-checker`; `python bench/recount_second.py` counts them again in a second.
 
 [Page](https://tharun2075.github.io/parchi/) · [Two-page write-up](https://tharun2075.github.io/parchi/writeup/parchi-writeup.pdf) · [Slides](https://tharun2075.github.io/parchi/parchi-slides.pdf) · [Notebook](https://colab.research.google.com/github/Tharun2075/parchi/blob/main/notebooks/try_your_own.ipynb)
 <!-- RESULTS:END -->
@@ -134,6 +145,7 @@ One rule for Parchi and for every other method, in `src/parchi/scoring.py`:
 | `src/parchi` | the package |
 | `evaluate.py` | every number in the write-up |
 | `runs`, `runs-second` | the recorded model replies of test 1 and test 2 |
+| `runs-checker`, `results/second-model` | the second open model we tried as checker and did not ship: replies, rule, counts |
 | `data`, `data-second` | the pages, their answers, and which of them are used (`sample.json`) |
 | `results`, `results/second-test` | tables and notes |
 | `tests` | `pip install -e ".[dev]"`, then `python -m pytest` |

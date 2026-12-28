@@ -97,11 +97,18 @@
   </section>
 
   <section id="dropped" class="wrap" aria-labelledby="dropped-h">
-    <h2 id="dropped-h">What we tried and dropped</h2>
+    <h2 id="dropped-h">What we tried and did not ship</h2>
+    <h3>A question about the label</h3>
     <p class="intro">We first built a longer rule. After Patram gave a value, Parchi asked it which label is printed next to that value. If Patram named another field, a person looked. A GSTIN, the tax number, also had to fit its own check digit.</p>
     <p class="intro">On the practice papers this looked better. On test 1, with page layouts it had not seen, it was worse. It held back many right values, and the looser limit that came with it let misread digits through. So we dropped it, after seeing test 1. On test 2, at its own limit, 50 of its 1,444 accepted values were wrong; Parchi: 18 of 1,254. With only 1,254 accepted it let 13 wrong through, Parchi 18: no clear difference. We changed nothing after test 2.</p>
     <div id="equal"></div>
     <div id="dropped-case"></div>
+    <h3 class="next-try">A second open model as checker</h3>
+    <!-- CHECKER:START -->
+    <p class="intro">After both tests had been scored for Patram alone, we let Qwen3-VL-8B-Instruct (Apache-2.0) read the same fields. The value stays Patram's; the second model only agrees or not. When it agrees, Patram may be less sure; when it does not, Patram must be surer. This rule was fixed on practice papers before the second model saw a test page. Both tests together:</p>
+    <table class="second"><thead><tr><td></td><th scope="col">Accepted</th><th scope="col">Wrong</th><th scope="col">Public pages alone: wrong of accepted</th></tr></thead><tbody><tr><th scope="row">Parchi, as it is</th><td>2,693</td><td>43 (1.6%)</td><td>36 of 1,100, 3.3%</td></tr><tr><th scope="row">With the second model (tried, not shipped)</th><td>3,268</td><td>64 (2.0%)</td><td>40 of 1,334, 3.0%</td></tr><tr><th scope="row">Patram's confidence alone, as many accepted</th><td>3,268</td><td>84 (2.6%)</td><td>54 of 1,334, 4.0%</td></tr></tbody></table>
+    <p class="intro">At the same number accepted the second model lets 20 fewer wrong values through (24% fewer; 95% range 8 to 33 values). Before the first test page was asked we had set the bar: 30% fewer wrong at the same number, or more accepted with no larger share wrong. It meets neither, and test 1 alone shows no clear gain. So Parchi stays as it is, with Patram alone.</p>
+    <!-- CHECKER:END -->
   </section>
 
   <section id="tune" class="wrap" aria-labelledby="tune-h">

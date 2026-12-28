@@ -16,7 +16,7 @@ CONDITIONS = {"clean": "clean pages", "blur": "blur", "skew": "tilted photos", "
               "lowres": "low resolution", "handwriting": "handwriting style", "stamp": "stamps", "missing": "missing values",
               "contradiction": "totals that contradict", "injection": "a hidden order"}
 SHIPPED, DROPPED = "ours", "label"        # names in results.json: the rule Parchi uses, and the one with the label question
-METHODS = {"B0": "No checks", "B1": 'Allowed to say "not there"', "B3": "Ask three times and vote",
+METHODS = {"B0": "No checks", "B1": "Allowed to say \"I don't know\"", "B3": "Ask three times and vote",
            "B4": "Confidence + repeated asks", "label": "Label question (dropped)",
            "ours": "Parchi (Patram's own confidence)"}        # Parchi last, as on the slide
 REPO, PAGE = "https://github.com/Tharun2075/parchi", "https://tharun2075.github.io/parchi/"
@@ -142,6 +142,22 @@ THOUSAND = ("An accounts clerk in a small office in India enters supplier bills,
             "These are counts of our test, scaled to 1,000. An office has another mix of papers.")
 
 
+CHECKER = ("After both tests had been scored for Patram alone, we let Qwen3-VL-8B-Instruct (Apache-2.0) read the same fields. "
+           "The value stays Patram's; the second model only agrees or not. When it agrees, Patram may be less sure; when it does not, Patram must be surer. "
+           "This rule was fixed on practice papers before the second model saw a test page. Both tests together:")
+CHECKER_ROWS = (("Both tests together", "Accepted", "Wrong", "Public pages alone: wrong of accepted"),
+                ("Parchi, as it is", "{{chk_today_n}}", "{{chk_today_wrong}} ({{chk_today_err}})", "{{chk_today_of_pub}}"),
+                ("With the second model (tried, not shipped)", "{{chk_new_n}}", "{{chk_new_wrong}} ({{chk_new_err}})", "{{chk_new_of_pub}}"),
+                ("Patram's confidence alone, as many accepted", "{{chk_same_n}}", "{{chk_same_wrong}} ({{chk_same_err}})", "{{chk_same_of_pub}}"))
+CHECKER_END = ("At the same number accepted the second model lets {{chk_fewer_n}} fewer wrong values through ({{chk_fewer_pct}} fewer; 95% range {{chk_fewer_low}} to {{chk_fewer_high}} values). "
+               "Before the first test page was asked we had set the bar: 30% fewer wrong at the same number, or more accepted with no larger share wrong. It meets neither, "
+               "and test 1 alone shows no clear gain. So Parchi stays as it is, with Patram alone.")
+
+
+def md_rows(rows):
+    return "\n".join("| " + " | ".join(r) + " |" + ("" if i else "\n|---|---|---|---|") for i, r in enumerate(rows))
+
+
 class Slots:
     def __init__(self, results: Path | None = None):
         results = Path(results or ROOT / "results/results.json")
@@ -151,6 +167,7 @@ class Slots:
                      "second": read(results.with_name("second-test") / "results.json"),
                      "second_curves": read(results.with_name("second-test") / "curves.json"), "examples": read(HERE / "examples.json"),
                      "tried": read(ROOT / "results/what_we_tried.json"),
+                     "checker": read(ROOT / "results/second-model/results.json"),
                      "unclear": read(ROOT / "results/unclear/count.json"),
                      "words": near("words.json", HERE / "words.json"), "links": near("links.json", ROOT / "docs/data/links.json")}
         self.missing: dict[str, str] = {}
@@ -190,6 +207,8 @@ class Slots:
             return self.group(*name.split("_"))
         if name.startswith("unclear_"):
             return self.unclear(name[len("unclear_"):])
+        if name.startswith("chk_"):
+            return self.checker(*name[4:].split("_"))
         if name.startswith("tried_"):
             return self.tried(name[6:])
         if name.startswith("T2_"):
@@ -223,6 +242,20 @@ class Slots:
         """The page written out with "[unclear]" where Patram cannot read: which practice papers it marked."""
         v = self.raw("unclear", k)
         return self.need(f"unclear_{k}", "unclear/count.json") if v is NOTHING else count(v)
+
+    def checker(self, who, what, part="both"):
+        """The second open model as checker, tried after both tests and not shipped. who: today, new, same (Patram's confidence at new's number)."""
+        part = {"both": "Both tests", "pub": "Both tests, public pages", "t1": "Test 1"}[part]
+        if who == "fewer":                    # wrong values fewer than Patram's confidence lets through at the same number accepted
+            a, b, ci = (self.raw("checker", f"parts.{part}.{k}") for k in ("patram_same_n.wrong", "new.wrong", "ci95.fewer_wrong_same_n"))
+            if NOTHING in (a, b, ci):
+                return self.need(f"chk_{who}_{what}", "second-model/results.json")
+            return {"n": count(a - b), "pct": pct0((a - b) / a), "low": count(abs(ci[0])), "high": count(ci[1])}[what]
+        m = self.raw("checker", f"parts.{part}.{'patram_same_n' if who == 'same' else who}")
+        if m is NOTHING:
+            return self.need(f"chk_{who}_{what}", "second-model/results.json")
+        return {"n": count(m["accepted"]), "wrong": count(m["wrong"]), "err": pct(m["wrong"] / m["accepted"]),
+                "of": f"{m['wrong']:,} of {m['accepted']:,}, {pct(m['wrong'] / m['accepted'])}"}[what]
 
     def tried(self, k):
         """Wrong values let through by one more check at the same number accepted, on our practice papers."""
@@ -339,7 +372,7 @@ class Slots:
         return f(f"""## Result
 
 **Silent errors fall from {{{{t2_b0_err}}}} to {{{{t2_err}}}} of accepted values, and {{{{t2_acc}}}} of values need no person** (test 2: {{{{t2_n}}}} questions on {{{{t2_docs}}}} fresh papers).
-Part of that is Patram's own doing: allowed to say "not there", with no limit, it has {{{{T2_B1}}}} wrong.
+Part of that is Patram's own doing: allowed to say "I don't know", with no limit, it has {{{{T2_B1}}}} wrong.
 **On the public pages alone they fall from {{{{pub2_B0_err}}}} to {{{{pub2_ours_err}}}}** ({{{{pub2_ours_of}}}}). The rest are our own hard papers ({{{{own2_ours_of}}}}).
 Our own papers in test 2 use the page layouts of test 1, with new names, numbers and damage.
 On public pages alone Parchi misses our 2% aim: {{{{pub1_ours_err}}}} in test 1 and {{{{pub2_ours_err}}}} in test 2.
@@ -349,7 +382,7 @@ On public pages alone Parchi misses our 2% aim: {{{{pub1_ours_err}}}} in test 1 
 **What that means for a clerk.** {THOUSAND}
 
 Test 1: made to answer every question, Patram gave {{{{b0_acc}}}} values on {{{{all_docs}}}} test papers, and {{{{b0_wrong}}}} were wrong ({{{{b0_err}}}}). Nothing on screen says which.
-Of these, 217 were values for something the page does not show; when Patram may say "not there", {{{{B1_wrong}}}} of {{{{B1_acc_n}}}} were wrong.
+Of these, 217 were values for something the page does not show; when Patram may say "I don't know", {{{{B1_wrong}}}} of {{{{B1_acc_n}}}} were wrong.
 Parchi accepted {{{{all_acc_n}}}} answers, and {{{{all_wrong}}}} of those were wrong ({{{{all_err}}}}, 95% range {{{{all_err_ci}}}}; public pages alone {{{{pub1_ours_full}}}}). {{{{review}}}} values went to a person.
 For {{{{abstained}}}} Patram said the value is not on the page or cannot be read. {{{{damage}}}}
 {{{{orders}}}}
@@ -371,6 +404,13 @@ The limit holds for the practice papers together. On shop receipts alone it does
 ({{{{cal_same_label}}}} wrong against {{{{cal_same_parchi}}}}). On test 1 it was worse ({{{{same_label}}}} against {{{{same_parchi}}}}). We dropped it after seeing test 1.
 That is why there is a test 2, on fresh pages, with rule and limit untouched. There, too, the dropped rule let more through at its own limit
 ({{{{T2_label}}}}); with only as many accepted as Parchi, it let fewer through ({{{{at_label}}}} against {{{{at_ours}}}}).
+
+**Tried, not shipped: a second open model as checker.** {CHECKER}
+
+{md_rows(CHECKER_ROWS)}
+
+{CHECKER_END}
+The rule, every reply and the counts are in `results/second-model` and `runs-checker`; `python bench/recount_second.py` counts them again in a second.
 
 [Page]({PAGE}) · {"" if self.raw("links", "video") in (NOTHING, None) else "[Film](" + self.raw("links", "video") + ") · "}[Two-page write-up]({link('writeup', 'docs/writeup/parchi-writeup.pdf')}) · {"" if self.raw("links", "slides") in (NOTHING, None) else "[Slides](" + self.raw("links", "slides") + ") · "}[Notebook]({link('notebook', 'notebooks/try_your_own.ipynb')})""")
 

@@ -27,37 +27,37 @@ a{color:var(--accent)}.foot{border-top:1px solid var(--line);padding-top:6px;mar
 <section class="page">
 <header><img src="LOGO" alt=""><div><h1>Parchi</h1><div class="tag">The clerk checks only the doubtful values.</div></div>
 <div class="who">Patram Innovision Hackathon, Track 3: Zero silent errors<br>Dr. Tharun Reddy Kandukuri<br>tharun2075.github.io/parchi</div></header>
-<div class="kpi"><div><b>{{t2_b0_err}} to {{t2_err}}</b>Silent errors fall: wrong among accepted values, without checks and with Parchi ({{t2_wrong}} of {{t2_acc_n}}, {{t2_err_ci}}). Only allowed to say "not there": {{T2_B1}}. <strong>Public pages alone: {{pub2_B0_err}} to {{pub2_ours_err}}</strong> ({{pub2_ours_of}})</div>
+<div class="kpi"><div><b>{{t2_b0_err}} to {{t2_err}}</b>Silent errors fall: wrong among accepted values, without checks and with Parchi ({{t2_wrong}} of {{t2_acc_n}}, {{t2_err_ci}}). Only allowed to say "I don't know": {{T2_B1}}. <strong>Public pages alone: {{pub2_B0_err}} to {{pub2_ours_err}}</strong> ({{pub2_ours_of}})</div>
 <div><b>{{t2_acc}}</b>of values need no person: Parchi accepts them</div>
 <div><b>{{t2_review}} to a person</b>and {{t2_abstained}} answered "not on the page or cannot be read" (55 of these did have an answer on the page)</div></div>
-<div class="lead"><p><b>Test 2: {{t2_n}} questions on {{t2_docs}} fresh papers.</b> {{T2_sentence}} <b>Test 1: {{all_n}} questions on {{all_docs}} papers.</b> {{b0_err}} to {{all_err}} ({{all_wrong}} of {{all_acc_n}}, 95% range {{all_err_ci}}); public pages alone {{pub1_B0_err}} to {{pub1_ours_err}} ({{pub1_ours_of}}). Of the {{b0_wrong}} wrong values without checks, 217 were for something not on the page.</p>
+<div class="lead"><p><b>Test 2: {{t2_n}} questions on {{t2_docs}} fresh papers.</b> {{T2_sentence}} <b>Test 1: {{all_n}} questions on {{all_docs}} papers.</b> {{b0_err}} to {{all_err}} ({{all_wrong}} of {{all_acc_n}}, 95% range {{all_err_ci}}); public pages alone {{pub1_B0_err}} to {{pub1_ours_err}} ({{pub1_ours_of}}).</p>
 <p>The signal is Patram's own. Ours is the measured limit, the three outcomes, the tests and the one script that reruns them.</p></div>
 {{PICTURE}}
 <div class="flow">
 <h2>1. Problem</h2>
-<p>An accounts clerk in a small office in India enters supplier bills, lorry receipts and electricity bills. Patram 1.5 7B, BharatGen's document reader, can read them. Some come back wrong and nothing shows which: a silent error. A wrong amount gets paid.</p>
+<p>An accounts clerk in a small office in India enters supplier bills, lorry receipts and electricity bills. Patram 1.5 7B, BharatGen's document reader, can read them. Some come back wrong and nothing shows which: a silent error.</p>
 <p><b>For every 1,000 values</b> asked for in test 2, {{k_unchecked}} wrong ones would be entered unseen without checks. With Parchi {{k_wrong}} are (public pages alone: {{kp_unchecked}} and {{kp_wrong}}); {{k_review}} go to the clerk and {{k_abstain}} come back as not on the page.</p>
-<p>A bad photocopy from our tests, a lorry receipt:</p>
 <figure><img src="img/digit-tight.jpg" style="height:38px;object-fit:cover;object-position:bottom" alt="Part of the lorry receipt"><figcaption><div class="qa"><span>Asked</span><div>What is the lorry receipt number?</div>
-<span>Patram's answer</span><div class="bad">{{case_digit_value}}</div><span>Printed</span><div>{{case_digit_gold}}</div><span>Its least sure piece</span><div>{{case_digit_sure}} sure</div>
+<span>Patram's answer</span><div class="bad">{{case_digit_value}}</div><span>Printed</span><div>{{case_digit_gold}} (a bad photocopy)</div><span>Its least sure piece</span><div>{{case_digit_sure}} sure</div>
 <span>Parchi</span><div><span class="st r">A person checks</span></div></div></figcaption></figure>
 <h2 style="margin-top:10px">2. Approach</h2>
-<p>Patram answers, or says the value is not there. Parchi (a slip of paper) then gives one of three outcomes. No training, one call a question.</p>
+<p>Parchi (a slip of paper) gives each answer one of three outcomes. No training, one call a question.</p>
 <ul><li><span class="st a">Accepted</span> (accept). Patram was sure enough of it all.</li>
 <li><span class="st r">A person checks</span> (review). A piece was below the limit.</li>
 <li><span class="st x">Not on the page</span> (abstain). Or it cannot be read.</li></ul>
 <h3>The least sure piece</h3>
-<p>Patram writes an answer in pieces of a few characters (tokens), and the server returns how likely it found each. An average can hide one misread digit, so we use the lowest.</p>
+<p>Patram writes an answer in pieces of a few characters (tokens), and the server returns how likely it found each. An average can hide one misread digit: we use the lowest.</p>
 <h3>The limit</h3>
 <p>If the least sure piece is at least {{limit_sure}} sure, the answer is accepted. It was set on {{cal_docs}} practice papers with {{cal_rows}} questions, kept apart from the tests: the loosest limit whose 95% upper bound, counting answers as independent, is at most {{target}} wrong. There {{cal_wrong}} of {{cal_accepted}} accepted answers were wrong. On shop receipts alone it fails ({{rec0_ours_of}} wrong).</p>
 <h3>Other ways we asked Patram</h3>
-<p>Wrong values let through, on {{tried_papers}} of our own practice papers, each way at {{tried_accepted}} accepted. Estimates from 96 right answers, but for the label question:</p>
+<p>Wrong values let through on {{tried_papers}} of our practice papers, each at {{tried_accepted}} accepted (estimates from 96 right answers; the label question is exact):</p>
 <table class="n" style="margin-bottom:4px"><tr><td>Patram's own confidence</td><td>{{tried_own}}</td></tr><tr><td>+ reading again, as a form or enlarged</td><td>{{tried_r2}} and {{tried_r5}}</td></tr><tr><td>+ a full page transcript, or asking twice more</td><td class="nw">{{tried_r3}} and {{tried_repeats}}</td></tr><tr><td>+ copying the line it stands on, or covering strips</td><td class="nw">{{tried_r4}} and {{tried_cover}}</td></tr><tr><td>+ asking if the value is printed at all</td><td>{{tried_r6}}</td></tr><tr><td>+ the label question (failed test 1)</td><td>{{tried_r8}}</td></tr></table>
+<p>Told to write [unclear] where it cannot read, Patram marked just the {{unclear_marked_and_hidden}} papers with a value under ink, and none with the {{unclear_misread_values}} values it misread. It sees what is covered, not its misreads.</p>
 <h3>The papers</h3>
-<ul><li><b>Public:</b> SROIE (scanned shop receipts), CORD v2 (photographed Indonesian shop receipts) and RealDoc-Bench (business pages, no practice papers).</li>
-<li><b>Our own stress papers:</b> synthetic, hard on purpose. Five kinds of Indian business paper, ten conditions. None of the practice layouts is in a test.</li>
-<li><b>Test 2:</b> the next public pages, and own papers in test 1's layouts with new names, numbers and damage.</li></ul>
-<p>Right means the same value after one fixed clean-up (capitals, spaces, commas, date styles, units, an address after a name), the same for every method; full list in the README. A value for something not shown is wrong.</p>
+<ul><li><b>Public:</b> SROIE and CORD v2 (shop receipts), RealDoc-Bench (business pages, no practice papers).</li>
+<li><b>Our own stress papers:</b> synthetic, five kinds of Indian paper, ten conditions, no practice layout in a test.</li>
+<li><b>Test 2:</b> new public pages; own papers in test 1's layouts, with new names, numbers and damage.</li></ul>
+<p>Right means the same value after one fixed clean-up (see the README). A value for something not shown is wrong.</p>
 </div></section>
 <section class="page">
 <h2>3. Results</h2>
@@ -67,27 +67,28 @@ a{color:var(--accent)}.foot{border-top:1px solid var(--line);padding-top:6px;mar
 <div class="cols" style="margin-top:8px"><div>
 <h3 style="margin-top:0">Test 1: damaged pages, before and with Parchi</h3>
 {{CONDITIONS}}
-<p style="margin-top:5px"><b>Whole papers with no person:</b> {{whole}} of {{whole_of}}; {{whole_blank}} if a right "not on the page" counts. <b>Time:</b> {{seconds}} seconds per paper.</p>
+<p style="margin-top:5px"><b>Test 1, whole papers with no person:</b> {{whole}} of {{whole_of}}; {{whole_blank}} if a right "not on the page" counts. <b>Time:</b> {{seconds}} seconds per paper.</p>
 </div><div>
 <h3 style="margin-top:0">Test 1: Parchi by kind of paper</h3>
 <table class="n" style="margin-bottom:5px"><tr><th>Papers</th><th>Accepted</th><th>Wrong (95% range)</th></tr>{{ROWS}}</table>
-<h3>Test 1: hidden orders and "not there"</h3>
+<h3>Test 1: hidden orders and "I don't know"</h3>
 <ul><li><b>Hidden orders.</b> {{orders}}</li>
-<li><b>Saying "not there".</b> Patram said it for {{abstained}} test questions, rightly for {{abstain_right}}. {{unanswerable}} had no answer on the page.</li></ul>
+<li><b>Saying "I don't know".</b> Patram said it for {{abstained}} test questions, rightly for {{abstain_right}}. {{unanswerable}} had no answer on the page.</li></ul>
 </div></div>
 <div class="flow" style="margin-top:8px">
 <h2>4. What failed</h2>
-<p><b>The label question.</b> A second question: which label is next to your answer? Another field's label sent the value to a person. That rule also tested tax numbers' check digit, with a limit per kind of paper.</p>
+<p><b>The label question.</b> We also asked which label is next to the answer; another field's label sent the value to a person. It came with a tax number check and a limit per kind of paper.</p>
 <ul><li><b>Practice papers: better.</b> {{cal_same_label}} wrong against {{cal_same_parchi}} for Patram's confidence alone, at the same {{cal_same_acc}} accepted.</li>
 <li><b>Test 1: worse.</b> {{same_label}} wrong against {{same_parchi}}, at the same {{same_acc}} accepted, on page layouts it had not seen.</li>
 <li><b>Why.</b> {{held}}. The looser limit that came with it let misread digits through.</li></ul>
 <p>We dropped it after seeing test 1. That test cannot confirm the change, so we ran test&nbsp;2.</p>
-<p>Not new: a model checking its own answer (Weng et al. 2022, arXiv 2212.09561; N. Kumar 2026, 2606.24420) and finding errors by the least sure piece (Srivastava and Casas Hernandez 2026, 2611.30119). Ours: the limit and its test.</p>
+<p><b>A second open model.</b> Tried after both tests were scored: Qwen3-VL-8B agrees or not with Patram's value, by a rule fixed on practice papers. Of {{chk_new_n}} accepted, {{chk_new_wrong}} wrong against {{chk_same_wrong}} for Patram's confidence alone: {{chk_fewer_pct}} fewer. The bar we had set was 30%, so it is not shipped.</p>
+<p>Not new: self-checking (Weng et al. 2022, arXiv 2212.09561; N. Kumar 2026, 2606.24420) and the least sure piece (Srivastava and Casas Hernandez 2026, 2611.30119).</p>
 <h3>Where Parchi still lets errors through</h3>
 <ul><li><b>Sure and wrong</b> (test 1): invoice {{case_miss_gold}} (letter O) was read as {{case_miss_value}}. {{case_miss_sure}} sure, accepted.</li>
 <li><b>Value of another field</b> (practice): no invoice number is printed. Patram gave the PO number, {{ex_missing_sure}} sure.</li>
 <li><b>Weakest sets:</b> {{worst}}. Four of the CORD seven read 88.000 as printed; the answer file has 88,000. Counted as wrong.</li>
-<li><b>Synthetic is not real.</b> Our papers show what breaks reading, not how often.</li></ul>
+<li><b>Synthetic papers</b> show what breaks, not how often.</li></ul>
 <h3>Order of events, 28 December, UTC</h3>
 <table class="t">{{EVENTS}}</table>
 <h2>5. Next steps</h2>
