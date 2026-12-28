@@ -82,6 +82,11 @@ def fill_readme(slots, target, picture):
     print("README:", target)
 
 
+def clickable(s):
+    """Every printed web address of ours becomes a link, shown without https://."""
+    return re.sub(r"(?<![\w/\"'])(?:https://)?((?:github\.com|youtu\.be|tharun2075\.github\.io)/[\w/-]+)", r'<a href="https://\1">\1</a>', s)
+
+
 def html(slots):
     s = (HERE / "writeup.html").read_text()
     s = s.replace("{{METHODS}}", "".join(f'<tr class="{k}"><td>{name}</td><td>{acc}</td><td>{wrong}: {share}</td><td>{same}</td><td>{calls}</td><td>{second}</td></tr>'
@@ -91,7 +96,7 @@ def html(slots):
     s = s.replace("{{ROWS}}", "".join(
         f'<tr class="{k}"><td>{name}</td><td>{{{{{k}_acc_n}}}} of {{{{{k}_n}}}}</td><td>{{{{{k}_wrong}}}}: {{{{{k}_err}}}} ({{{{{k}_err_ci}}}})</td></tr>' for k, name in SETS.items()))
     s = s.replace("{{PICTURE}}", slots.picture(340, 152, 12.8)).replace("/*PAIR*/", PAIR)
-    s = slots.fill(s).replace("/*FONTS*/", font_css()).replace("LOGO", data_uri(ROOT / "docs/assets/logo.svg", "image/svg+xml"))
+    s = clickable(slots.fill(s)).replace("/*FONTS*/", font_css()).replace("LOGO", data_uri(ROOT / "docs/assets/logo.svg", "image/svg+xml"))
     return re.sub(r'src="(img/[^"]+)"', lambda m: f'src="{data_uri(HERE / m[1], "image/jpeg")}"', s)
 
 
@@ -114,7 +119,7 @@ def main():
     real = a.out.resolve() == HERE
     if a.final and real and a.results:
         raise SystemExit("FAIL --final: only results/results.json may fill the real files. Fix: leave out --results, or give another --out")
-    Image.open(ROOT / f"data/stress/images/{CASES['digit'][0]}.jpg").convert("RGB").crop((36, 24, 436, 168)).save(HERE / "img/digit-tight.jpg", quality=92)
+    Image.open(ROOT / f"data/stress/images/{CASES['digit'][0]}.jpg").convert("RGB").crop((37, 111, 317, 143)).save(HERE / "img/digit-tight.jpg", quality=92)
     slots = Slots(a.results)
     page_html = html(slots)
     slots.readme("")
