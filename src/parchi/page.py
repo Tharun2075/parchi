@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import threading
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
@@ -16,6 +17,8 @@ MAX_PIXELS = 60_000_000
 MAX_BYTES = 40_000_000
 PDF_LONG_SIDE = 2000
 ZOOM_LONG_SIDE = 2400
+IMAGE_FORMATS = ("PNG", "JPEG", "WEBP", "TIFF", "BMP", "GIF")     # no decoder that starts another program
+_PDF_LOCK = threading.Lock()                # PDFium is not safe to call from two threads
 
 
 class BadInput(ValueError):
@@ -94,7 +97,7 @@ def _rgb(im: Image.Image) -> Image.Image:
 
 def _open_image(data: bytes) -> Image.Image:
     try:
-        im = Image.open(io.BytesIO(data))
+        im = Image.open(io.BytesIO(data), formats=IMAGE_FORMATS)
         if im.width * im.height > MAX_PIXELS:
             raise BadInput("the image is too large to read safely (over 60 megapixels)")
         im.load()
@@ -108,13 +111,14 @@ def _open_image(data: bytes) -> Image.Image:
 def _pdf_render(data: bytes, index: int) -> Image.Image:
     import pypdfium2 as pdfium
 
-    pdf = pdfium.PdfDocument(data)
-    try:
-        page = pdf[index]
-        w, h = page.get_size()
-        return page.render(scale=PDF_LONG_SIDE / max(w, h, 1)).to_pil().convert("RGB")
-    finally:
-        pdf.close()
+    with _PDF_LOCK:
+        pdf = pdfium.PdfDocument(data)
+        try:
+            page = pdf[index]
+            w, h = page.get_size()
+            return page.render(scale=PDF_LONG_SIDE / max(w, h, 1)).to_pil().convert("RGB")
+        finally:
+            pdf.close()
 
 
 def load_document(source: str | Path | bytes) -> list[Page]:
@@ -138,9 +142,10 @@ def load_document(source: str | Path | bytes) -> list[Page]:
         import pypdfium2 as pdfium
 
         try:
-            pdf = pdfium.PdfDocument(data)
-            count = len(pdf)
-            pdf.close()
+            with _PDF_LOCK:
+                pdf = pdfium.PdfDocument(data)
+                count = len(pdf)
+                pdf.close()
         except Exception as exc:
             raise BadInput("this PDF cannot be opened (damaged or password protected)") from exc
         if count == 0:

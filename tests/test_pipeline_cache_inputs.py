@@ -76,6 +76,24 @@ def test_pdf_pages(tmp_path):
     assert max(loaded[1].ref.load().size) == 2000
 
 
+def test_pdf_pages_can_be_drawn_from_many_threads(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    path = tmp_path / "four.pdf"
+    pages = [Image.effect_noise((300, 400), 90).convert("RGB") for _ in range(4)]
+    pages[0].save(path, save_all=True, append_images=pages[1:])
+    loaded = load_document(path)
+    alone = [p.ref.load().tobytes() for p in loaded]
+    with ThreadPoolExecutor(8) as pool:
+        together = list(pool.map(lambda i: loaded[i % 4].ref.load().tobytes(), range(24)))
+    assert all(got == alone[i % 4] for i, got in enumerate(together))
+
+
+def test_postscript_is_not_opened():
+    eps = b"%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 100 100\n%%EndComments\nshowpage\n"
+    with pytest.raises(BadInput):
+        load_document(eps)
+
+
 def test_zoom_crop_and_key(bill_image):
     ref = load_document(bill_image)[0].ref
     band = ref.crop((0.0, 0.25, 1.0, 0.5), 2.0)

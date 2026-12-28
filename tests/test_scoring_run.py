@@ -271,6 +271,18 @@ def test_a_refused_view_sends_the_value_to_review_and_the_page_goes_on(bill_imag
     assert again["answers"] == first["answers"]                     # the refusal is part of the recording
 
 
+def test_a_label_question_that_failed_is_not_a_pass(bill_image):
+    from parchi.api import read_document
+    from parchi.client import Response
+    model = scripted()
+    inner = model.backend.generate
+    model.backend.generate = lambda req: Response("", None, 0.1, "error 500") if req.kind == "r8" else inner(req)
+    good = {a["field"]: a for a in read_document(scripted(), bill_image, "bill")["answers"]}
+    bad = {a["field"]: a for a in read_document(model, bill_image, "bill")["answers"]}
+    assert good["invoice_number"]["status"] == "accept"
+    assert bad["invoice_number"]["status"] == "review" and bad["invoice_number"]["hard"]
+
+
 def test_only_a_healthy_server_can_refuse_a_picture(bill_image):
     import http.server
     import threading

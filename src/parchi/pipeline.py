@@ -47,6 +47,7 @@ class Reads:
     label: str | None = None                       # reply to the label question, None when it was not asked
     repeats: list = field(default_factory=list)    # the answers when asked again
     refused: bool = False                          # the model server would not read this picture
+    label_refused: bool = False                    # the same, for the label question
 
 
 @dataclass
@@ -88,7 +89,9 @@ def read_page(model: Model, page: Page, questions: list[Question], enabled: list
         r.refused = bool(res.refused)
         r.asked, r.logprobs, r.entropies = _first_answer(res)
         if "r8" in enabled and r.asked is not None and (label_all or q.known):
-            r.label = R.parse_label(call("r8", R.PROMPTS["r8"].format(value=clean(r.asked)[:200])).text)
+            back = call("r8", R.PROMPTS["r8"].format(value=clean(r.asked)[:200]))
+            r.label_refused = bool(back.refused)
+            r.label = R.parse_label(back.text)
         if "b3" in enabled and r.asked is not None:
             r.repeats = [R.extract_answer(call("b3", prompt, temperature=B3_TEMPERATURE, seed=seed).text)[0]
                          for seed in range(1, REPEATS + 1)]
@@ -139,7 +142,7 @@ def judge_page(pr: PageReads, config: dict) -> list[dict]:
                "label_other": int(verdict == "other"),
                "rules_failed": [x.rule for x in failed], "rule_failures": [x.reason for x in failed],
                "repeat_differs": _differs(r.repeats, r.asked, type_) if config["repeat"] and r.asked is not None else None,
-               "refused": r.refused}
+               "refused": r.refused or (r.label_refused and asked_label)}     # a check that failed is not a pass
         status, risk, held, reasons = decide(r.asked, sig, config)
         used = [c for c in pr.calls[q.name] if c[0] == "r1" or (c[0] == "r8" and asked_label)
                 or (c[0] == "b3" and config["repeat"])]
