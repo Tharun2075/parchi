@@ -26,7 +26,7 @@ parchi = "parchi.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-parchi = ["frozen.json"]
+parchi = ["frozen.json", "shipped.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

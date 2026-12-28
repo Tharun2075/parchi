@@ -30,6 +30,15 @@ computed by then; the test pages were still being recorded, and the recording pr
   passed. A failed check now sends the value to review.
 - **How it was found:** an automatic code review of the freeze commit. It did not come from any result.
 - **Does it change a number?** On calibration no: 0 of 1660 label questions failed there, and the code before and after gives the
-  same method and the same table on all 226 pages. For the test both versions are run on the same recorded replies.
+  same method and the same table on all 226 pages. On test 1 the code as first frozen and the code after this fix were run on the same recorded replies: all 4,107 decisions are the same.
 - **Seal times:** 11:56:32 is the seal in use. That comparison wrote a second one at 12:12:39 with the same 226 pages; it was undone.
 - In the same commit, for people who run the tool: PDF pages are drawn one at a time, and only common picture formats open.
+- 12:27Z Test 1 scored once. An independent script (own code, no shared scoring) gave the same numbers: 0 differences.
+
+## Test 1 went against the rule we had frozen
+- With 1,629 answers accepted, the frozen rule (label question, GSTIN check digit, two limits) let 59 wrong answers through; Patram's own confidence 32 with the same number accepted. On the practice pages it had been 16 against 25.
+- Why: the test papers have page layouts that are not among the practice pages. There the label question held 139 answers and only 33 of them were wrong (practice: 25 of 54). And the loose limit that came with it on business papers (0.66) let misread letters and digits through: 35 wrong of 286 answers with a doubt between 0.1 and 0.66 (practice: 8 of 198).
+- 12:32Z **After seeing this** we chose to ship the simpler rule: Patram's own confidence, with the limit frozen for it at 11:56Z (`baselines.B2` in `src/parchi/frozen.json`). `src/parchi/shipped.json` says so. No limit, prompt or reading of replies changed.
+- A rule chosen after a test is not confirmed by that test. So there is one more test, on pages Patram had not been shown. Its plan and pages were committed at 12:37:40Z (`results/second-test/PLAN.md`), its first reply was asked for at 12:37:46Z.
+- For that recording `evaluate.py` learnt to score a folder without practice pages. That changes no decision.
+- `python evaluate.py --config src/parchi/frozen.json` still scores the dropped rule. `results/CHANGES.md` is written by the script itself when the method differs from the one that saw a test first.

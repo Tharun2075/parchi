@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parchi: the clerk checks only the doubtful values</title>
-<meta name="description" content="Parchi checks every value Patram, BharatGen&rsquo;s document reading model, reads from a bill or receipt, and hands the doubtful ones to a person, with the reason.">
+<meta name="description" content="Patram, BharatGen&rsquo;s document reading model, reads a bill or receipt. Parchi accepts the values Patram was sure of and hands the doubtful ones to a person.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/icon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Parchi: the clerk checks only the doubtful values">
-<meta property="og:description" content="Parchi checks every value Patram, BharatGen&rsquo;s document reading model, reads from a bill or receipt, and hands the doubtful ones to a person, with the reason.">
+<meta property="og:description" content="Patram, BharatGen&rsquo;s document reading model, reads a bill or receipt. Parchi accepts the values Patram was sure of and hands the doubtful ones to a person.">
 <meta property="og:url" content="https://tharun2075.github.io/parchi/">
 <meta property="og:image" content="https://tharun2075.github.io/parchi/assets/preview.png">
 <meta property="og:image:width" content="1200">
@@ -42,36 +42,37 @@
   <section class="hero wrap">
     <div class="say">
       <h1>The clerk checks only the doubtful values.</h1>
-      <p class="lead">Patram, BharatGen&rsquo;s document reading model, reads the bills, lorry receipts and electricity bills that reach an accounts office. Parchi checks every value it reads, and hands the doubtful ones to a person, with the reason.</p>
+      <p class="lead">Patram, BharatGen&rsquo;s document reading model, reads the bills, lorry receipts and electricity bills that reach an accounts office. Parchi accepts the values Patram was sure of, and hands the doubtful ones to a person, with the reason.</p>
     </div>
     <figure id="show" class="show" hidden></figure>
     <div class="more">
       <p id="headline" class="headline" hidden></p>
-      <p id="gain-top" class="headline" hidden></p>
+      <p class="headline">We first built a longer rule. It looked better in practice and did worse on test 1, so <a href="#dropped">we dropped it</a>.</p>
       <p class="go"><a href="#bill">Look through the papers</a><a href="#results">See the results</a></p>
     </div>
   </section>
 
   <section id="how" class="wrap" aria-labelledby="how-h">
     <h2 id="how-h">When does a value go to a person?</h2>
-    <ol class="rules">
-      <li><h3>Patram was not sure</h3><p>Patram gives a certainty for the characters it writes. There is one limit per kind of paper: one for business papers, one for all other papers. When Patram is less sure than that limit, a person looks.</p></li>
-      <li><h3>Asked backwards, it names another field</h3><p>Parchi asks: &ldquo;What label is printed for this value?&rdquo; If Patram says PO NUMBER for an invoice number, a person looks. Asked on invoices, delivery challans, lorry receipts, purchase orders and electricity bills.</p></li>
-      <!-- check 3: to remove it, set policy.format_check to false in data/explorer.json -->
-      <li class="fmt-on"><h3>The value breaks its own format</h3><p>A GSTIN, the tax number, ends in a check digit worked out from the rest. If it does not fit, a person looks. This needs no extra question to Patram.</p></li>
-    </ol>
-    <p class="rest">When Patram answers &ldquo;I don&rsquo;t know&rdquo;, no value is given. On shop receipts and free questions the backwards question is not asked<span class="fmt-on">, only checks 1 and 3 apply</span><span class="fmt-off">, only check 1 applies</span>.</p>
+    <div class="rule">
+      <p><strong>When Patram is not sure enough of it.</strong> With every piece of text it writes, Patram gives its own confidence. Parchi looks at the least sure piece of a value. If that falls short of the limit, a person looks. There is one limit, the same for every kind of paper.</p>
+      <p>Patram may also say that a value is not on the page or cannot be read. Then no value is given.</p>
+    </div>
     <dl class="key">
-      <div><dt><span class="stamp accept"></span></dt><dd>Passed the checks. It can be entered.</dd></div>
-      <div><dt><span class="stamp review"></span></dt><dd>A person looks first, and sees why.</dd></div>
+      <div><dt><span class="stamp accept"></span></dt><dd>Patram was sure enough. The value can be entered.</dd></div>
+      <div><dt><span class="stamp review"></span></dt><dd>Not sure enough. A person looks first, and sees why.</dd></div>
       <div><dt><span class="stamp abstain"></span></dt><dd>No answer given: Patram says the value is not on the page or cannot be read.</dd></div>
     </dl>
+    <div class="whose">
+      <div><h3>What is Patram&rsquo;s</h3><p>The reading, and the confidence that comes with it. The signal is Patram&rsquo;s own.</p></div>
+      <div><h3>What is ours</h3><p>The limit, set on practice papers with a stated error bound. The test papers, the tests, and the page the clerk works on.</p></div>
+    </div>
   </section>
 
   <section id="bill" class="wrap" aria-labelledby="bill-h" tabindex="-1">
     <div class="bill-head">
       <h2 id="bill-h">Pick a document</h2>
-      <p class="how">Choose an answer to see what Patram read, what it said when asked backwards, and why Parchi accepted the value or held it back.</p>
+      <p class="how">Choose an answer to see what Patram read, and why Parchi accepted the value or held it back.</p>
       <p class="muted">These are recorded model outputs, not a live run. Our own test papers are made up: names, tax numbers and amounts are invented.<span id="public"></span></p>
     </div>
     <div id="explorer"><p class="empty" id="loading">Loading the documents&hellip;</p></div>
@@ -79,18 +80,35 @@
   </section>
 
   <section id="results" class="wrap" aria-labelledby="results-h">
-    <h2 id="results-h">Accept more, or be wrong less?</h2>
+    <h2 id="results-h">How many wrong values get through?</h2>
     <p class="tag sample-tag" hidden>Sample numbers, not test results</p>
-    <p class="intro">Every checker faces this choice. A fair comparison lets both sides accept the same number of answers and counts the wrong ones among them.</p>
+    <p class="intro">Five ways to use the same model on the same questions, each at the limit it was given before the first test.</p>
+    <div id="tests"></div>
+    <p class="note">We chose Parchi&rsquo;s rule after seeing test 1, so test 1 alone cannot show that the choice was right. Test 2 checks that choice: fresh pages, the same rule, the same limit, scored once.</p>
+  </section>
+
+  <section id="dropped" class="wrap" aria-labelledby="dropped-h">
+    <h2 id="dropped-h">What we tried and dropped</h2>
+    <p class="intro">We first built a longer rule. After Patram gave a value, Parchi asked it which label is printed next to that value. If Patram named another field, a person looked. A GSTIN, the tax number, also had to fit its own check digit.</p>
+    <p class="intro">On the practice papers this looked better. On test 1, with page layouts it had not seen, it was worse. It held back many right values, and the looser limit that came with it let misread digits through. So we dropped it.</p>
+    <div id="equal"></div>
+    <div id="dropped-case"></div>
+  </section>
+
+  <section id="tune" class="wrap" aria-labelledby="tune-h">
+    <h2 id="tune-h">Accept more, or be wrong less?</h2>
+    <p class="tag sample-tag" hidden>Sample numbers, not test results</p>
+    <p class="intro">Every checker faces this choice. A fair comparison lets each way accept the same number of answers and counts the wrong ones among them. Here is test 1, one group of papers at a time.</p>
     <div id="row"></div>
     <h3>Move the limit yourself</h3>
-    <p class="intro">There is one limit per kind of paper, and the slider moves them all together. Looser limits accept more answers, and more wrong ones may slip in. The other lines are simpler ways to use the same model on the same questions.</p>
+    <p class="intro">A looser limit accepts more answers, and more wrong ones may slip in. The other lines are other ways to use the same model on the same questions.</p>
     <div id="tradeoff"></div>
   </section>
 
   <section id="wrong" class="wrap" aria-labelledby="wrong-h">
     <h2 id="wrong-h">Where it goes wrong</h2>
     <p class="tag sample-tag" hidden>Sample numbers, not test results</p>
+    <div id="miss"></div>
     <div id="cost"></div>
     <div id="groups"></div>
     <div id="conditions"></div>

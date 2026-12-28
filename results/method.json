@@ -1,0 +1,304 @@
+{
+ "based_on": "frozen.json",
+ "baseline": "B2",
+ "baselines": {
+  "B2": {
+   "calibration": {
+    "accepted": 1035,
+    "bound_met": true,
+    "pool": 1409,
+    "threshold": 0.090081,
+    "upper95": 0.019896,
+    "wrong": 13
+   },
+   "limits": {},
+   "mean_wrong_by_stat": {
+    "entropy": 20.0,
+    "entropy_mean": 28.0,
+    "first": 33.3333,
+    "mean": 23.6667,
+    "min": 18.3333
+   },
+   "one_or_per_kind": {
+    "chosen": "one limit",
+    "mean_wrong": {
+     "one limit": 18.3333,
+     "one per kind": 20.3333
+    },
+    "one limit": {
+     "accepted": 1052,
+     "wrong": 16
+    },
+    "one limit on all calibration pages": {
+     "accepted": 1035,
+     "bound_met": true,
+     "pool": 1409,
+     "threshold": 0.090081,
+     "upper95": 0.019896,
+     "wrong": 13
+    },
+    "one per kind": {
+     "accepted": 1053,
+     "wrong": 13
+    }
+   },
+   "stat": "min",
+   "threshold": 0.090081,
+   "variant_thresholds": {
+    "entropy": 0.325309,
+    "entropy_mean": 0.069579,
+    "first": 0.008761,
+    "mean": 0.027962,
+    "min": 0.090081
+   }
+  },
+  "B3": {
+   "calibration": {
+    "accepted": 1177,
+    "bound_met": false,
+    "by_kind": {
+     "any other paper": {
+      "accepted": 201,
+      "bound_met": false,
+      "pool": 301,
+      "threshold": -0.000972,
+      "upper95": 0.044959,
+      "wrong": 4
+     },
+     "business paper": {
+      "accepted": 976,
+      "bound_met": true,
+      "pool": 1102,
+      "threshold": -0.00089,
+      "upper95": 0.019845,
+      "wrong": 12
+     }
+    },
+    "pool": 1403,
+    "threshold": -0.000972,
+    "upper95": 0.020574,
+    "wrong": 16
+   },
+   "limits": {
+    "any other paper": -0.000972,
+    "business paper": -0.00089
+   },
+   "one_or_per_kind": {
+    "chosen": "one per kind",
+    "mean_wrong": {
+     "one limit": 21.5,
+     "one per kind": 20.0077
+    },
+    "one limit": {
+     "accepted": 1043,
+     "wrong": 17
+    },
+    "one limit on all calibration pages": {
+     "accepted": 1069,
+     "bound_met": true,
+     "pool": 1403,
+     "threshold": -0.00097,
+     "upper95": 0.019265,
+     "wrong": 13
+    },
+    "one per kind": {
+     "accepted": 1058,
+     "wrong": 17
+    }
+   },
+   "threshold": -0.000972
+  },
+  "B4": {
+   "calibration": {
+    "accepted": 1156,
+    "bound_met": false,
+    "by_kind": {
+     "any other paper": {
+      "accepted": 171,
+      "bound_met": false,
+      "pool": 301,
+      "threshold": 0.025599,
+      "upper95": 0.044716,
+      "wrong": 3
+     },
+     "business paper": {
+      "accepted": 985,
+      "bound_met": true,
+      "pool": 1108,
+      "threshold": 0.114852,
+      "upper95": 0.019664,
+      "wrong": 12
+     }
+    },
+    "pool": 1409,
+    "threshold": 0.025027,
+    "upper95": 0.01991,
+    "wrong": 15
+   },
+   "l2": 0.3,
+   "limits": {
+    "any other paper": 0.025027,
+    "business paper": 0.107666
+   },
+   "logloss": 0.159221,
+   "model": {
+    "bias": 3.017037,
+    "weights": {
+     "ask_agree": 1.37911,
+     "conf_entropy": -1.328725,
+     "conf_entropy_max": -5.312006,
+     "conf_first": -0.310861,
+     "conf_mean": -0.132378,
+     "conf_min": -1.171133
+    }
+   },
+   "one_or_per_kind": {
+    "chosen": "one per kind",
+    "mean_wrong": {
+     "one limit": 20.3333,
+     "one per kind": 17.6667
+    },
+    "one limit": {
+     "accepted": 1014,
+     "wrong": 18
+    },
+    "one limit on all calibration pages": {
+     "accepted": 1039,
+     "bound_met": true,
+     "pool": 1409,
+     "threshold": 0.039019,
+     "upper95": 0.019819,
+     "wrong": 13
+    },
+    "one per kind": {
+     "accepted": 1043,
+     "wrong": 13
+    }
+   },
+   "threshold": 0.025027
+  }
+ },
+ "calibration": {
+  "accepted": 1035,
+  "bound_met": true,
+  "pool": 1409,
+  "threshold": 0.090081,
+  "upper95": 0.019896,
+  "wrong": 13
+ },
+ "calibration_docs": 226,
+ "calibration_rows": 1622,
+ "chosen_at": "2026-12-28T12:32Z",
+ "chosen_because": "The rule frozen first (the label question, the GSTIN check digit, two limits) let more wrong answers through than Patram's own confidence on the first test. So we ship the baseline, with the limit frozen for it at 2026-12-28T11:56:42Z, before any test page was scored. This choice was made after the first test was seen; the second test checks it.",
+ "first_method": {
+  "calibration": {
+   "accepted": 1213,
+   "bound_met": false,
+   "by_kind": {
+    "any other paper": {
+     "accepted": 179,
+     "bound_met": false,
+     "pool": 301,
+     "threshold": 0.066113,
+     "upper95": 0.042744,
+     "wrong": 3
+    },
+    "business paper": {
+     "accepted": 1034,
+     "bound_met": true,
+     "pool": 1039,
+     "threshold": 0.662874,
+     "upper95": 0.019915,
+     "wrong": 13
+    }
+   },
+   "pool": 1340,
+   "threshold": 0.066113,
+   "upper95": 0.019965,
+   "wrong": 16
+  },
+  "calibration_docs": 226,
+  "calibration_rows": 1622,
+  "criterion": "mean number of wrong calibration answers let through when 70, 80 and 90 % of the given answers are accepted; an exact tie goes to the simpler one",
+  "fitted": true,
+  "frozen_at": "2026-12-28T11:56:42Z",
+  "label": true,
+  "limits": {
+   "any other paper": 0.066113,
+   "business paper": 0.662874
+  },
+  "method_hash": "26cc61c55f9723be",
+  "name": "a: least sure token + label, rules: gstin",
+  "one_or_per_kind": {
+   "chosen": "one per kind",
+   "one limit": {
+    "accepted": 1074,
+    "wrong": 17
+   },
+   "one limit on all calibration pages": {
+    "accepted": 1153,
+    "bound_met": true,
+    "pool": 1340,
+    "threshold": 0.214001,
+    "upper95": 0.019962,
+    "wrong": 15
+   },
+   "one per kind": {
+    "accepted": 1170,
+    "wrong": 14
+   }
+  },
+  "reads": [
+   "r1",
+   "r8"
+  ],
+  "repeat": false,
+  "rules": "gstin",
+  "score": "min",
+  "target_error": 0.02,
+  "threshold": 0.066113,
+  "vetoes": {
+   "gstin": {
+    "right": 0,
+    "wrong": 15
+   },
+   "label": {
+    "right": 29,
+    "wrong": 25
+   },
+   "label or gstin": {
+    "right": 29,
+    "wrong": 40
+   },
+   "repeat": {
+    "right": 93,
+    "wrong": 56
+   },
+   "same_number": {
+    "right": 11,
+    "wrong": 11
+   },
+   "tax_total": {
+    "right": 17,
+    "wrong": 2
+   },
+   "words_figures": {
+    "right": 3,
+    "wrong": 0
+   }
+  }
+ },
+ "fitted": true,
+ "frozen_at": "2026-12-28T11:56:42Z",
+ "label": false,
+ "limits": {},
+ "name": "Patram's own confidence: the least sure token, one limit for all papers",
+ "reads": [
+  "r1"
+ ],
+ "repeat": false,
+ "rules": "none",
+ "score": "min",
+ "target_error": 0.02,
+ "threshold": 0.090081
+}

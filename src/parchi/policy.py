@@ -1,7 +1,8 @@
 """From what Patram said to accept / review / abstain, and why, in a clerk's words.
 
-Some findings hold an answer whatever its score: the label printed beside it is that of another field, or a
-check that costs no call fails. All other answers are accepted when Patram's own doubt is under one limit.
+An answer is accepted when Patram's own doubt is under one limit (shipped.json). The rule frozen first
+(frozen.json) also held an answer whatever its score when the label question or a check that costs no call
+spoke against it. It did worse on the first test and is kept here only so that result can be repeated.
 The limit is the largest coverage whose error on accepted answers stays under the target with a one-sided
 95 % Clopper-Pearson bound.
 """
@@ -14,7 +15,8 @@ from pathlib import Path
 
 from .normalise import clean
 
-FROZEN = Path(__file__).with_name("frozen.json")
+FROZEN = Path(__file__).with_name("frozen.json")       # limits set on practice pages, before any test
+SHIPPED = Path(__file__).with_name("shipped.json")     # which of the rules in it Parchi uses
 
 # Used only until `evaluate.py --freeze` has written frozen.json from calibration data.
 DEFAULT_CONFIG = {
@@ -31,10 +33,19 @@ DEFAULT_CONFIG = {
 
 
 def load_config(path: str | Path | None = None) -> dict:
-    p = Path(path) if path else FROZEN
-    if p.is_file():
-        return json.loads(p.read_text(encoding="utf-8"))
-    return json.loads(json.dumps(DEFAULT_CONFIG))
+    p = Path(path) if path else SHIPPED if SHIPPED.is_file() else FROZEN
+    if not p.is_file():
+        return json.loads(json.dumps(DEFAULT_CONFIG))
+    config = json.loads(p.read_text(encoding="utf-8"))
+    if "based_on" not in config:
+        return config
+    first = json.loads(p.with_name(config["based_on"]).read_text(encoding="utf-8"))
+    limit = first["baselines"][config["baseline"]]          # never typed again: it stays as it was frozen
+    return {**{k: first[k] for k in ("fitted", "target_error", "frozen_at", "baselines", "calibration_docs",
+                                     "calibration_rows")},
+            **config["method"], "threshold": limit["threshold"], "calibration": limit["calibration"],
+            **{k: config[k] for k in ("name", "based_on", "baseline", "chosen_at", "chosen_because")},
+            "first_method": {k: v for k, v in first.items() if k not in ("baselines", "candidates")}}
 
 
 # ------------------------------------------------------------------ logistic regression

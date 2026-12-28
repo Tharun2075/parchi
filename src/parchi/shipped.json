@@ -1,0 +1,8 @@
+{
+ "based_on": "frozen.json",
+ "baseline": "B2",
+ "name": "Patram's own confidence: the least sure token, one limit for all papers",
+ "method": {"score": "min", "label": false, "rules": "none", "repeat": false, "reads": ["r1"], "limits": {}},
+ "chosen_at": "2026-12-28T12:32Z",
+ "chosen_because": "The rule frozen first (the label question, the GSTIN check digit, two limits) let more wrong answers through than Patram's own confidence on the first test. So we ship the baseline, with the limit frozen for it at 2026-12-28T11:56:42Z, before any test page was scored. This choice was made after the first test was seen; the second test checks it."
+}

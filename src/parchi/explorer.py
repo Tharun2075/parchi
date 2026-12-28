@@ -64,8 +64,9 @@ def _system(method: str, rows: list[dict], summary: dict, config: dict) -> dict:
            "abstain": sum(r["status"] == "abstain" for r in rows),
            "ci95": {k: summary["ci95"][k] for k in ("silent_error", "coverage") if summary["ci95"].get(k)},
            "aurc": summary.get("aurc"), "threshold": None}
-    if method in ("ours", "B2", "B3", "B4"):
-        threshold = config["threshold"] if method == "ours" else config["baselines"][method]["threshold"]
+    if method in ("ours", "label", "B2", "B3", "B4"):
+        threshold = {"ours": config, "label": config.get("first_method")}.get(method) or config["baselines"][method]
+        threshold = threshold["threshold"]
         out["threshold"] = threshold
         out["curve"] = curve(rows, threshold)
     return out
@@ -97,7 +98,8 @@ def _listed(members: list, rows: dict, name: str, info: dict, pages: dict, site:
     out = []
     ours = {r["id"]: r for r in rows["ours"]}
     plain = {r["id"]: r for r in rows.get("B0", [])}
-    sure = {r["id"]: r for r in rows["B2"] if r["status"] == "accept"}
+    dropped = {r["id"]: r for r in rows.get("label", [])}       # the rule frozen first, if Parchi no longer uses it
+    sure = {r["id"]: r for r in rows.get("B2", rows["ours"]) if r["status"] == "accept"}
     for d in members:
         first = d.rows[0]
         meta = extra.get(d.key, {})
@@ -116,8 +118,11 @@ def _listed(members: list, rows: dict, name: str, info: dict, pages: dict, site:
                     "risk": a["risk"], "hard": a["tier"] == 1, "reasons": a["reasons"],
                     "gold": gold if gold is None or isinstance(gold, list) else [gold],
                     "correct": correct}
-            if a.get("label_check"):
-                item["label_check"] = a["label_check"]
+            old = dropped.get(row["id"], a)
+            if old.get("label_check"):
+                item["label_check"] = old["label_check"]
+            if row["id"] in dropped:
+                item["label_status"] = old["status"]
             if b is not None:
                 item["plain"] = {"value": b["value"],
                                  "correct": gold is None if b["value"] is None
@@ -156,7 +161,7 @@ def build(docs: list, methods: dict, report: dict, config: dict, pages: dict, si
                  "n": len(rows["ours"]), "n_docs": len(members),
                  "unanswerable": sum(r["gold"] is None for r in rows["ours"]),
                  "systems": [_system(m, rows[m], report["by_set"][name][m], config)
-                             for m in ("ours", "B0", "B1", "B2", "B3", "B4") if m in rows],
+                             for m in ("ours", "label", "B0", "B1", "B2", "B3", "B4") if m in rows],
                  "by_condition": []}
         head = report["by_set"][name].get("headline")
         if head:
@@ -168,7 +173,7 @@ def build(docs: list, methods: dict, report: dict, config: dict, pages: dict, si
                 entry["field_groups"] = [{
                     "id": "rule_free", "name": "Values no rule can check",
                     "about": "Numbers, names, weights and dates that no sum or check digit can test.",
-                    **{k: free[k] for k in ("n", "n_docs", "ours", "b2", "b3", "b4", "b0")}}]
+                    **{k: free[k] for k in ("n", "n_docs", "ours", "label", "b2", "b3", "b4", "b0") if k in free}}]
         for condition in sorted({r["condition"] for r in rows["ours"] if r["condition"]}):
             ours = [r for r in rows["ours"] if r["condition"] == condition]
             plain = [r for r in rows.get("B0", []) if r["condition"] == condition]

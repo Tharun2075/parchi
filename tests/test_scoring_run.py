@@ -82,7 +82,7 @@ def test_strong_baseline_uses_certainty_and_repeats():
 def test_equal_acceptance_counts():
     def row(i, risk, right, status="accept"):
         return {"id": str(i), "doc": f"d{i}", "value": "5", "gold": ["5" if right else "6"], "type": "amount",
-                "risk": risk, "status": status}
+                "risk": risk, "status": status, "tier": 0}
     ours = [row(0, .1, True), row(1, .1, True), row(2, .9, False, "review")]
     other = [row(0, .5, True), row(1, .9, True), row(2, .1, False)]
     out = evaluate.equal_acceptance(ours, {"b2": other})
@@ -274,11 +274,12 @@ def test_a_refused_view_sends_the_value_to_review_and_the_page_goes_on(bill_imag
 def test_a_label_question_that_failed_is_not_a_pass(bill_image):
     from parchi.api import read_document
     from parchi.client import Response
-    model = scripted()
+    from parchi.policy import FROZEN, load_config
+    model, first = scripted(), load_config(FROZEN)
     inner = model.backend.generate
     model.backend.generate = lambda req: Response("", None, 0.1, "error 500") if req.kind == "r8" else inner(req)
-    good = {a["field"]: a for a in read_document(scripted(), bill_image, "bill")["answers"]}
-    bad = {a["field"]: a for a in read_document(model, bill_image, "bill")["answers"]}
+    good = {a["field"]: a for a in read_document(scripted(), bill_image, "bill", config=first)["answers"]}
+    bad = {a["field"]: a for a in read_document(model, bill_image, "bill", config=first)["answers"]}
     assert good["invoice_number"]["status"] == "accept"
     assert bad["invoice_number"]["status"] == "review" and bad["invoice_number"]["hard"]
 
@@ -338,3 +339,38 @@ def test_calibration_can_do_without_the_plain_question(run):
     assert evaluate.main(["--replay", *common]) == 0
     out = json.loads((results / "results.json").read_text())
     assert "B0" in out["test"]["methods"] and "B0" not in out["calib"]["methods"]
+
+
+def test_what_parchi_ships_is_the_frozen_confidence_rule(run, bill_image):
+    import shutil
+    from parchi.api import read_document
+    from parchi.policy import FROZEN, SHIPPED, load_config
+    shipped, frozen = load_config(), json.loads(FROZEN.read_text())
+    assert shipped["threshold"] == frozen["baselines"]["B2"]["threshold"] == 0.090081 and shipped["limits"] == {}
+    assert "threshold" not in SHIPPED.read_text() and shipped["first_method"]["limits"] == frozen["limits"]
+    model = scripted()
+    inner, seen = model.backend.generate, set()
+    model.backend.generate = lambda req: (seen.add(req.kind), inner(req))[1]
+    read_document(model, bill_image, "bill")
+    assert seen == {"r1"}                                       # one question per value, nothing else
+
+    data, runs, results, common = run
+    config = common[common.index("--config") + 1]
+    folder = results / "shipped"
+    folder.mkdir(parents=True)
+    shutil.copy(config, folder / "frozen.json")
+    shutil.copy(SHIPPED, folder / "shipped.json")
+    as_frozen = ["--data", str(data), "--runs", str(runs)]
+    assert evaluate.main([*as_frozen, "--results", str(folder / "a"), "--config", str(folder / "frozen.json")]) == 0
+    assert evaluate.main([*as_frozen, "--results", str(folder / "b"), "--config", str(folder / "shipped.json")]) == 0
+    a, b = (json.loads((folder / x / "results.json").read_text()) for x in "ab")
+    for split in ("calib", "test"):
+        old, new = a[split]["methods"], b[split]["methods"]
+        assert "B2" not in new and set(new) == {"B0", "B1", "B3", "B4", "label", "ours"}
+        assert {k: old["B2"][k] for k in ("accepted", "wrong", "abstain")} == \
+            {k: new["ours"][k] for k in ("accepted", "wrong", "abstain")}
+        assert {k: old["ours"][k] for k in ("accepted", "wrong", "abstain")} == \
+            {k: new["label"][k] for k in ("accepted", "wrong", "abstain")}
+    page = json.loads((folder / "b" / "explorer.json").read_text())
+    assert [t["id"] for t in page["tests"]] == ["practice", "first"]
+    assert all({"label_status"} <= set(x) for d in page["docs"] for x in d["answers"])

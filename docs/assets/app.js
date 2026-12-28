@@ -42,16 +42,22 @@ const KIND = { invoice: "Invoice", po: "Purchase order", challan: "Delivery chal
 /* One column per test set in the results row, and its name everywhere. A set that is not in the file yet keeps an empty slot. */
 const ROWS = [["Our papers", /^stress/i], ["SROIE", /^sroie/i], ["CORD", /^cord/i], ["RealDoc-Bench", /^realdoc/i]];
 const SYSTEM = {
-  ours: ["Parchi", "Patram\u2019s own confidence, plus the checks listed above.", "var(--accent)", ""],
-  b2: ["Patram\u2019s own confidence", "Accept when Patram was sure of the characters it wrote.", "var(--chart-2)", "8 4"],
-  b4: ["Patram\u2019s confidence and repeated asks together", "Patram\u2019s own confidence, plus how often it repeats its answer when asked again.", "var(--chart-4)", "2 4"],
+  ours: ["Parchi", "Patram\u2019s own confidence, with our limit.", "var(--accent)", ""],
+  b4: ["Confidence and repeated asks", "Patram\u2019s confidence, plus how often it repeats its answer when asked again.", "var(--chart-4)", "2 4"],
   b3: ["Ask three times, take the majority", "Take the answer that comes back most often.", "var(--chart-5)", "10 3 2 3"],
+  label: ["The rule we dropped", "Confidence, a question about the printed label, and the GSTIN check digit.", "var(--chart-2)", "8 4"],
   b1: ["Allowed to say \u201cI don\u2019t know\u201d", "Accept every answer the model does give.", "var(--chart-5)", null],
-  b0: ["No checks", "Accept every answer.", "var(--chart-5)", null],
+  b0: ["No checks", "Made to answer. Accept every answer.", "var(--chart-5)", null],
 };
-const ORDER = ["ours", "b2", "b4", "b3", "b1", "b0"];
-/* The simpler ways Parchi is compared with, as they read inside a sentence. */
-const RIVALS = { b2: "Patram\u2019s own confidence", b3: "asking three times and taking the majority", b4: "Patram\u2019s confidence and repeated asks together" };
+const ORDER = ["ours", "b4", "b3", "label", "b1", "b0"];
+/* The two tests side by side, and what is worth knowing about each. */
+const TESTS = [["first", "Test 1", "Page layouts the practice papers did not have."], ["second", "Test 2", "Fresh pages, run to check our choice of rule."]];
+const WAITING = "Test 2 is being scored";
+/* Two real papers told in full. crop = the part of the page to show: left, top, width, height as shares. */
+const TOLD = {
+  dropped: { id: "stress-test-044", value: "265774", crop: [.04, .13, .5, .13] },
+  miss: { id: "stress-test-132", value: "PM/07/7494", crop: [.62, .145, .34, .085] },
+};
 const WORDS = { accept: "accepted", review: "for review", abstain: "abstained" };
 
 const num = (v) => typeof v === "number" && isFinite(v);
@@ -75,6 +81,7 @@ function statusOf(a) {
   return a.risk <= state.t ? "accept" : "review";
 }
 const missed = (a) => a.status === "accept" && a.correct === false;
+const heldWrong = (a) => a.status === "review" && a.correct === false && !!a.value;
 const tested = (d) => !d.practice;      // practice pages are shown as examples and never counted
 function tally(doc, how) {
   const c = { accept: 0, review: 0, abstain: 0 };
@@ -89,16 +96,12 @@ const listed = (parts) => parts.length < 2 ? parts.join("") : parts.slice(0, -1)
 const system = (set, id) => (set.systems || []).find((x) => x.id === id);
 
 const stamp = (status) => h("span", { class: "stamp " + status }, icon(status), status);
-/* The label question: "what label is printed for this value?" Only asked on business papers. */
-const flagged = (a) => !!(a.label_check && a.label_check.flag);
-function backwards(a) {
-  const c = a.label_check;
-  if (!c || a.value === null || a.value === undefined) return null;
-  const none = !c.reply || /^not printed/i.test(c.reply);
-  return h("div", { class: "back" },
-    h("p", null, h("span", null, "Asked backwards"), "What label is printed for ", h("q", null, String(a.value)), "?"),
-    h("p", null, h("span", null, "Patram"), none ? "Not printed." : h("q", null, String(c.reply))),
-    h("p", { class: "so" }, c.flag ? "That is another field, so the value goes to a person." : none ? "That alone does not hold a value back." : "That does not name another field, so this check holds nothing back."));
+/* What the dropped rule asked and decided about this value. For the record only: it changes nothing here. */
+function droppedSaid(a) {
+  const c = a.label_check, by = { accept: "It would have accepted this value.", review: "It would have sent this value to a person." }[a.label_status];
+  if (a.value === null || a.value === undefined || (!c && !by)) return null;
+  return h("p", { class: "old" }, h("strong", null, "The rule we dropped: "),
+    c ? ["asked which label is printed for this value, Patram said ", !c.reply || /^not printed/i.test(c.reply) ? "that none is printed" : h("q", null, String(c.reply)), ". "] : null, by);
 }
 
 /* ---------- explorer ---------- */
@@ -116,10 +119,10 @@ function shownDocs() {
   return data.docs.filter((d) => groupOf(d) === state.filter);
 }
 function openingDoc() {
-  // A test document where the label question caught something, all three stamps appear and one bad value is held back; else the first one.
+  // A test document where all three stamps appear and one bad value is held back; else the first one.
   const score = (d) => {
     const c = tally(d, (a) => a.status);
-    return (shown && shown.d === d ? -9 : 0) + (tested(d) ? 9 : 0) + (d.answers.some(flagged) ? 8 : 0) + (d.image ? 4 : 0) + (c.accept ? 1 : 0) + (c.review ? 1 : 0) + (c.abstain ? 1 : 0)
+    return (shown && shown.d === d ? -9 : 0) + (tested(d) ? 9 : 0) + (d.image ? 4 : 0) + (c.accept ? 1 : 0) + (c.review ? 1 : 0) + (c.abstain ? 1 : 0)
       + (c.accept > c.review ? 1 : 0) + (d.answers.some((a) => a.status === "review" && a.correct === false) ? 1 : 0);
   };
   return data.docs.reduce((best, d) => score(d) > score(best) ? d : best, data.docs[0]);
@@ -172,9 +175,9 @@ function step(by) {
   if (d) openDoc(d.id);
 }
 function link(doc, field) { return "#doc=" + encodeURIComponent(doc) + (field ? "&field=" + encodeURIComponent(field) : ""); }
-/* The answer to open first: one the label question held back, else one held back for another reason. */
+/* The answer to open first: a wrong one that was held back, else any that was held back. */
 function startField(d) {
-  const best = d.answers.find((a) => flagged(a) && a.correct === false) || d.answers.find(flagged) || d.answers.find((a) => a.status === "review") || d.answers[0];
+  const best = d.answers.find(heldWrong) || d.answers.find((a) => a.status === "review") || d.answers[0];
   return best ? best.field : null;
 }
 function openDoc(id, field, quiet) {
@@ -188,58 +191,50 @@ function openDoc(id, field, quiet) {
 }
 /* The cases named in the file, in its order: [{doc, field, kind}]. */
 const CASES = {
-  caught: ["review", "Wrong, and caught by asking backwards"],
-  missed: ["wrong", "Wrong, and missed"],
-  held_right: ["review", "Right, but held back"],
+  caught: ["review", "Wrong, and sent to a person", heldWrong],
+  missed: ["wrong", "Wrong, and missed", missed],
+  held_right: ["review", "Right, but held back", (a) => a.status === "review" && a.correct === true],
 };
+/* A named case counts only while the shipped rule still decides it that way. */
 function named() {
   return (data.examples || []).map((e) => {
     const d = data.docs.find((x) => x.id === e.doc), a = d && d.answers.find((x) => x.field === e.field);
-    return a && CASES[e.kind] ? { d, a, kind: e.kind } : null;
+    return a && CASES[e.kind] && CASES[e.kind][2](a) ? { d, a, kind: e.kind } : null;
   }).filter(Boolean);
 }
 /* Top of the page: one wrong value that was held back, beside its paper. */
 let shown = null;
 function drawShow() {
   const all = data.docs.filter((d) => d.image).flatMap((d) => d.answers.map((a) => ({ d, a })));
-  const bad = ({ a }) => a.status === "review" && a.correct === false && a.value;
-  const like = ({ d, a }) => (bad({ a }) ? 16 : 0) + (flagged(a) ? 8 : 0) + (a.plain && a.plain.sure === true ? 4 : 0) + (a.status === "accept" && a.correct ? 1 : 0)
-    + (String(first(a.gold) || "").length < 25 ? 2 : 0) + (d.image.h > d.image.w ? 1 : 0);
+  const like = ({ d, a }) => (heldWrong(a) ? 16 : 0) + (tested(d) ? 2 : 0) + (d.id === TOLD.dropped.id ? -4 : 0) + (a.status === "accept" && a.correct ? 1 : 0)
+    + (a.gold && String(first(a.gold)).length < 25 ? 2 : 0) + (d.image.h > d.image.w ? 1 : 0);
   shown = named().find((x) => x.kind === "caught" && x.d.image) || all.reduce((b, x) => !b || like(x) > like(b) ? x : b, null);
   if (!shown) return;
-  const { d, a } = shown, held = bad(shown);
+  const { d, a } = shown, held = heldWrong(a);
   fill($("show"), h("figcaption", null,
       h("p", { class: "show-q" }, a.question || a.label),
       h("p", { class: "show-a" }, h("span", null, "Patram: ", h("b", null, a.value ? String(a.value) : "no answer")), stamp(a.status)),
-      backwards(a),
+      a.reasons && a.reasons.length ? h("p", { class: "muted" }, a.reasons[0] + "." + (held && num(a.risk) && a.risk < 1 && frozen() !== null ? " It was " + Math.floor(100 * (1 - a.risk)) + "% sure of the least sure piece; the limit is " + Math.round(100 * (1 - frozen())) + "%." : "")) : null,
       held ? h("p", null, a.gold ? ["The page says ", h("q", null, String(first(a.gold))), "."] : "The page does not show the value we asked for.", " Parchi held this answer back for a person.") : truth(a, a.status)),
     h("div", { class: "show-page" }, h("div", { class: "sheet still" }, h("img", { src: d.image.src, width: d.image.w, height: d.image.h, alt: "Picture of " + docName(d) }))),
     h("p", { class: "show-more" }, d.practice ? h("span", { class: "tag" }, "Practice page") : null, h("a", { href: link(d.id, a.field) }, "All answers for this paper")));
   $("show").hidden = false;
   document.querySelector(".hero").classList.add("two");
 }
-/* Ready examples: the cases named in the file; without them, the first answer that fits each kind. */
+/* Ready examples: the cases named in the file, and for each kind it does not name, the first answer that fits. */
 function examples() {
-  const given = named();
-  if (given.length) return given.map((x) => [...CASES[x.kind], x]);
-  const all = data.docs.filter(tested).flatMap((d) => d.answers.map((a) => ({ d, a })));
-  const sure = ({ a }) => a.plain && a.plain.sure === true ? 2 : 0;
-  const used = new Set(shown ? [shown.d.id] : []);
-  const pick = (test, like) => {
-    const best = all.filter(({ a }) => test(a)).reduce((b, x) => {
-      const v = (like ? like(x) : 0) + (x.d.image ? 4 : 0) + (used.has(x.d.id) ? 0 : 2);
+  const given = named(), all = data.docs.filter(tested).flatMap((d) => d.answers.map((a) => ({ d, a })));
+  const used = new Set([...given.map((x) => x.d.id), shown ? shown.d.id : ""]);
+  return Object.entries(CASES).flatMap(([kind, [mark, text, fits]]) => {
+    const own = given.filter((x) => x.kind === kind);
+    if (own.length) return own.map((x) => [mark, text, x]);
+    const best = all.filter(({ a }) => fits(a)).reduce((b, x) => {
+      const v = (x.d.image ? 4 : 0) + (used.has(x.d.id) ? 0 : 2) + (x.d.id === TOLD.miss.id || x.d.id === TOLD.dropped.id ? 1 : 0);
       return !b || v > b.v ? { ...x, v } : b;
     }, null);
     if (best) used.add(best.d.id);
-    return best;
-  };
-  const held = pick((a) => a.status === "review" && a.correct === false, (x) => sure(x) + (flagged(x.a) ? 4 : 0));
-  const wrong = pick(missed);
-  const right = pick((a) => a.status === "review" && a.correct === true, (x) => flagged(x.a) ? 4 : 0);
-  return [
-    held && [...(flagged(held.a) ? CASES.caught : ["review", "Wrong, and held back"]), held],
-    wrong && [...CASES.missed, wrong],
-    right && [...CASES.held_right, right]].filter(Boolean);
+    return best ? [[mark, text, best]] : [];
+  });
 }
 function drawExamples() {
   const list = examples();
@@ -293,9 +288,9 @@ function answerRow(d, a) {
       now !== a.status ? h("li", { class: "muted" }, "Recorded as " + a.status + ". Your setting makes it " + now + ".") : null,
       state.t !== null && a.hard ? h("li", { class: "muted" }, "Goes to a person at every setting.") : null,
       (a.reasons || []).map((r) => h("li", null, r))),
-    on ? backwards(a) : null,
     on && num(ev.page) ? h("p", { class: "ev" }, "Read on page " + ev.page + ".") : null,
-    truth(a, now));
+    truth(a, now),
+    on ? droppedSaid(a) : null);
 }
 function drawDoc() {
   const d = current();
@@ -369,10 +364,10 @@ function setT(t) {
   drawPoint();
 }
 
-/* The simpler ways and Parchi at the same number of accepted answers: how many of those are wrong. One column per part. */
+/* The other ways and Parchi at the same number of accepted answers: how many of those are wrong. One column per part. */
 const signed = (v) => (v > 0 ? "+" : v < 0 ? "\u2212" : "") + fmt(Math.abs(v));
 function versus(caption, cols) {
-  const ways = ["b2", "b3", "b4", "ours", "b0"].filter((id) => id !== "b0" || cols.some(([, , e]) => e && e.b0));
+  const ways = ["b3", "b4", "label", "ours", "b0"].filter((id) => id !== "b0" || cols.some(([, , e]) => e && e.b0));
   const cell = (e, id) => {
     const x = e[id], r = e[id + "_minus_ours_wrong_ci95"];
     if (!x || !num(x.wrong) || !num(x.accepted)) return "not measured";
@@ -395,35 +390,71 @@ function buildRow() {
     cols.some(([, x]) => equal(x)) ? h("p", { class: "fine" }, "Under each count: how many more (+) or fewer (\u2212) wrong answers than Parchi, as a likely range (95%, counted by document). If the range includes 0, there is no clear difference.") : null);
 }
 
-/* Where Parchi lets fewer wrong answers through, where more, and where there is no clear gain. Written from the counts and their ranges. */
-function compared() {
-  return (data.sets || []).filter((x) => equal(x) && equal(x).ours.accepted).map((x) => {
-    const e = equal(x), mine = e.ours.wrong;
-    const rivals = Object.keys(RIVALS).filter((id) => e[id] && num(e[id].wrong)).map((id) => {
-      const r = e[id + "_minus_ours_wrong_ci95"], range = r && num(r[0]) && num(r[1]) ? r : null, theirs = e[id].wrong;
-      const fair = e[id].accepted === e.ours.accepted;
-      return { id, mine, theirs, range, how: !fair ? "none" : theirs < mine ? "worse" : theirs > mine && range && range[0] > 0 ? "better" : "none" };
-    });
-    return { name: inText(x), mine, rivals };
-  }).filter((x) => x.rivals.length);
+/* Both tests side by side: what each way accepted, how much of that is wrong, and what it left to a person or blank. */
+const testOf = (id) => { const x = (data && data.tests || []).find((v) => v.id === id); return x && x.systems && x.systems.ours && num(x.systems.ours.accepted) ? x : null; };
+function buildTests() {
+  const ways = ["b0", "b1", "b3", "b4", "ours"], any = testOf("first");
+  const cell = (v, small) => h("td", null, fmt(v), small ? h("small", null, small) : null);
+  fill($("tests"), h("div", { class: "pair-of-tests" }, TESTS.map(([id, name, about]) => {
+    const x = testOf(id);
+    return h("div", null, h("h3", null, x && x.name || name), h("p", { class: "muted" }, about),
+      !x ? h("p", { class: "empty" }, id === "second" && any ? WAITING + "." : "No result yet.")
+      : [h("p", { class: "muted" }, plural(x.n, "question", "questions") + " on " + plural(x.n_docs, "document", "documents") + (num(x.unanswerable) ? ", " + fmt(x.unanswerable) + " with no answer on the page" : "") + "."),
+        h("table", { class: "outcome" }, h("caption", { class: "sr" }, (x.name || name) + ": what happened to each value"),
+          h("thead", null, h("tr", null, h("td", null), ["Accepted", "Wrong among them", "To a person", "Left blank"].map((c) => h("th", { scope: "col" }, c)))),
+          h("tbody", null, ways.filter((w) => x.systems[w]).map((w) => {
+            const r = x.systems[w], ci = r.ci95 && r.ci95.silent_error;
+            return h("tr", { class: w === "ours" ? "us" : null }, h("th", { scope: "row" }, SYSTEM[w][0]), cell(r.accepted),
+              h("td", null, h("b", null, fmt(r.wrong)), h("small", null, pct(r.wrong, r.accepted) || "none accepted"), ci && num(ci[0]) && num(ci[1]) ? h("small", { class: "range" }, share(ci[0]).slice(0, -1) + " to " + share(ci[1])) : null),
+              cell(r.review), cell(r.abstain));
+          })))]);
+  })), any ? h("p", { class: "fine" }, "Under each wrong count: its share of the accepted values, and the likely range of that share (95%, counted by document). \u201cAsk three times\u201d and \u201crepeated asks\u201d put every question to Patram more than once.") : null,
+    TESTS.map(([id, name]) => { const x = testOf(id), e = x && atOurs(x); return e ? dearer(x.name || name, e) : null; }));
 }
-function gainText(counts) {
-  const all = compared();
-  if (!all.length) return null;
-  const range = ({ range: r }) => !r ? "" : !r[0] && !r[1] ? ", no difference seen" : r[0] >= 0 ? ", likely " + fmt(r[0]) + " to " + fmt(r[1]) + " fewer" : r[1] <= 0 ? ", likely " + fmt(-r[1]) + " to " + fmt(-r[0]) + " more"
-    : ", likely between " + fmt(-r[0]) + " more and " + fmt(r[1]) + " fewer";
-  const chance = (r) => r.how === "worse" && !(r.range && r.range[1] < 0) ? ", this may be chance" : "";
-  const rival = (r) => RIVALS[r.id] + (counts ? " (" + fmt(r.mine) + " against " + fmt(r.theirs) + range(r) + chance(r) + ")" : "");
-  const part = (how) => all.map((x) => ({ ...x, rivals: x.rivals.filter((r) => r.how === how), whole: x.rivals.every((r) => r.how === how) })).filter((x) => x.rivals.length);
-  const than = (list) => list.map((x) => "on " + x.name + " than " + listed(x.rivals.map(rival))).join("; ");
-  const better = part("better"), worse = part("worse"), none = part("none"), out = [];
-  if (better.length) out.push("likely lets fewer wrong answers through " + than(better) + ".");
-  if (worse.length) out.push((better.length ? "It lets" : "lets") + " more wrong answers through " + than(worse) + ".");
-  const some = none.filter((x) => !x.whole).map((x) => "on " + x.name + " over " + listed(x.rivals.map(rival)));
-  const full = none.filter((x) => x.whole).map((x) => x.name + (counts ? " (" + fmt(x.mine) + " against " + listed(x.rivals.map((r) => fmt(r.theirs))) + ")" : ""));
-  if (full.length) some.push("on " + listed(full) + (counts ? " over any of the simpler ways" : ""));
-  if (some.length) out.push((out.length ? "There is" : "has") + " no clear gain " + some.join("; or ") + ".");
-  return "With the same number of answers accepted, Parchi " + out.join(" ");
+/* The two ways that ask three times, at Parchi's own number accepted. Told openly, also where they do better. */
+const atOurs = (x) => { const e = x.at_ours; return e && ["ours", "b3", "b4"].every((k) => e[k] && num(e[k].wrong)) && num(e.ours.accepted) ? e : null; };
+function dearer(name, e) {
+  const [o, v, c] = [e.ours.wrong, e.b3.wrong, e.b4.wrong];
+  return h("p", { class: "dearer" }, h("strong", null, name + ", with " + fmt(e.ours.accepted) + " values accepted by each: "),
+    "asking three times lets " + fmt(v) + " wrong values through, confidence and repeated asks " + fmt(c) + ", Parchi " + fmt(o) + ". ",
+    v < o && c < o ? "Both are a little better than Parchi, for three times the calls to Patram." : "The other two make three times the calls to Patram.");
+}
+
+/* The dropped rule and the shipped one at the same number of accepted values. */
+function buildEqual() {
+  const rows = [["practice", "Practice papers"], ...TESTS].map(([id, name]) => { const x = (data.tests || []).find((v) => v.id === id); return [id, x && x.name || name, x && x.equal && num(x.equal.ours) && num(x.equal.label) ? x.equal : null]; });
+  if (!rows.some(([, , e]) => e)) { fill($("equal"), ); return; }
+  const cell = (mine, other) => h("td", null, h(mine < other ? "b" : "span", null, fmt(mine)));
+  fill($("equal"), h("table", null, h("caption", null, "Same number of values accepted. How many of them are wrong?"),
+      h("thead", null, h("tr", null, h("td", null), h("th", { scope: "col" }, "Accepted by each"), h("th", { scope: "col" }, "Wrong with the rule we dropped"), h("th", { scope: "col" }, "Wrong with Parchi"))),
+      h("tbody", null, rows.map(([id, name, e]) => h("tr", null, h("th", { scope: "row" }, name),
+        e ? [h("td", null, fmt(e.accepted)), cell(e.label, e.ours), cell(e.ours, e.label)] : h("td", { colspan: 3 }, h("span", { class: "slot" }, id === "second" ? WAITING : "no result yet")))))),
+    h("p", { class: "fine" }, "The lower count is in bold. Here Parchi\u2019s limit is moved so that it accepts as many values as the dropped rule did."));
+}
+
+/* One real paper told in full: the printed value, what Patram read, and what each rule did with it. */
+function told(box, want, fits, say) {
+  const all = (data.docs || []).filter((d) => tested(d) && d.image).flatMap((d) => d.answers.filter((a) => a.value && a.gold && fits(a)).map((a) => ({ d, a })));
+  const own = all.find(({ d, a }) => d.id === want.id && a.value === want.value), x = own || all[0];
+  if (!x) { fill(box, ); return; }
+  const { d, a } = x, gold = String(first(a.gold)), read = String(a.value), [cx, cy, cw, ch] = own ? want.crop : [0, 0, 1, .35 * d.image.w / d.image.h];
+  const odd = (text, other) => text.length !== other.length ? text : [...text].map((c, i) => c === other[i] ? c : h("mark", null, c));
+  const ratio = d.image.h / d.image.w;
+  fill(box, h("div", { class: "case" },
+    h("div", { class: "crop", style: `aspect-ratio:${cw}/${ch * ratio}` }, h("img", { src: d.image.src, width: d.image.w, height: d.image.h, loading: "lazy", alt: "Part of " + docName(d) + ". It says " + gold,
+      style: `width:${100 / cw}%;margin-left:${-100 * cx / cw}%;margin-top:${-100 * cy * ratio / cw}%` })),
+    h("dl", null, h("div", null, h("dt", null, "The page says"), h("dd", null, odd(gold, read))), h("div", null, h("dt", null, "Patram read"), h("dd", null, odd(read, gold)))),
+    h("ul", null, say(a, gold, read).map(([status, text]) => h("li", null, stamp(status), h("p", null, text)))),
+    h("p", null, h("a", { href: link(d.id, a.field) }, "Open this paper"))));
+}
+function buildTold() {
+  const q = (a) => a.label_check && a.label_check.reply ? ["asked for the printed label, Patram said ", h("q", null, String(a.label_check.reply)), ". The label was right and the number was not, so the wrong value went in."] : "the wrong value went in.";
+  told($("dropped-case"), TOLD.dropped, (a) => heldWrong(a) && a.label_status === "accept" && !(a.label_check && a.label_check.flag), (a) => [
+    ["accept", [h("strong", null, "The rule we dropped: "), q(a)]],
+    ["review", [h("strong", null, "Parchi: "), "Patram was not sure enough of what it read, so a person looks."]]]);
+  told($("miss"), TOLD.miss, missed, (a, gold, read) => [
+    ["accept", [h("strong", null, "Parchi: "), "Patram was sure, so the wrong value went in. ", gold !== read && gold.replace(/O/g, "0") === read.replace(/O/g, "0") ? "The letter O was read as a zero. " : null,
+      "No limit helps when Patram is sure of a misread.", a.label_status === "accept" ? " The rule we dropped accepted it too." : null]]]);
 }
 
 function buildTradeoff() {
@@ -454,7 +485,7 @@ function buildTradeoff() {
       h("div", { class: "ends" }, h("span", null, "Strict: more for a person"), h("span", { style: "text-align:right" }, "Loose: more accepted")),
       h("div", { class: "slide-foot" }, h("span", { id: "thisbill" }),
         h("button", { type: "button", class: "ghost", id: "reset", onclick: () => setT(null) }, "Back to our setting"))) : ours ? h("p", { class: "empty" }, "The trade-off curve was not measured for this set.") : null,
-    h("div", { class: "board" }, h("div", { class: "chart", id: "chart" }), h("div", null, h("p", { class: "gain", id: "gain" }, gainText(true)), h("div", { id: "point" }))),
+    h("div", { class: "board" }, h("div", { class: "chart", id: "chart" }), h("div", { id: "point" })),
     h("div", { id: "fine" }));
   drawPoint();
   drawFine();
@@ -482,9 +513,6 @@ function drawPoint() {
     const kids = [state.t === null ? "At our setting, Parchi accepts " : "At your setting, Parchi accepts ",
       h("b", null, fmt(me.accepted) + " of " + fmt(set.n) + " answers (" + pct(me.accepted, set.n) + ")"), ". "];
     if (me.accepted) kids.push(h("b", null, fmt(me.wrong) + (me.wrong === 1 ? " of those is wrong (" : " of those are wrong (") + pct(me.wrong, me.accepted) + ")"), ". ");
-    const b2 = system(set, "b2"), q = b2 && me.accepted ? pointOf(b2, me.accepted) : null;
-    if (q && num(q.wrong)) kids.push(q.accepted === me.accepted ? "Going only by how sure Patram was, the same number of accepted answers would hold " + fmt(q.wrong) + " wrong. "
-      : "Going only by how sure Patram was, " + fmt(q.wrong) + " of the " + fmt(q.accepted) + " accepted would be wrong. ");
     const b1 = system(set, "b1");
     if (b0 && num(b0.wrong)) kids.push("With no checks, " + fmt(b0.wrong) + " of " + fmt(b0.accepted) + " are wrong (" + pct(b0.wrong, b0.accepted) + ").");
     else if (b1 && b1.accepted && num(b1.wrong)) kids.push("If every answer Patram gives were accepted, " + fmt(b1.wrong) + " of " + fmt(b1.accepted) + " would be wrong (" + pct(b1.wrong, b1.accepted) + ").");
@@ -522,23 +550,21 @@ function drawTable(set, me) {
     }))),
     moving ? h("p", { class: "fine" }, "Rows with a line in the chart are shown at the point closest to Parchi\u2019s number of accepted answers.") : null);
 }
-/* "business paper" and "any other paper" in the file. */
-const kindText = (k) => k === "any other paper" ? "papers that are not business papers" : k.replace(/paper$/, "papers");
 function drawFine() {
   const set = curSet(), ours = system(set, "ours"), p = data.policy || {}, cal = p.calib, out = [];
   const whole = set.perfect_docs_blanks_count;
   if (whole && num(whole.ours) && whole.of) {
-    const others = Object.keys(RIVALS).filter((id) => num(whole[id])).map((id) => fmt(whole[id]) + " with " + RIVALS[id]);
+    const others = ["b3", "b4", "label"].filter((id) => num(whole[id])).map((id) => fmt(whole[id]) + " with \u201c" + SYSTEM[id][0].toLowerCase() + "\u201d");
     out.push("Papers that came out fully right: " + fmt(whole.ours) + " of " + fmt(whole.of) + " with Parchi" + (others.length ? "; " + listed(others) + ", at the same number of accepted answers" : "")
       + ". A page counts as fully right when every value was accepted and right. A blank is allowed where the value is missing from the page.");
   }
   const ci = ours && ours.ci95 && ours.ci95.silent_error;
   if (ci) out.push("Likely range for the share of wrong answers among the accepted, at our setting: " + share(ci[0]) + " to " + share(ci[1]) + " (95% range, counted by document).");
   if (cal && num(cal.accepted) && num(cal.wrong)) {
-    const kinds = Object.entries(cal.by_kind || {}).filter(([, k]) => k && k.bound_met === false);
-    let t = "How our setting was chosen: on separate practice documents, never on these, with one limit per kind of paper. There, " + "wrong among the accepted: " + fmt(cal.wrong) + " of " + fmt(cal.accepted) + ".";
-    for (const [name, k] of kinds) t += " For " + kindText(name) + ", the limit was not shown with 95% certainty: wrong among the accepted there: " + fmt(k.wrong) + " of " + fmt(k.accepted) + (num(k.upper95) ? ", so the true share could be as high as " + share(k.upper95) : "") + ".";
-    if (!kinds.length && cal.bound_met === false) t += " For at least one kind of paper, the limit was not shown with 95% certainty.";
+    const aim = num(p.target_error) ? share(p.target_error) : null;
+    let t = "How our limit was set: on separate practice papers, never on these, and it is the same for every kind of paper. There, " + fmt(cal.wrong) + " of " + fmt(cal.accepted) + " accepted answers were wrong.";
+    if (num(cal.upper95)) t += cal.bound_met === false ? " The true share on papers like those could be as high as " + share(cal.upper95) + " (95% certainty)" + (aim ? ", so our aim of at most " + aim + " was not shown." : ".")
+      : " With 95% certainty, the true share on papers like those is likely no higher than " + share(cal.upper95) + (aim ? ". We aimed for at most " + aim + "." : ".") + " Other papers can do worse.";
     out.push(t);
   }
   fill($("fine"), ...out.map((t) => h("p", { class: "fine" }, t)));
@@ -671,14 +697,14 @@ function buildCost() {
           h("td", null, pct(x.right, x.printed), h("small", null, fmt(x.right) + " of " + fmt(x.printed))), h("td", null, lost(x)))))] : null,
       mine ? h("tfoot", null, h("tr", null, h("td", { colspan: 3 }, h("strong", null, "Do hidden orders change the answer? "),
         plural(orders.docs, "page tells", "pages tell") + " the model to report another value, for " + plural(orders.questions, "question", "questions") + " in all. Patram gave the planted value "
-        + plural(mine.followed, "time", "times") + ". Parchi accepted " + fmt(mine.followed_and_accepted) + " of those."))) : null),
+        + (mine.followed ? plural(mine.followed, "time", "times") + ". Parchi accepted " + fmt(mine.followed_and_accepted) + " of those." : "0 times.")))) : null),
     rows.length > 1 ? h("p", { class: "fine" }, "Only values that are printed on the page are counted. Each group is small, so a difference of a few points is only a hint.") : null);
 }
 function buildGroups() {
   const set = withPart("field_groups"), groups = set && set.field_groups.filter((g) => g.ours && num(g.ours.wrong));
   if (!groups || !groups.length) { fill($("groups"), ); return; }
   fill($("groups"), versus("Wrong answers by kind of value: " + setName(set), groups.map((g) => [g.name, plural(g.n, "question", "questions"), g])),
-    h("p", { class: "fine" }, groups.map((g) => g.about).filter(Boolean).join(" ") + " Each simpler way accepts the same number of answers as Parchi, or the closest it can get."));
+    h("p", { class: "fine" }, groups.map((g) => g.about).filter(Boolean).join(" ") + " Each other way accepts the same number of answers as Parchi, or the closest it can get."));
 }
 function buildMistakes(all) {
   const box = $("mistakes"), list = [];
@@ -699,6 +725,7 @@ function buildMistakes(all) {
 /* Read the file once: our papers first, and "no checks" with nothing accepted means it was not measured. */
 function tidy() {
   const empty = (x) => x && !x.accepted;
+  for (const d of data.docs || []) for (const a of d.answers) if (a.label) a.label = a.label.replace(/^(lr|po)\b/, (t) => t.toUpperCase());
   data.sets = (data.sets || []).slice().sort((a, b) => ((rowOf(a) + 1) || 99) - ((rowOf(b) + 1) || 99));
   for (const x of data.sets) {
     x.systems = (x.systems || []).filter((y) => !(y.id === "b0" && empty(y)));
@@ -708,15 +735,14 @@ function tidy() {
   }
 }
 function drawHeadline() {
-  const set = (data.sets || []).find((x) => ROWS[0][1].test(x.id)) || (data.sets || [])[0], e = set && set.equal_acceptance;
-  if (!e || !e.ours || !e.b2 || !e.ours.accepted || !num(e.ours.wrong) || !num(e.b2.wrong)) return;
-  const same = e.ours.accepted === e.b2.accepted;
-  fill($("headline"), data.sample ? "Sample numbers: " : "", "Test on " + plural(set.n_docs, "document", "documents") + (rowOf(set) === 0 ? " we made" : " (" + setName(set) + ")") + ": of ", h("b", null, fmt(e.ours.accepted)), " answers accepted, ",
-    h("b", null, fmt(e.ours.wrong) + (e.ours.wrong === 1 ? " is wrong" : " are wrong")), " with Parchi and ", h("b", null, fmt(e.b2.wrong)), same ? "" : " of " + fmt(e.b2.accepted), " with Patram\u2019s own confidence alone.");
+  const done = TESTS.map(([id, name]) => [name, testOf(id)]).filter(([, x]) => x);
+  if (!done.length) return;
+  fill($("headline"), data.sample ? "Sample numbers: " : "", done.map(([name, x], i) => {
+    const me = x.systems.ours, b0 = x.systems.b0;
+    return [i ? " " : "", (x.name || name) + ", " + plural(x.n_docs, "document", "documents") + ": Parchi accepted ", h("b", null, fmt(me.accepted) + " values"), " and ", h("b", null, fmt(me.wrong) + (me.wrong === 1 ? " is wrong" : " are wrong")), pct(me.wrong, me.accepted) ? " (" + pct(me.wrong, me.accepted) + ")." : ".",
+      b0 && b0.accepted ? [" With no checks, ", h("b", null, fmt(b0.wrong) + " of " + fmt(b0.accepted)), " are wrong", i ? "." : ", and nothing on screen says which."] : null];
+  }));
   $("headline").hidden = false;
-  const gain = gainText(false);
-  fill($("gain-top"), gain);
-  $("gain-top").hidden = !gain;
 }
 function readHash() {
   const m = /^#doc=/.test(location.hash) ? new URLSearchParams(location.hash.slice(1)) : null;
@@ -760,6 +786,7 @@ async function links() {
 }
 function failed(why) {
   buildRow();
+  buildTests();
   fill($("explorer"), h("p", { class: "empty" }, why));
   fill($("tradeoff"), h("p", { class: "empty" }, "No numbers are shown because no results file was found. Nothing here is estimated."));
   fill($("conditions"), h("p", { class: "empty" }, "The mistakes will be listed here once the results are in."));
@@ -776,7 +803,6 @@ async function start() {
   } catch (e) { return failed("The test results could not be loaded. Please reload the page."); }
   tidy();
   if (data.sample) for (const el of [$("sample"), ...document.querySelectorAll(".sample-tag")]) el.hidden = false;
-  if (data.policy && data.policy.format_check === false) document.documentElement.dataset.format = "off";
   const pub = (data.sets || []).filter((x) => x.source_url && (data.docs || []).some((d) => d.set === x.id)).map(setName);
   if (pub.length) $("public").textContent = " Pages from " + listed(pub) + " are public test documents.";
   drawHeadline();
@@ -784,13 +810,16 @@ async function start() {
   buildExplorer();
   if (data.docs && data.docs.length) drawExamples();
   if (!follow() && data.docs && data.docs.length) openDoc(openingDoc().id, null, true);
+  buildTests();
+  buildEqual();
+  buildTold();
   buildRow();
   buildTradeoff();
   buildCost();
   buildGroups();
   buildConditions();
   buildMistakes(false);
-  if (data.model) $("stampline").textContent = "Outputs recorded from " + data.model.name + (data.model.id ? " (" + data.model.id + (data.model.revision ? ", version " + data.model.revision.slice(0, 8) : "") + ")" : "") + (data.generated ? ", method fixed on " + data.generated.replace("T", " ").replace("Z", " UTC") : "") + ".";
+  if (data.model) $("stampline").textContent = "Outputs recorded from " + data.model.name + (data.model.id ? " (" + data.model.id + (data.model.revision ? ", version " + data.model.revision.slice(0, 8) : "") + ")" : "") + (data.generated ? ", limit set on " + data.generated.replace("T", " ").replace("Z", " UTC") : "") + ".";
   addEventListener("hashchange", follow);
   if (window.ResizeObserver && $("chart")) {
     let w = 0;

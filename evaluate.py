@@ -7,7 +7,9 @@
   python evaluate.py --record --server URL       fill the recording (no scores shown)
   python evaluate.py --freeze                    choose method on the calibration split only
 
-The test split is scored only with a frozen method (src/parchi/frozen.json).
+With no option it scores both tests from the recorded replies. A test is scored only with a frozen method:
+src/parchi/frozen.json holds the limits, src/parchi/shipped.json says which of the frozen rules Parchi uses.
+--config src/parchi/frozen.json scores the rule we froze first and dropped after the first test.
 """
 
 from __future__ import annotations
@@ -37,7 +39,7 @@ from parchi.fields import BILL_FIELDS, field_id, known_field, paper_kind        
 from parchi.normalise import canonical, infer_type                       # noqa: E402
 from parchi.page import ImageRef, Page, load_document                    # noqa: E402
 from parchi.pipeline import REPEATS, PageReads, Question, judge_page, read_baselines, read_page  # noqa: E402
-from parchi.policy import (DEFAULT_CONFIG, FROZEN, SCORE_FEATURES, TOKEN_STATS, choose_threshold, cp_upper,  # noqa: E402
+from parchi.policy import (DEFAULT_CONFIG, FROZEN, SCORE_FEATURES, SHIPPED, TOKEN_STATS, choose_threshold, cp_upper,  # noqa: E402
                            doubt, fit_logistic, load_config, on_one_scale, risk_of)
 from parchi.reads import extract_answer                                  # noqa: E402
 
@@ -46,9 +48,16 @@ SHARES = (0.7, 0.8, 0.9)        # the method is chosen by the mean number of wro
 RIDGE = 1.0
 METHODS = {"B0": "no checks", "B1": "allowed to say I don't know",           # ids as in SPEC.md
            "B2": "Patram's own confidence", "B3": "ask again and vote",
-           "B4": "confidence and repeated asks", "ours": "Parchi"}
+           "B4": "confidence and repeated asks", "label": "with the label question (dropped)", "ours": "Parchi"}
 BASELINES = ("B0", "B1", "B2", "B3", "B4")
 RIVALS = ("B2", "B3", "B4")     # the baselines that can rank their answers
+
+
+def rivals(methods) -> list[str]:
+    """What Parchi is compared with. As shipped, Parchi is B2; the rule we dropped takes its place."""
+    return [m for m in ("label", *RIVALS) if m in methods]
+
+
 # values that a sum, the amount in words, a check digit or a date rule can test on a bill page
 RULE_FIELDS = {"supplier_gstin", "buyer_gstin", "taxable_value", "cgst", "sgst", "igst",
                "total_amount", "amount_in_words", "invoice_date"}
@@ -60,8 +69,8 @@ RECEIPT_LABELS = {
     "total_price": _TOTAL, "subtotal_price": "sub total|subtotal|=total|taxable",
     "tax_price": "tax|gst|vat|pb1|ppn|pajak", "cash_paid": "cash|tunai|paid|payment|tender|bayar",
     "change": "change|kembali"}
-EXAMPLES = [("stress-calib-106", "invoice_number", "caught"), ("stress-calib-076", "invoice_date", "missed"),
-            ("stress-calib-029", "sgst", "held_right")]       # calibration pages shown as practice on the results page
+EXAMPLES = [("stress-calib-074", "taxable_value", "caught"), ("stress-calib-106", "invoice_number", "missed"),
+            ("stress-calib-076", "total_amount", "held_right")]       # calibration pages shown as practice on the results page
 
 
 # ------------------------------------------------------------------ data
@@ -339,7 +348,7 @@ def scored(row: dict, method: str, value, status: str, risk: float, tier: int, *
             "legible": row.get("legible", True), **extra}
 
 
-def ours_rows(docs: list[Doc], config: dict) -> list[dict]:
+def ours_rows(docs: list[Doc], config: dict, name: str = "ours") -> list[dict]:
     out = []
     for d in docs:
         for p in judge_page(d.reads, config):
@@ -347,7 +356,7 @@ def ours_rows(docs: list[Doc], config: dict) -> list[dict]:
             if row is None:
                 continue
             tier = 2 if p["status"] == "abstain" else 1 if p["hard"] else 0
-            out.append(scored(row, "ours", p["value"], p["status"], p["risk"], tier, reasons=p["reasons"],
+            out.append(scored(row, name, p["value"], p["status"], p["risk"], tier, reasons=p["reasons"],
                               signals=p["signals"], label_check=p.get("label_check"), evidence=p["evidence"],
                               calls=p["calls"], seconds=p["seconds"]))
     return out
@@ -417,10 +426,11 @@ def baseline_rows(docs: list[Doc], method: str, params: dict) -> list[dict]:
 def calls_per_page(docs: list[Doc], method: str, config: dict) -> dict:
     """Calls the product would make: the label question only where its answer can count, and the
     other fields of a bill only if the sums are checked."""
+    config = config["first_method"] if method == "label" else config
     calls = seconds = asked = 0.0
     for d in docs:
         used = []
-        if method == "ours":
+        if method in ("ours", "label"):
             for q in d.reads.questions:
                 kinds = {"r1"} if q.name in d.owner or config["rules"] == "all" else set()
                 if q.name in d.owner:
@@ -698,7 +708,7 @@ def freeze(docs: list[Doc]) -> dict:
 
 def _surest(rows: list[dict], n: int) -> list[dict]:
     """The n answers a system is surest of: how it compares when it accepts as many as ours."""
-    return sorted((r for r in rows if r["value"] is not None), key=lambda r: (r["risk"], r["id"]))[:n]
+    return sorted((r for r in rows if r["value"] is not None), key=lambda r: (r["tier"], r["risk"], r["id"]))[:n]
 
 
 def equal_acceptance(ours: list[dict], others: dict[str, list[dict]]) -> dict:
@@ -744,8 +754,8 @@ def headline(docs: list[Doc], methods: dict, only_set: str | None = None) -> dic
     bills = {d.key for d in docs if d.reads.bill}
     free = {m: [r for r in rows if r["doc"] not in bills or r["field"] not in RULE_FIELDS]
             for m, rows in pick.items()}
-    rivals = lambda part: {m.lower(): part[m] for m in RIVALS}               # noqa: E731
-    group = equal_acceptance(free["ours"], rivals(free))
+    others = lambda part: {m.lower(): part[m] for m in rivals(part)}         # noqa: E731
+    group = equal_acceptance(free["ours"], others(free))
     plain = [r for r in free.get("B0", []) if r["status"] == "accept"]
     group.update(n=len(free["ours"]), n_docs=len({r["doc"] for r in free["ours"]}),
                  b0={"accepted": len(plain), "wrong": sum(
@@ -757,9 +767,9 @@ def headline(docs: list[Doc], methods: dict, only_set: str | None = None) -> dic
         right = sum(scoring.is_correct(r["value"], r["gold"], r["type"]) for r in taken)
         faint[m] = {"n": len(part), "accepted_right": right, "accepted_wrong": len(taken) - right,
                     "held_back": len(part) - len(taken)}
-    return {"equal_acceptance": equal_acceptance(pick["ours"], rivals(pick)),
-            "perfect_docs": perfect_docs(pick["ours"], rivals(pick)),
-            "perfect_docs_blanks_count": perfect_docs(pick["ours"], rivals(pick), True), "rule_free": group, "illegible": faint}
+    return {"equal_acceptance": equal_acceptance(pick["ours"], others(pick)),
+            "perfect_docs": perfect_docs(pick["ours"], others(pick)),
+            "perfect_docs_blanks_count": perfect_docs(pick["ours"], others(pick), True), "rule_free": group, "illegible": faint}
 
 
 def page_conditions(methods: dict) -> dict:
@@ -816,10 +826,11 @@ def conditions_table(report: dict) -> str:
 
 def headline_table(report: dict) -> str:
     """The same as text, for the results file."""
-    names = [METHODS[m] for m in RIVALS] + ["Parchi"]
+    there = rivals(report["methods"])
+    names = [METHODS[m] for m in there] + ["Parchi"]
     out = ["", "| wrong, at the same number of accepted answers | accepted | " + " | ".join(names) + " |",
            "|---|---|" + "---|" * len(names)]
-    keys = [m.lower() for m in RIVALS] + ["ours"]
+    keys = [m.lower() for m in there] + ["ours"]
     for name, key in (("all values", "equal_acceptance"), ("values no rule can check", "rule_free")):
         h = report["headline"][key]
         out.append(f"| {name} | {h['ours']['accepted']} | " + " | ".join(str(h[k]["wrong"]) for k in keys) + " |")
@@ -838,8 +849,41 @@ def headline_table(report: dict) -> str:
 def evaluate_rows(docs: list[Doc], config: dict) -> dict:
     methods = {m: baseline_rows(docs, m, config["baselines"]) for m in BASELINES
                if m != "B0" or any(c[0] == "r0" for d in docs for b in d.base.values() for c in b["calls"])}
+    if config.get("baseline"):          # Parchi is this baseline, run by the code people use
+        methods.pop(config["baseline"], None)
+        methods["label"] = ours_rows(docs, config["first_method"], "label")
     methods["ours"] = ours_rows(docs, config)
     return methods
+
+
+def dropped_rule(docs: list[Doc], methods: dict, config: dict) -> dict:
+    """The comparison that made us drop the label question: every method at the number that rule accepted.
+    And one check we did not add: a GSTIN with a wrong check digit held back, at the limit as shipped."""
+    label = [r for r in methods["label"] if r["status"] == "accept"]
+    equal = {"accepted": len(label), "label": sum(map(is_wrong, label))}
+    equal.update({m.lower(): sum(map(is_wrong, _surest(methods[m], len(label)))) for m in ("ours", "B3", "B4")})
+    digit = ours_rows(docs, {**config, "rules": "gstin"})
+    return {"equal": equal, "with_gstin_check": {"accepted": sum(r["status"] == "accept" for r in digit),
+                                                 "wrong": sum(r["status"] == "accept" and is_wrong(r) for r in digit)}}
+
+
+def dropped_table(report: dict) -> str:
+    x, y = report["dropped_rule"]["equal"], report["dropped_rule"]["with_gstin_check"]
+    return (f"\nWrong answers when each accepts as many as the dropped rule did ({x['accepted']}): "
+            + ", ".join(f"{METHODS[m]} {x[m.lower()]}" for m in ("ours", "label", "B3", "B4"))
+            + f".\n\nParchi plus the GSTIN check digit (not used): {y['wrong']} wrong of {y['accepted']} accepted.")
+
+
+def test_entry(id_: str, name: str, report: dict, methods: dict) -> dict:
+    """One line of the table of tests on the results page."""
+    ours = report["methods"]["ours"]
+    count = lambda m, status: sum(r["status"] == status for r in methods[m])                    # noqa: E731
+    return {"id": id_, "name": name, "n": ours["n"], "n_docs": ours["n_docs"], "unanswerable": ours["unanswerable"],
+            "systems": {m.lower(): {"accepted": s["accepted"], "wrong": s["wrong"], "review": count(m, "review"),
+                                    "abstain": count(m, "abstain"), "ci95": {"silent_error": s["ci95"]["silent_error"]}}
+                        for m, s in report["methods"].items()},
+            "at_ours": {m: v for m, v in report["headline"]["equal_acceptance"].items() if isinstance(v, dict)},
+            **({"equal": report["dropped_rule"]["equal"]} if "dropped_rule" in report else {})}
 
 
 def evaluate_split(docs: list[Doc], config: dict) -> tuple[dict, dict]:
@@ -848,6 +892,8 @@ def evaluate_split(docs: list[Doc], config: dict) -> tuple[dict, dict]:
     for m, rows in methods.items():
         report["methods"][m] = {**scoring.summarise(rows), **calls_per_page(docs, m, config)}
     report["headline"] = headline(docs, methods)
+    if "label" in methods:
+        report["dropped_rule"] = dropped_rule(docs, methods, config)
     report["page_conditions"] = page_conditions({m: [r for r in rows if r["set"] == "stress"] for m, rows in methods.items()})
     report["hidden_orders"] = hidden_orders(docs, methods)
     for key, group in (("by_set", "set"), ("by_condition", "condition")):
@@ -899,7 +945,7 @@ def wrong_at_shares(methods: dict) -> dict:
     """Wrong answers let through when each system accepts the same share of the answers it gave."""
     sets = sorted({r["set"] for r in methods["ours"]})
     return {part: {m: {f"{s:.0%}": wrong_at([r for r in methods[m] if part in ("together", r["set"])], s)
-                       for s in (0.7, 0.8, 0.9, 0.95)} for m in (*RIVALS, "ours")} for part in ["together", *sets]}
+                       for s in (0.7, 0.8, 0.9, 0.95)} for m in (*rivals(methods), "ours")} for part in ["together", *sets]}
 
 
 def shares_table(report: dict) -> str:
@@ -910,9 +956,11 @@ def shares_table(report: dict) -> str:
     for part, by in report["wrong_at_shares"].items():
         out += [f"| {part}: {'Parchi' if m == 'ours' else METHODS[m]} | " + " | ".join(f"{by[m][s]:g}" for s in shares) + " |"
                 for m in by]
-    flat = [f"{part} at {s} ({by['ours'][s]:g} against {by['B2'][s]:g})" for part, by in report["wrong_at_shares"].items()
-            for s in shares if by["ours"][s] >= by["B2"][s]]
-    out.append("\nNo gain over Patram's own confidence: " + ("; ".join(flat) if flat else "nowhere in this table") + ".")
+    for m in rivals(report["methods"]):
+        flat = [f"{part} at {s} ({by['ours'][s]:g} against {by[m][s]:g})" for part, by in report["wrong_at_shares"].items()
+                for s in shares if by["ours"][s] >= by[m][s]]
+        out.append(f"\nParchi lets through no fewer than \"{METHODS[m]}\": "
+                   + ("; ".join(flat) if flat else "nowhere in this table") + ".")
     return "\n".join(out)
 
 
@@ -920,7 +968,7 @@ def ablation_table(cases: dict) -> str:
     """What each part adds: the same number of answers accepted, with one part taken away."""
     first = next(iter(cases.values()))["at_the_same_number_accepted"]
     cols = [(split, part) for split, by in first.items() for part in by]
-    out = ["### One part taken away: wrong answers let through when as many are accepted as by Parchi", "",
+    out = ["### The rule frozen first, one part taken away: wrong answers let through when as many are accepted as by that rule", "",
            "| | " + " | ".join(f"{split}, {part} (of {first[split][part]['accepted']})" for split, part in cols) + " |",
            "|---|" + "---|" * len(cols)]
     return "\n".join(out + [f"| {name} | " + " | ".join(
@@ -931,7 +979,8 @@ def ablation_table(cases: dict) -> str:
 
 
 def ablations(calib: list[Doc], test: list[Doc], config: dict) -> dict:
-    """Ours with one part taken away and the limit set again on calibration, then scored on test."""
+    """The rule frozen first with one part taken away and the limit set again on calibration, then scored on test."""
+    config = config.get("first_method") or config
     cut = {k: v for k, v in config.items() if k != "calibration"}
     cases = {"full": config, NO_LABEL: with_limit(calib, {**cut, "label": False}),
              "without the format check": with_limit(calib, {**cut, "rules": "none"}),
@@ -997,7 +1046,11 @@ def table(report: dict, title: str) -> str:
 
 
 def print_model(config: dict) -> None:
-    print(f"method: {config.get('name')}  (frozen {config.get('frozen_at')}, hash {config.get('method_hash')})")
+    if config.get("based_on"):
+        print(f"Parchi: {config['name']} (limit as frozen {config['frozen_at']} in {config['based_on']}; "
+              f"chosen {config['chosen_at']}, after the first test)")
+    else:
+        print(f"method: {config.get('name')}  (frozen {config.get('frozen_at')}, hash {config.get('method_hash')})")
     c = config.get("calibration", {})
     limits = ", ".join(f"{v:.6f} ({k})" for k, v in config.get("limits", {}).items()) or f"{config['threshold']:.6f}"
     print(f"accept when the doubt is <= {limits}: calibration accepted {c.get('accepted')} of "
@@ -1057,8 +1110,10 @@ def note_test_scoring(results: Path, config: dict) -> None:
 
 
 def report_all(calib: list[Doc], test: list[Doc], config: dict, results: Path, problems: list[str],
-               pages: dict, site: Path | None) -> None:
+               pages: dict, site: Path | None, which: tuple = ("first", "Test 1")) -> dict:
     results.mkdir(parents=True, exist_ok=True)
+    data: dict = {}
+    tests: list = []
     out: dict = {"model": MODEL_ID, "method": config, "split_problems": problems}
     text, predictions, curves = [], [], {}
     practice = [d for d in calib if str(d.rows[0]["doc"]) in {e[0] for e in EXAMPLES}]
@@ -1067,17 +1122,17 @@ def report_all(calib: list[Doc], test: list[Doc], config: dict, results: Path, p
             continue
         report, methods = evaluate_split(docs, config)
         out[name] = report
+        if config.get("baseline"):
+            tests.append(test_entry(*(which if name == "test" else ("practice", "Practice pages")), report, methods))
         if name == "test":
             data = explorer.build(docs, methods, report, config, pages, site,
                                   {d.key: d.rows[0]["doc_info"] for d in docs + practice},
                                   (practice, evaluate_rows(practice, config), EXAMPLES))
-            data = _rounded(data)
-            explorer.write(results / "explorer.json", data)
-            if site is not None:
-                explorer.write(site / "explorer.json", data)
-        title = "Test split (frozen method)" if name == "test" else "Calibration split (limit set on these pages)"
+        title = f"{which[1]} (limits frozen before it)" if name == "test" else "Practice pages (the limits were set on these)"
         text.append(table(report, title))
         text.append(headline_table(report))
+        if "dropped_rule" in report:
+            text.append(dropped_table(report))
         report["wrong_at_shares"] = wrong_at_shares(methods)
         text += [shares_table(report), conditions_table(report)]
         for part in sorted(report["by_set"]):
@@ -1092,6 +1147,11 @@ def report_all(calib: list[Doc], test: list[Doc], config: dict, results: Path, p
     if calib:
         out["ablations"] = ablations(calib, test, config)
         text.append(ablation_table(out["ablations"]))
+    if data:
+        data["tests"] = sorted(tests, key=lambda t: t["id"] != "practice")
+        data = _rounded(data)
+        write_page_data(data, results, site)
+    out["tests"] = tests
     dump(results / "results.json", out)
     dump(results / "curves.json", curves)
     (results / "table.md").write_text("\n".join(text) + "\n", encoding="utf-8")
@@ -1099,6 +1159,13 @@ def report_all(calib: list[Doc], test: list[Doc], config: dict, results: Path, p
         for p in sorted(predictions, key=lambda p: p["id"]):
             fh.write(json.dumps(_rounded(p), ensure_ascii=False, sort_keys=True) + "\n")
     print("\n".join(text))
+    return data
+
+
+def write_page_data(data: dict, results: Path, site: Path | None) -> None:
+    for folder in (results, site):
+        if folder is not None:
+            explorer.write(folder / "explorer.json", data)
 
 
 def _thin(curve, points: int = 200):
@@ -1180,12 +1247,14 @@ def main(argv=None) -> int:
     ap.add_argument("--sample", type=Path, help="documents and reads to use (default <data>/sample.json)")
     ap.add_argument("--runs", type=Path, default=ROOT / "runs")
     ap.add_argument("--results", type=Path, default=ROOT / "results")
-    ap.add_argument("--config", type=Path, default=FROZEN, help="frozen method file")
+    ap.add_argument("--config", type=Path, help="method file (default src/parchi/shipped.json, for --freeze frozen.json)")
     ap.add_argument("--live-out", type=Path)
     ap.add_argument("--site", type=Path, help="where the results page reads its data (default docs/data)")
     args = ap.parse_args(argv)
     if args.site is None and args.results == ROOT / "results":
         args.site = ROOT / "docs" / "data"
+    if args.config is None:
+        args.config = FROZEN if args.freeze or not SHIPPED.is_file() else SHIPPED
 
     if args.live:
         return live(args, args.runs, args.data)
@@ -1323,9 +1392,20 @@ def main(argv=None) -> int:
     if test:
         args.results.mkdir(parents=True, exist_ok=True)
         note_test_scoring(args.results, config)
-        dump(args.results / "frozen.json", config)
+        dump(args.results / ("method.json" if config.get("based_on") else "frozen.json"), config)
     print_model(config)
-    report_all(calib, test, config, args.results, problems, pages.meta, args.site)
+    second = args.data == ROOT / "data-second"
+    data = report_all(calib, test, config, args.results, problems, pages.meta, args.site,
+                      ("second", "Test 2") if second else ("first", "Test 1"))
+    if test and args.data == ROOT / "data" and args.runs == ROOT / "runs" and \
+            (ROOT / "runs-second" / "scored_pages.json").is_file():
+        print("\n" + "=" * 100 + "\n")
+        again = args.results / "second-test"
+        main(["--split", "test", "--data", str(ROOT / "data-second"), "--runs", str(ROOT / "runs-second"),
+              "--results", str(again), "--config", str(args.config)])
+        if data.get("tests"):
+            data["tests"] += json.loads((again / "results.json").read_text(encoding="utf-8"))["tests"]
+            write_page_data(data, args.results, args.site)
     return 0
 
 

@@ -1,16 +1,12 @@
 {
- "_about": "Text no program can write. decision: token, entropy or logistic, as frozen. rules: list of gstin, commas, sums, same as frozen; [] = none. repeat_veto: true if repeated asks joined the method, else false. fail_1, fail_2: one sentence each about wrong answers Parchi accepted on the test papers, written after looking at them.",
- "decision": null,
- "rules": null,
- "fail_1": null,
- "fail_2": null,
- "repeat_veto": null,
- "receipts": {
-  "answers": 286,
-  "wrong": 29,
-  "accepted_share": 0.8,
-  "own": 12,
-  "label": 15.8,
-  "source": "pilot/variants.txt row 21, receipts_look.py (calibration)"
+ "_about": "Text and values no program can write. T2 is test 2: leave a value null and the build takes it from results/second-test/results.json; a value here goes before the file. T2.sentence: one plain sentence. T2.B0 no checks, B1 allowed to say 'not there', ours Parchi (the rule we ship), B3 ask three times and vote, B4 confidence and repeated asks, label the dropped label question; write each as '25 of 1,439 (1.7%)', or 'not run'. The --final build stops while any of them is empty.",
+ "T2": {
+  "sentence": null,
+  "B0": null,
+  "B1": null,
+  "ours": null,
+  "B3": null,
+  "B4": null,
+  "label": null
  }
 }

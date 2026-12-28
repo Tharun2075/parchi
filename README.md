@@ -1,58 +1,69 @@
 # Parchi
 
-Patram reads the paper. Parchi says which answers are safe to use and which a person must see.
+**The clerk checks only the doubtful values.** Patram 1.5 7B reads the paper. Parchi says which answers can be entered,
+and which a person should look at first.
 
-Patram 1.5 7B answers a question about a page, but it does not say when it is wrong. Parchi looks at
-how certain Patram was of each answer. On business papers it also hands the answer back and asks which
-label is printed for it: if Patram names the label of another field, a person looks. Every value gets
-one of three marks:
+![Parchi](docs/assets/preview.png)
 
-- **accept**: use it;
-- **review**: a person looks at it, with the reasons;
-- **abstain**: the page does not seem to hold it.
+<!-- RESULTS:START -->
+## Result
 
-No other model takes part.
+The test is not scored yet. The build fills this part from `results/results.json`.
+<!-- RESULTS:END -->
 
-## Check our numbers without a GPU
+## Check our numbers, without a graphics card
 
 ```
+git clone https://github.com/Tharun2075/parchi && cd parchi
 pip install -e .
-python evaluate.py --replay
+python evaluate.py
 ```
 
-This scores the recorded model replies in `runs/cache.jsonl` and writes the published tables to
-`results/`. It takes no network and no GPU. A second run writes the same bytes. If a recorded reply
-is missing, the script stops and says which one.
+It scores the practice pages and both tests from the recorded replies. No network is needed.
+A second run writes the same bytes. If a recorded reply is missing, the script stops and says which one.
+What happened, in order, is in `results/NOTES.md`. The plan for test 2 is in `results/second-test/PLAN.md`.
 
-`evaluate.py` is the only source of numbers. The method was chosen on the calibration pages and
-frozen in `src/parchi/frozen.json` before the test pages were scored; what happened, in order, is in
-`results/NOTES.md`.
+## How it works
 
-## Read your own page
+Patram answers a question about a page, or says the value is not there. Parchi then looks at how sure Patram was of the least
+sure piece of its answer, and compares that with one limit. The limit was set on practice papers and frozen before the tests.
 
-With a vLLM server that holds the model:
+- **Accepted:** every piece was sure enough. The value can be entered.
+- **A person checks:** at least one piece was below the limit. A person looks first, and sees why.
+- **Not on the page:** Patram says the value is not on the page or cannot be read.
+
+The signal is Patram's own. Ours is the measured limit, the three outcomes, the test and the script that reruns it.
+Patram can be sure and wrong: such a value is accepted.
+
+## Run it yourself
+
+Start the model with vLLM 0.30.0. The template file is inside the downloaded model folder:
 
 ```
-parchi --help
+vllm serve bharatgenai/Patram1.5-7B --served-model-name patram --port 8000 --dtype bfloat16 \
+  --max-model-len 16384 --limit-mm-per-prompt '{"image": 5, "video": 0}' \
+  --chat-template <model folder>/vllm_patch/chat_template_trained.jinja --trust-remote-code
+```
+
+Then, in a second window:
+
+```
 parchi bill bill.jpg --server http://127.0.0.1:8000
 parchi ask receipt.jpg "What is the total?" --server http://127.0.0.1:8000
 parchi serve --server http://127.0.0.1:8000        # upload page on http://localhost:7860
 ```
 
+Parchi asks the server for the model name `patram`; set `PATRAM_SERVED_NAME` if yours differs.
 Without vLLM, use `pip install -e ".[hf]"` and `--backend hf`.
-If the model server will not take a picture, that value goes to review with the reason
-"Patram could not read this view", and the rest of the page is still read.
 
 ## When an answer counts as right
 
-One rule for Parchi and for every baseline, in `src/parchi/scoring.py`:
+One rule for Parchi and for every other method, in `src/parchi/scoring.py`:
 
 - amounts, dates and numbers are compared by value: `Rs. 1,200.00` is `1200`, `5 Jan 2026` is `05/01/2026`;
 - other text must be the same apart from capitals, punctuation and spacing;
 - a name followed by its printed address counts as the name;
 - a value given for something the page does not show is wrong.
-
-The rule was set on calibration pages and is not loosened after the test is opened.
 
 ## Folders
 
@@ -60,9 +71,9 @@ The rule was set on calibration pages and is not loosened after the test is open
 |---|---|
 | `src/parchi` | the package |
 | `evaluate.py` | every number in the write-up |
-| `runs` | the recorded model replies |
-| `data` | the pages, their answers, and which of them are used (`sample.json`) |
-| `results` | tables and notes |
+| `runs`, `runs-second` | the recorded model replies of test 1 and test 2 |
+| `data`, `data-second` | the pages, their answers, and which of them are used (`sample.json`) |
+| `results`, `results/second-test` | tables and notes |
 | `tests` | `python -m pytest` |
 
-Code: Apache-2.0. Each data set keeps its own licence, noted in its folder.
+By Dr. Tharun Reddy Kandukuri. Code: Apache-2.0. Each data set keeps its own licence, noted in its folder.
