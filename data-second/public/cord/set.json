@@ -1,0 +1,7 @@
+{
+ "name": "cord",
+ "about": "Photographed Indonesian shop receipts (CORD v2), amounts only.",
+ "source_url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2",
+ "licence": "CC BY 4.0",
+ "redistribute_images": false
+}

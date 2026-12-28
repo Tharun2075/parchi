@@ -1,0 +1,7 @@
+{
+ "name": "realdoc",
+ "about": "Finance, insurance and other business pages (RealDoc-Bench): single-page documents, questions with one answer. Test only; the threshold is carried over from our calibration.",
+ "source_url": "https://huggingface.co/datasets/Extend-AI/RealDoc-Bench",
+ "licence": "QA and gold CC BY 4.0; source documents under their own terms",
+ "redistribute_images": false
+}

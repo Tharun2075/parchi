@@ -1295,8 +1295,9 @@ def main(argv=None) -> int:
         explorer.write(args.preview, _rounded(data))
         print(f"{args.preview}: counts of {len(docs)} calibration pages, {len(data['docs'])} practice pages")
         return 0
-    calib = part("calib")
-    if not calib:
+    only_test = args.config.is_file() and not args.freeze and not any(r["split"] == "calib" for r in rows)
+    calib = [] if only_test else part("calib")       # a second test has no practice pages of its own
+    if not calib and not only_test:
         raise SystemExit("no calibration rows")
     if args.freeze:
         config = freeze(calib)

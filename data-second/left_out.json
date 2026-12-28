@@ -1,0 +1,90 @@
+[
+ {
+  "doc": "sroie-test-X51006414433",
+  "why": "looks like sroie-test-X51005433543 (also in this set), 6 of 256 bits differ"
+ },
+ {
+  "doc": "sroie-test-X51006414592",
+  "why": "looks like sroie-test-X51007231274 (used before), 5 of 256 bits differ"
+ },
+ {
+  "doc": "sroie-test-X51006414702",
+  "why": "looks like sroie-calib-X51006414636 (used before), 8 of 256 bits differ"
+ },
+ {
+  "doc": "sroie-test-X51006913032",
+  "why": "looks like sroie-test-X51007846268 (used before), 6 of 256 bits differ"
+ },
+ {
+  "doc": "sroie-test-X51006913060",
+  "why": "looks like sroie-test-X51007846266 (used before), 4 of 256 bits differ"
+ },
+ {
+  "doc": "sroie-test-X51006913067",
+  "why": "looks like sroie-test-X51006414593 (used before), 7 of 256 bits differ"
+ },
+ {
+  "doc": "sroie-test-X51007231331",
+  "why": "looks like sroie-test-X51007846371 (used before), 10 of 256 bits differ"
+ },
+ {
+  "doc": "sroie-test-X51007846288",
+  "why": "looks like sroie-test-X51006414632 (used before), 5 of 256 bits differ"
+ },
+ {
+  "doc": "sroie-test-X51007846392",
+  "why": "looks like sroie-test-X51007846371 (used before), 4 of 256 bits differ"
+ },
+ {
+  "doc": "sroie-test-X51009447842",
+  "why": "looks like sroie-test-X51005447842 (also in this set), 0 of 256 bits differ"
+ },
+ {
+  "doc": "realdoc-finance_82",
+  "why": "looks like realdoc-finance_86 (used before), 2 of 256 bits differ"
+ },
+ {
+  "doc": "realdoc-finance_83",
+  "why": "looks like realdoc-finance_84 (used before), 5 of 256 bits differ"
+ },
+ {
+  "doc": "realdoc-finance_89",
+  "why": "looks like realdoc-finance_81 (used before), 1 of 256 bits differ"
+ },
+ {
+  "doc": "realdoc-finance_90",
+  "why": "looks like realdoc-finance_86 (used before), 0 of 256 bits differ"
+ },
+ {
+  "doc": "realdoc-finance_91",
+  "why": "looks like realdoc-finance_81 (used before), 3 of 256 bits differ"
+ },
+ {
+  "doc": "realdoc-medical_healthcare_9",
+  "why": "looks like realdoc-medical_healthcare_5 (used before), 5 of 256 bits differ"
+ },
+ {
+  "doc": "realdoc-mortgage_33",
+  "why": "looks like realdoc-mortgage_32 (used before), 1 of 256 bits differ"
+ },
+ {
+  "doc": "realdoc-mortgage_44",
+  "why": "looks like realdoc-mortgage_40 (used before), 2 of 256 bits differ"
+ },
+ {
+  "doc": "realdoc-supply_chain_17",
+  "why": "looks like realdoc-supply_chain_16 (used before), 1 of 256 bits differ"
+ },
+ {
+  "doc": "realdoc-supply_chain_2",
+  "why": "looks like realdoc-supply_chain_3 (used before), 9 of 256 bits differ"
+ },
+ {
+  "doc": "realdoc-supply_chain_22",
+  "why": "looks like realdoc-supply_chain_24 (used before), 0 of 256 bits differ"
+ },
+ {
+  "doc": "realdoc-supply_chain_4",
+  "why": "looks like realdoc-supply_chain_1 (used before), 7 of 256 bits differ"
+ }
+]
