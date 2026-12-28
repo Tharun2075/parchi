@@ -42,3 +42,8 @@ computed by then; the test pages were still being recorded, and the recording pr
 - A rule chosen after a test is not confirmed by that test. So there is one more test, on pages Patram had not been shown. Its plan and pages were committed at 12:37:40Z (`results/second-test/PLAN.md`), its first reply was asked for at 12:37:46Z.
 - For that recording `evaluate.py` learnt to score a folder without practice pages. That changes no decision.
 - `python evaluate.py --config src/parchi/frozen.json` still scores the dropped rule. `results/CHANGES.md` is written by the script itself when the method differs from the one that saw a test first.
+
+## Four CORD answers of test 1 that copy the receipt and count as wrong
+Some Indonesian receipts print a dot as the thousands mark. The CORD answer file writes a comma. Our scoring reads a dot as a decimal point, so `88.000` is 88 and not 88,000. Found after test 1 by the independent script; the scoring stays as it is, for every method and for test 2.
+- Accepted by Parchi and counted as wrong: `cord-test-045-q01` 88.000, `cord-test-062-q03` 2.000, `cord-test-083-q03` 2.091, `cord-test-092-q03` 10.000. All four are printed that way on the receipt.
+- They are 4 of the 25 wrong answers. The same thing affects 11 answers with no checks, 10 when Patram may say "not there", and 4 in every other method.
