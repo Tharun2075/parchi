@@ -1,6 +1,7 @@
 {
  "repo": "https://github.com/Tharun2075/parchi",
- "writeup": null,
+ "writeup": "https://tharun2075.github.io/parchi/writeup/parchi-writeup.pdf",
+ "slides": "https://tharun2075.github.io/parchi/parchi-slides.pdf",
  "video": null,
  "notebook": "https://colab.research.google.com/github/Tharun2075/parchi/blob/main/notebooks/try_your_own.ipynb"
 }

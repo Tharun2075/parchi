@@ -51,7 +51,7 @@ The limit holds for the practice papers together. On shop receipts alone it does
 That is why there is a test 2, on fresh pages, with rule and limit untouched. There, too, the dropped rule let more through at its own limit
 (50 of 1,444 (3.5%)); with only as many accepted as Parchi, it let fewer through (13 against 18).
 
-[Page](https://tharun2075.github.io/parchi/) · [Two-page write-up](docs/writeup/parchi-writeup.pdf) · [Notebook](https://colab.research.google.com/github/Tharun2075/parchi/blob/main/notebooks/try_your_own.ipynb)
+[Page](https://tharun2075.github.io/parchi/) · [Two-page write-up](https://tharun2075.github.io/parchi/writeup/parchi-writeup.pdf) · [Slides](https://tharun2075.github.io/parchi/parchi-slides.pdf) · [Notebook](https://colab.research.google.com/github/Tharun2075/parchi/blob/main/notebooks/try_your_own.ipynb)
 <!-- RESULTS:END -->
 
 ## Check our numbers, without a graphics card

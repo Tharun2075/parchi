@@ -314,7 +314,7 @@ tfoot td{text-align:left;padding-left:0;border-bottom:0}
 pre{margin:0;padding:.8rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 .9375rem/1.55 var(--mono)}
 .links-h{margin-top:2rem}
 .links{margin:.5rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 2rem}
-.links a,.ways a{display:inline-block;padding-block:.3rem;font-weight:700}
+.links a,.ways a,.film a{display:inline-block;padding-block:.3rem;font-weight:700}
 footer{border-top:1px solid var(--line);padding-block:1.5rem 2.5rem;color:var(--muted);font-size:.9375rem;display:grid;gap:.4rem}
 
 dialog{width:min(64rem,calc(100vw - 1rem));max-width:none;height:calc(100dvh - 1rem);max-height:none;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}

@@ -372,7 +372,7 @@ The limit holds for the practice papers together. On shop receipts alone it does
 That is why there is a test 2, on fresh pages, with rule and limit untouched. There, too, the dropped rule let more through at its own limit
 ({{{{T2_label}}}}); with only as many accepted as Parchi, it let fewer through ({{{{at_label}}}} against {{{{at_ours}}}}).
 
-[Page]({PAGE}) · {"" if self.raw("links", "video") in (NOTHING, None) else "[Film](" + self.raw("links", "video") + ") · "}[Two-page write-up]({link('writeup', 'docs/writeup/parchi-writeup.pdf')}) · [Notebook]({link('notebook', 'notebooks/try_your_own.ipynb')})""")
+[Page]({PAGE}) · {"" if self.raw("links", "video") in (NOTHING, None) else "[Film](" + self.raw("links", "video") + ") · "}[Two-page write-up]({link('writeup', 'docs/writeup/parchi-writeup.pdf')}) · {"" if self.raw("links", "slides") in (NOTHING, None) else "[Slides](" + self.raw("links", "slides") + ") · "}[Notebook]({link('notebook', 'notebooks/try_your_own.ipynb')})""")
 
     # ---- accepted against wrong, both tests, public pages apart: README, page and write-up share this drawing
     def panel(self, public, W, H, px, L, col):
