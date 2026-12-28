@@ -62,7 +62,7 @@ That is why there is a test 2, on fresh pages, with rule and limit untouched. Th
 At the same number accepted the second model lets 20 fewer wrong values through (24% fewer; 95% range 8 to 33 values). Before the second model saw a test page we had set the bar: 30% fewer wrong at the same number, or 5 points more accepted with no larger share wrong in either test. It meets neither, and test 1 alone shows no clear gain. So Parchi stays as it is, with Patram alone.
 The rule, every reply and the counts are in `results/second-model` and `runs-checker`; `python bench/recount_second.py` counts them again in a second.
 
-[Page](https://tharun2075.github.io/parchi/) · [Two-page write-up](https://tharun2075.github.io/parchi/writeup/parchi-writeup.pdf) · [Slides](https://tharun2075.github.io/parchi/parchi-slides.pdf) · [Notebook](https://colab.research.google.com/github/Tharun2075/parchi/blob/main/notebooks/try_your_own.ipynb)
+[Page](https://tharun2075.github.io/parchi/) · [Film](https://youtu.be/s7Lwho6QK0k) · [Two-page write-up](https://tharun2075.github.io/parchi/writeup/parchi-writeup.pdf) · [Slides](https://tharun2075.github.io/parchi/parchi-slides.pdf) · [Notebook](https://colab.research.google.com/github/Tharun2075/parchi/blob/main/notebooks/try_your_own.ipynb)
 <!-- RESULTS:END -->
 
 ## Check our numbers, without a graphics card
