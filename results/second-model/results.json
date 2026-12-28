@@ -1,0 +1,381 @@
+{
+ "rule": {
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "chosen_at": "2026-12-28T14:32Z",
+  "chosen_on": "practice pages only",
+  "shape": "C",
+  "limit_agreed": 0.303439,
+  "limit_alone": 0.013512,
+  "accepted": 1222,
+  "wrong": 16,
+  "held_out": {
+   "accepted": 1196,
+   "wrong": 16
+  }
+ },
+ "go": false,
+ "why": [
+  "5 points more accepted, wrong share no higher: no (+12.2 points; wrong share 1.60% -> 1.96%)",
+  "30% fewer wrong at the same number accepted: no (84 -> 64 at 3268)"
+ ],
+ "parts": {
+  "Test 1": {
+   "questions": 2485,
+   "papers": 491,
+   "answers": 2196,
+   "new": {
+    "accepted": 1716,
+    "wrong": 37
+   },
+   "today": {
+    "accepted": 1439,
+    "wrong": 25
+   },
+   "patram_same_n": {
+    "accepted": 1716,
+    "wrong": 41
+   },
+   "second_alone_same_n": {
+    "accepted": 1716,
+    "wrong": 67
+   },
+   "agreement_alone": {
+    "accepted": 1971,
+    "wrong": 80
+   },
+   "ci95": {
+    "new_share": [
+     0.6709112614405094,
+     0.7088762214983714
+    ],
+    "new_rate": [
+     0.014412416851441241,
+     0.02905287623474724
+    ],
+    "today_rate": [
+     0.010721944245889922,
+     0.024079320113314446
+    ],
+    "more_accepted": [
+     0.09775051124744376,
+     0.12514851485148515
+    ],
+    "rate_change": [
+     -0.00103135313531353,
+     0.01003732137344673
+    ],
+    "fewer_wrong_same_n": [
+     -5,
+     13
+    ]
+   }
+  },
+  "Test 2": {
+   "questions": 2227,
+   "papers": 410,
+   "answers": 1962,
+   "new": {
+    "accepted": 1552,
+    "wrong": 27
+   },
+   "today": {
+    "accepted": 1254,
+    "wrong": 18
+   },
+   "patram_same_n": {
+    "accepted": 1552,
+    "wrong": 43
+   },
+   "second_alone_same_n": {
+    "accepted": 1552,
+    "wrong": 43
+   },
+   "agreement_alone": {
+    "accepted": 1758,
+    "wrong": 68
+   },
+   "ci95": {
+    "new_share": [
+     0.6761598530087276,
+     0.7164246823956443
+    ],
+    "new_rate": [
+     0.011299435028248588,
+     0.02428115015974441
+    ],
+    "today_rate": [
+     0.007252215954875101,
+     0.022573363431151242
+    ],
+    "more_accepted": [
+     0.11952861952861953,
+     0.1484409310496267
+    ],
+    "rate_change": [
+     -0.004643060501655132,
+     0.010132381305600702
+    ],
+    "fewer_wrong_same_n": [
+     7,
+     26
+    ]
+   }
+  },
+  "Both tests": {
+   "questions": 4712,
+   "papers": 901,
+   "answers": 4158,
+   "new": {
+    "accepted": 3268,
+    "wrong": 64
+   },
+   "today": {
+    "accepted": 2693,
+    "wrong": 43
+   },
+   "patram_same_n": {
+    "accepted": 3268,
+    "wrong": 84
+   },
+   "second_alone_same_n": {
+    "accepted": 3268,
+    "wrong": 111
+   },
+   "agreement_alone": {
+    "accepted": 3729,
+    "wrong": 148
+   },
+   "ci95": {
+    "new_share": [
+     0.6795865633074936,
+     0.7067085953878407
+    ],
+    "new_rate": [
+     0.014975550122249388,
+     0.024574669187145556
+    ],
+    "today_rate": [
+     0.0110803324099723,
+     0.02117202268431002
+    ],
+    "more_accepted": [
+     0.11203319502074689,
+     0.13216048058356575
+    ],
+    "rate_change": [
+     -0.0009933976271968674,
+     0.008094860565790798
+    ],
+    "fewer_wrong_same_n": [
+     8,
+     33
+    ]
+   }
+  },
+  "Both tests, public pages": {
+   "questions": 1784,
+   "papers": 577,
+   "answers": 1766,
+   "new": {
+    "accepted": 1334,
+    "wrong": 40
+   },
+   "today": {
+    "accepted": 1100,
+    "wrong": 36
+   },
+   "patram_same_n": {
+    "accepted": 1334,
+    "wrong": 54
+   },
+   "second_alone_same_n": {
+    "accepted": 1334,
+    "wrong": 68
+   },
+   "agreement_alone": {
+    "accepted": 1561,
+    "wrong": 82
+   },
+   "ci95": {
+    "new_share": [
+     0.7279411764705882,
+     0.7680180180180181
+    ],
+    "new_rate": [
+     0.02076923076923077,
+     0.040519877675840976
+    ],
+    "today_rate": [
+     0.021739130434782608,
+     0.044424297370806894
+    ],
+    "more_accepted": [
+     0.11457742484401588,
+     0.14915254237288136
+    ],
+    "rate_change": [
+     -0.011296982125469979,
+     0.005400457006105426
+    ],
+    "fewer_wrong_same_n": [
+     5,
+     24
+    ]
+   }
+  },
+  "Both tests, our own papers": {
+   "questions": 2928,
+   "papers": 324,
+   "answers": 2392,
+   "new": {
+    "accepted": 1934,
+    "wrong": 24
+   },
+   "today": {
+    "accepted": 1593,
+    "wrong": 7
+   },
+   "patram_same_n": {
+    "accepted": 1934,
+    "wrong": 29
+   },
+   "second_alone_same_n": {
+    "accepted": 1934,
+    "wrong": 43
+   },
+   "agreement_alone": {
+    "accepted": 2168,
+    "wrong": 66
+   },
+   "ci95": {
+    "new_share": [
+     0.6420299727520435,
+     0.677815699658703
+    ],
+    "new_rate": [
+     0.007763975155279503,
+     0.017930327868852458
+    ],
+    "today_rate": [
+     0.001277139208173691,
+     0.008044554455445545
+    ],
+    "more_accepted": [
+     0.10398078242964996,
+     0.1286490156143924
+    ],
+    "rate_change": [
+     0.003160040774719673,
+     0.012950604879122809
+    ],
+    "fewer_wrong_same_n": [
+     -3,
+     14
+    ]
+   }
+  },
+  "Test 1, public pages": {
+   "questions": 1015,
+   "papers": 329,
+   "answers": 1000,
+   "new": {
+    "accepted": 753,
+    "wrong": 24
+   },
+   "today": {
+    "accepted": 638,
+    "wrong": 21
+   },
+   "patram_same_n": {
+    "accepted": 753,
+    "wrong": 29
+   },
+   "second_alone_same_n": {
+    "accepted": 753,
+    "wrong": 40
+   },
+   "agreement_alone": {
+    "accepted": 887,
+    "wrong": 48
+   },
+   "ci95": {
+    "new_share": [
+     0.7125353440150801,
+     0.7682119205298014
+    ],
+    "new_rate": [
+     0.01968503937007874,
+     0.04702627939142462
+    ],
+    "today_rate": [
+     0.020569620253164556,
+     0.047021943573667714
+    ],
+    "more_accepted": [
+     0.0922279792746114,
+     0.1345565749235474
+    ],
+    "rate_change": [
+     -0.009577041376219106,
+     0.008275862068965516
+    ],
+    "fewer_wrong_same_n": [
+     -2,
+     12
+    ]
+   }
+  },
+  "Test 2, public pages": {
+   "questions": 769,
+   "papers": 248,
+   "answers": 766,
+   "new": {
+    "accepted": 581,
+    "wrong": 16
+   },
+   "today": {
+    "accepted": 462,
+    "wrong": 15
+   },
+   "patram_same_n": {
+    "accepted": 581,
+    "wrong": 26
+   },
+   "second_alone_same_n": {
+    "accepted": 581,
+    "wrong": 27
+   },
+   "agreement_alone": {
+    "accepted": 674,
+    "wrong": 34
+   },
+   "ci95": {
+    "new_share": [
+     0.7259740259740259,
+     0.7847309136420526
+    ],
+    "new_rate": [
+     0.015151515151515152,
+     0.041736227045075125
+    ],
+    "today_rate": [
+     0.015184381778741865,
+     0.052742616033755275
+    ],
+    "more_accepted": [
+     0.1278772378516624,
+     0.18229854689564068
+    ],
+    "rate_change": [
+     -0.02170267090540439,
+     0.010638630745642853
+    ],
+    "fewer_wrong_same_n": [
+     3,
+     18
+    ]
+   }
+  }
+ }
+}

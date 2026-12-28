@@ -52,11 +52,14 @@ def main():
     rule = json.loads((ROOT / "src/parchi/checker.json").read_text())
     frozen = json.loads((ROOT / "src/parchi/frozen.json").read_text())["baselines"]["B2"]["threshold"]
     total = {}
-    for part, data, runs in (("Test 1", "data", "runs"), ("Test 2", "data-second", "runs-second")):
-        pages = set(json.loads((ROOT / runs / "scored_pages.json").read_text())["test"]["pages"])
+    for part, data, runs, split, record in (("Practice", "data", "runs", "calib", "calib"), ("Test 1", "data", "runs", "test", "test"),
+                                            ("Test 2", "data-second", "runs-second", "test", "second")):
+        if not (ROOT / "runs-checker" / f"{record}.jsonl").is_file():
+            continue
+        pages = set(json.loads((ROOT / runs / "scored_pages.json").read_text())[split]["pages"])
         sha = {k: v["sha"] for k, v in json.loads((ROOT / runs / "images.json").read_text()).items()}
         patram = replies(ROOT / runs / "cache.jsonl")
-        second = replies(ROOT / "runs-checker" / ("test.jsonl" if part == "Test 1" else "second.jsonl"))
+        second = replies(ROOT / "runs-checker" / f"{record}.jsonl")
         n = {"questions": 0, "today": [0, 0], "new": [0, 0]}
         for manifest in sorted((ROOT / data).rglob("manifest.jsonl")):
             seen: dict = {}
@@ -82,8 +85,11 @@ def main():
                     n[name][1] += taken and wrong
         total[part] = n
         print(part, n)
+    if total["Practice"]["new"] != [rule["accepted"], rule["wrong"]]:
+        print("practice pages: not the counts in checker.json")
+        return 1
     made = json.loads((ROOT / "results/second-model/results.json").read_text())["parts"]
-    same = all([made[p][m]["accepted"], made[p][m]["wrong"]] == total[p][m] for p in total for m in ("today", "new"))
+    same = all([made[p][m]["accepted"], made[p][m]["wrong"]] == total[p][m] for p in made if p in total for m in ("today", "new"))
     print("same as results/second-model/results.json:", same)
     return 0 if same else 1
 
