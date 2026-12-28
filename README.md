@@ -61,7 +61,8 @@ Without vLLM, use `pip install -e ".[hf]"` and `--backend hf`.
 One rule for Parchi and for every other method, in `src/parchi/scoring.py`:
 
 - amounts, dates and numbers are compared by value: `Rs. 1,200.00` is `1200`, `5 Jan 2026` is `05/01/2026`;
-- other text must be the same apart from capitals, punctuation and spacing;
+- other text must be the same apart from capitals, spacing and punctuation at its ends;
+- a dot is read as a decimal point. On four CORD receipts of test 1 Patram copied `88.000` as printed, the answer file says `88,000`, and we count it as wrong;
 - a name followed by its printed address counts as the name;
 - a value given for something the page does not show is wrong.
 

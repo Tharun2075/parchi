@@ -197,7 +197,8 @@ class Slots:
         return f"{m['wrong']:,} of {m['accepted']:,} ({pct(m['silent_error'])})" if m and m.get("accepted") else "not run"
 
     def case(self, name, what):
-        """One answer on one of our test papers whose picture is in the text: value, gold or sure (its least sure piece)."""
+        """One answer on one of our test papers whose picture is in the text: value, gold, sure (its least sure piece),
+        or label (Patram's recorded reply to the label question of the dropped rule)."""
         paper, answer = CASES[name]
         lines = (ROOT / "results/predictions.jsonl").read_text().splitlines() if (ROOT / "results/predictions.jsonl").is_file() else []
         p = next((json.loads(x) for x in lines if f'"{answer}"' in x), None)
@@ -205,7 +206,16 @@ class Slots:
         a = next((a for d in docs if d["id"] == paper for a in d["answers"] if a["plain"]["value"] == p["value"]), None)
         if not a:
             return self.need(f"case_{name}_{what}", f"results/predictions.jsonl and explorer.json: {answer}")
-        return {"value": p["value"], "gold": a["gold"][0], "sure": pct(1 - p["signals"]["doubt_min"]), "label": p["signals"]["label"]}[what]
+        return {"value": p["value"], "gold": a["gold"][0], "sure": pct(1 - p["signals"]["doubt_min"]), "label": self.label_reply(paper, p["value"])}[what]
+
+    def label_reply(self, paper, value):
+        sha = next((v["sha"] for k, v in json.loads((ROOT / "runs/images.json").read_text()).items() if Path(k).stem == paper), "-")
+        for line in (ROOT / "runs/cache.jsonl").open(encoding="utf-8"):
+            if sha in line and '"r8"' in line:
+                c = json.loads(line)
+                if c["kind"] == "r8" and c["image"].startswith(sha) and f'"{value}"' in c["prompt"]:
+                    return c["text"].strip()
+        return self.need("case_label", f"runs/cache.jsonl: label question for {value} on {paper}")
 
     # ---- sentences chosen by the numbers
     def say_aim(self):

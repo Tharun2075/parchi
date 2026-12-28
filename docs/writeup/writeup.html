@@ -12,7 +12,7 @@ p{margin:0 0 5px}ul{padding-left:15px;margin:0 0 6px}li{margin-bottom:3px}b{font
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px}
 .kpi{display:grid;grid-template-columns:1.35fr 1fr 1fr;margin-top:9px;border-bottom:1px solid var(--line);padding-bottom:9px}
 .kpi div{padding-left:14px;border-left:3px solid var(--highlight);margin-right:12px}.kpi b{display:block;font:800 23px/1.1 Bricolage,sans-serif;color:var(--accent)}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:2px 6px 2px 0;text-align:left;vertical-align:top}
+table{border-collapse:collapse;width:100%}.t{break-inside:avoid}td,th{border-bottom:1px solid var(--line);padding:2px 6px 2px 0;text-align:left;vertical-align:top}
 th{color:var(--muted);font-weight:700;line-height:1.2;vertical-align:bottom}.n td:nth-child(n+2),.n th:nth-child(n+2){text-align:right}.n tr.h2 th{text-align:right}.n th.mid{border-bottom:0;padding-bottom:0}.n td{white-space:nowrap}.n tr.all td,.n tr.B2 td{background:var(--tint);font-weight:700}.n td:first-child{padding-left:5px}
 figure{margin:2px 0 7px;border:1px solid var(--line);background:var(--surface);border-radius:5px;overflow:hidden}figure img{display:block;width:100%}figcaption{padding:6px 9px}
 .qa{display:grid;grid-template-columns:auto 1fr;gap:1px 10px}.qa span{color:var(--muted)}.bad{color:var(--error);font-weight:700}
@@ -63,7 +63,7 @@ a{color:var(--accent)}.foot{border-top:1px solid var(--line);padding-top:6px;mar
 <section class="page">
 <h2>3. Results</h2>
 <table class="n"><tr><th>Test 1, all papers. Each method at its own limit</th><th>Accepted</th><th class="nw">Wrong among accepted<br>(95% range)</th><th class="nw">Wrong at the same<br>{{same_acc}} accepted</th><th class="nw">Calls per<br>paper</th><th class="nw">Test 2: wrong<br>of accepted</th></tr>{{METHODS}}</table>
-<p style="margin-top:4px">{{aim}} At Parchi's own {{all_acc_n}} accepted, the vote lets {{vote_at}} wrong answers through and confidence with repeated asks {{repeat_at}}, for three times the calls. Parchi needs {{calls}} calls and {{seconds}} seconds per paper. The 95% ranges redraw whole papers.</p>
+<p style="margin-top:4px">{{aim}} At Parchi's own {{all_acc_n}} accepted, the vote lets {{vote_at}} wrong answers through and confidence with repeated asks {{repeat_at}}, against Parchi's {{all_wrong}}, for three times the calls. Parchi needs {{calls}} calls and {{seconds}} seconds per paper. The 95% ranges redraw whole papers.</p>
 <div class="cols" style="margin-top:8px"><div>
 <h3 style="margin-top:0">Test 1: share wrong. Low and right is best</h3>{{CHART}}
 </div><div>
@@ -77,16 +77,16 @@ a{color:var(--accent)}.foot{border-top:1px solid var(--line);padding-top:6px;mar
 <ul><li><b>Practice papers: better.</b> {{cal_same_label}} wrong against {{cal_same_parchi}} for Patram's confidence alone, at the same {{cal_same_acc}} accepted.</li>
 <li><b>Test 1: worse.</b> {{same_label}} wrong against {{same_parchi}}, at the same {{same_acc}} accepted, on page layouts it had not seen.</li>
 <li><b>Why.</b> {{held}}. The looser limit that came with it let misread digits through.</li></ul>
-<p>So we dropped it, after seeing test 1. A rule chosen after a test is not confirmed by that test. That is why there is a test 2.</p>
+<p>So we dropped it, after seeing test 1. A rule chosen after a test is not confirmed by that test. That is why there is a test&nbsp;2.</p>
 <p>Asking a model to check its own answer is not new: Weng et al. 2022 (arXiv 2212.09561) for text, N. Kumar 2026 (arXiv 2606.24420) for fields.</p>
-<h3>Order of events, 28 December, UTC</h3>
-<table class="t">{{EVENTS}}</table>
-<p>Rule and limit stayed as frozen at 11:56.</p>
 <h3>Where Parchi still lets errors through</h3>
 <ul><li><b>Sure and wrong</b> (test 1): an invoice number printed {{case_miss_gold}}, with the letter O, was read as {{case_miss_value}}. Patram was {{case_miss_sure}} sure. Accepted.</li>
 <li><b>Value of another field</b> (practice): no invoice number is printed. Patram gave the PO number, {{ex_missing_sure}} sure. Accepted.</li>
 <li><b>Weakest sets:</b> {{worst}}.</li>
 <li><b>Synthetic is not real.</b> Our papers show what breaks the reading, not how often.</li></ul>
+<h3>Order of events, 28 December, UTC</h3>
+<table class="t">{{EVENTS}}</table>
+<p>Rule and limit stayed as frozen at 11:56.</p>
 <h2>5. Next steps</h2>
 <ul><li><b>Real papers,</b> from an office that agrees.</li>
 <li><b>More practice papers</b> of other kinds, to set the limit on.</li></ul>
