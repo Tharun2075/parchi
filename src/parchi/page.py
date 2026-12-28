@@ -15,6 +15,7 @@ from PIL import Image, ImageOps, ImageStat
 
 MAX_PAGES = 20
 MAX_PIXELS = 60_000_000
+HEIC_BRANDS = (b"heic", b"heix", b"heim", b"heis", b"hevc", b"hevx", b"mif1", b"msf1")
 TOO_LARGE = "the image is too large to read safely (over 60 megapixels)"
 MAX_BYTES = 40_000_000
 PDF_LONG_SIDE = 2000
@@ -111,6 +112,8 @@ def _open_image(data: bytes) -> Image.Image:
     except Image.DecompressionBombError as exc:
         raise BadInput(TOO_LARGE) from exc
     except Exception as exc:  # any decoder failure on a hostile file
+        if data[4:8] == b"ftyp" and data[8:12] in HEIC_BRANDS:
+            raise BadInput("this is a HEIC photo, the usual format of an iPhone. Save it as JPEG and try again.") from exc
         raise BadInput("this file is not an image or PDF that can be read") from exc
 
 

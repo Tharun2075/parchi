@@ -1,0 +1,121 @@
+page,kind,question,truth,value,decision,right,seconds,page_wall_s,reason,how_scored
+p01,photo of bill,How much do I have to pay in total?,1187.00,"Rs. 1,187.00",review,yes,3.324,3.58,Patram was not sure of every character it wrote,rule
+p01,photo of bill,What table was this for?,12,12,accept,yes,2.916,3.58,Patram was sure of every character it wrote,rule
+p01,photo of bill,How many butter naans did they order?,4,4,accept,yes,2.91,3.58,Patram was sure of every character it wrote,rule
+p01,photo of bill,What is the wifi password?,(not on page),,abstain,yes,3.126,3.58,Patram says this is not on the page or cannot be read,rule
+p02,photo of bill,How much is still left to pay?,1989,"1,989",accept,yes,1.722,1.92,Patram was sure of every character it wrote,rule
+p02,photo of bill,What did the PVC pipe cost?,925,925,accept,yes,1.586,1.92,Patram was sure of every character it wrote,rule
+p02,photo of bill,What's the cash memo number?,2284,2284,accept,yes,1.647,1.92,Patram was sure of every character it wrote,rule
+p02,photo of bill,What is the shop's phone number?,(not on page),,abstain,yes,1.712,1.92,Patram says this is not on the page or cannot be read,rule
+p03,photo of bill,What is the final amount?,1329.55,"Rs. 1,329.55",review,yes,1.925,2.11,Patram was not sure of every character it wrote,rule
+p03,photo of bill,What discount did the gel pens get?,5%,5%,accept,yes,1.583,2.11,Patram was sure of every character it wrote,rule
+p03,photo of bill,How did they pay?,UPI,UPI,accept,yes,1.513,2.11,Patram was sure of every character it wrote,rule
+p03,photo of bill,Who is the author of the book?,(not on page),,abstain,yes,1.707,2.11,Patram says this is not on the page or cannot be read,rule
+p04,long till receipt,What was the total?,5966.50,5966.50,accept,yes,1.356,1.48,Patram was sure of every character it wrote,rule
+p04,long till receipt,How much was the Garbage bags?,169.50,169.50,accept,yes,1.287,1.48,Patram was sure of every character it wrote,rule
+p04,long till receipt,How much change was given back?,33.50,33.50,accept,yes,1.285,1.48,Patram was sure of every character it wrote,rule
+p04,long till receipt,What is the customer's name?,(not on page),,abstain,yes,1.284,1.48,Patram says this is not on the page or cannot be read,rule
+p05,long till receipt,total amount?,10840.00,10840.00,accept,yes,1.498,1.69,Patram was sure of every character it wrote,rule
+p05,long till receipt,price of Salt 1kg,192.50,192.50,accept,yes,1.497,1.69,Patram was sure of every character it wrote,rule
+p05,long till receipt,How many items were bought?,33,33,accept,yes,1.36,1.69,Patram was sure of every character it wrote,rule
+p05,long till receipt,Which card was used to pay?,(not on page),Till 7,review,no,1.559,1.69,Patram was not sure of every character it wrote,rule
+p06,long till receipt,How much cash did the customer hand over?,5500.00,5500.00,accept,yes,1.194,1.32,Patram was sure of every character it wrote,rule
+p06,long till receipt,How much did Matchbox pack cost?,223.50,223.50,accept,yes,1.058,1.32,Patram was sure of every character it wrote,rule
+p06,long till receipt,Who was the cashier?,Lata,Lata,accept,yes,0.994,1.32,Patram was sure of every character it wrote,rule
+p06,long till receipt,How much GST was charged?,(not on page),,abstain,yes,1.123,1.32,Patram says this is not on the page or cannot be read,rule
+p07,electricity bill,How many units did they use this month?,466,466,accept,yes,1.391,1.8,Patram was sure of every character it wrote,rule
+p07,electricity bill,When is the last date to pay?,18-11-2026,18-11-2026,accept,yes,1.658,1.8,Patram was sure of every character it wrote,rule
+p07,electricity bill,How much old arrears is included?,612.40,612.40,accept,yes,1.52,1.8,Patram was sure of every character it wrote,rule
+p07,electricity bill,What is the solar export credit?,(not on page),,abstain,yes,1.521,1.8,Patram says this is not on the page or cannot be read,rule
+p08,electricity bill,What do I owe?,1382.70,"1,382.70",accept,yes,1.354,1.49,Patram was sure of every character it wrote,rule
+p08,electricity bill,What's the rate for the 201-300 slab?,7.10,7.10,accept,yes,1.229,1.49,Patram was sure of every character it wrote,rule
+p08,electricity bill,When will they cut the power if I don't pay?,05 Dec 2026,05 Dec 2026,review,yes,1.292,1.49,Patram was not sure of every character it wrote,rule
+p08,electricity bill,What was last year's consumption?,(not on page),,abstain,yes,1.292,1.49,Patram says this is not on the page or cannot be read,rule
+p09,bank statement,What's the closing balance?,92458.50,"92,458.50",accept,yes,1.385,1.52,Patram was sure of every character it wrote,rule
+p09,bank statement,How much rent was paid?,22000.00,"22,000.00",accept,yes,1.32,1.52,Patram was sure of every character it wrote,rule
+p09,bank statement,How much came in from Aura Retail?,36750.00,"36,750.00",accept,yes,1.319,1.52,Patram was sure of every character it wrote,rule
+p09,bank statement,What interest rate does this account earn?,(not on page),,abstain,yes,1.32,1.52,Patram says this is not on the page or cannot be read,rule
+p10,bank statement,How much salary was credited?,48300.00,"48,300.00 Cr",accept,yes,1.51,1.64,Patram was sure of every character it wrote,rule
+p10,bank statement,Which EMI instalment number is this?,07/24,07/24,accept,yes,1.381,1.64,"Patram was a little unsure, but within the limit set on the practice pages",rule
+p10,bank statement,How much was refunded?,799.00,799.00 Cr,accept,yes,1.456,1.64,"Patram was a little unsure, but within the limit set on the practice pages",rule
+p10,bank statement,What is the credit card limit?,(not on page),,abstain,yes,1.456,1.64,Patram says this is not on the page or cannot be read,rule
+p11,letter,What will the maintenance be after the increase?,2150,"Rs. 2,150",accept,yes,1.686,1.83,Patram was sure of every character it wrote,rule
+p11,letter,What day are they cleaning the tank?,24 October,"Saturday, 24 October",review,yes,1.619,1.83,Patram was not sure of every character it wrote,rule
+p11,letter,Who signed this letter?,Anand Pillai,Anand Pillai,accept,yes,1.554,1.83,Patram was sure of every character it wrote,rule
+p11,letter,What is the name of the plumber?,(not on page),,abstain,yes,1.489,1.83,Patram says this is not on the page or cannot be read,rule
+p12,letter,How long is the notice period after probation?,60 days,60 days,accept,yes,1.457,2.0,Patram was sure of every character it wrote,rule
+p12,letter,What's the yearly salary?,648000,"Rs. 6,48,000",accept,yes,1.859,2.0,"Patram was a little unsure, but within the limit set on the practice pages",rule
+p12,letter,By when does she have to say yes?,14 November 2026,14 November 2026,accept,yes,1.653,2.0,Patram was sure of every character it wrote,rule
+p12,letter,How many days of paid leave does she get?,(not on page),,abstain,yes,1.522,2.0,Patram says this is not on the page or cannot be read,rule
+p13,form with boxes,Which membership type is ticked?,Family,Family,accept,yes,1.049,1.51,Patram was sure of every character it wrote,rule
+p13,form with boxes,What is the applicant's name?,SUNIL BHASKAR,SUNIL BHASKAR,review,yes,1.373,1.51,Patram was not sure of every character it wrote,rule
+p13,form with boxes,What pin code did they fill in?,583201,583201,accept,yes,1.112,1.51,Patram was sure of every character it wrote,rule
+p13,form with boxes,What is the applicant's occupation?,(not on page),,abstain,yes,1.237,1.51,Patram says this is not on the page or cannot be read,rule
+p14,form with boxes,How many km has the vehicle run?,36518,036518,accept,yes,1.279,1.61,"Patram was a little unsure, but within the limit set on the practice pages",rule
+p14,form with boxes,Do they want pick-up?,No,No,accept,yes,1.211,1.61,Patram was sure of every character it wrote,rule
+p14,form with boxes,How much is the estimate?,2875,2875,accept,yes,1.278,1.61,Patram was sure of every character it wrote,rule
+p14,form with boxes,What time will it be delivered?,(not on page),,abstain,yes,1.487,1.61,Patram says this is not on the page or cannot be read,rule
+p15,form with boxes,Which hall did they book?,Jasmine,Jasmine,accept,yes,1.304,1.69,Patram was sure of every character it wrote,rule
+p15,form with boxes,how many guests,240,240,accept,yes,1.303,1.69,Patram was sure of every character it wrote,rule
+p15,form with boxes,What's the event date?,19/01/2027,19 01 2027,review,yes,1.561,1.69,Patram was not sure of every character it wrote,rule
+p15,form with boxes,Who approved the booking?,(not on page),,abstain,yes,1.492,1.69,Patram says this is not on the page or cannot be read,rule
+p16,two-column report,How many villages is the programme in now?,38,38,accept,yes,1.075,1.56,Patram was sure of every character it wrote,rule
+p16,two-column report,What price per kilo did the farmers get?,38.50,Rs. 38.50,review,yes,1.401,1.56,Patram was not sure of every character it wrote,rule
+p16,two-column report,What was the storage loss?,3.4 per cent,3.4 per cent,accept,yes,1.4,1.56,"Patram was a little unsure, but within the limit set on the practice pages",rule
+p16,two-column report,How much rain fell this year?,(not on page),,abstain,yes,1.334,1.56,Patram says this is not on the page or cannot be read,rule
+p17,two-column report,How many passengers travelled on the busiest day?,2911,"2,911",accept,yes,1.469,1.6,Patram was sure of every character it wrote,rule
+p17,two-column report,How long does it take to charge the ferry?,74 minutes,74 minutes,accept,yes,1.399,1.6,Patram was sure of every character it wrote,rule
+p17,two-column report,What does a ticket cost today?,20,Rs. 20,accept,yes,1.468,1.6,Patram was sure of every character it wrote,rule
+p17,two-column report,Who is the captain of the ferry?,(not on page),,abstain,yes,1.467,1.6,Patram says this is not on the page or cannot be read,rule
+p18,table only,What is the April number for Glass Lane?,651,651,accept,yes,0.997,1.38,Patram was sure of every character it wrote,rule
+p18,table only,Dock Gate in June?,661,661,accept,yes,1.059,1.38,Patram was sure of every character it wrote,rule
+p18,table only,What was Kite Field's figure in February?,197,197,accept,yes,0.995,1.38,Patram was sure of every character it wrote,rule
+p18,table only,What is the July figure for Hill Top?,(not on page),,abstain,yes,1.262,1.38,Patram says this is not on the page or cannot be read,rule
+p19,table only,How many bearing 6205 are in stock?,7,7,accept,yes,0.749,0.98,Patram was sure of every character it wrote,rule
+p19,table only,Where are the hose clamps kept?,A4,A4,accept,yes,0.877,0.98,Patram was sure of every character it wrote,rule
+p19,table only,rate of hex bolt M10,8.75,8.75,accept,yes,0.876,0.98,Patram was sure of every character it wrote,rule
+p19,table only,How many gasket sheets are in stock?,(not on page),,abstain,yes,0.812,0.98,Patram says this is not on the page or cannot be read,rule
+p20,Hindi page,How much does the customer have to pay?,1500.00,"₹ 1,500.00",accept,yes,1.679,1.94,Patram was sure of every character it wrote,rule
+p20,Hindi page,ग्राहक का नाम क्या है?,मोहन वर्मा,मोहन वर्मा,accept,yes,1.814,1.94,Patram was sure of every character it wrote,rule
+p20,Hindi page,चीनी की राशि कितनी है?,225.00,225.00,accept,yes,1.347,1.94,Patram was sure of every character it wrote,rule
+p20,Hindi page,दुकान का फोन नंबर क्या है?,(not on page),,abstain,yes,1.481,1.94,Patram says this is not on the page or cannot be read,rule
+p21,Hindi page,नई सदस्यता शुल्क कितनी है?,250,250 रुपये,accept,yes,2.446,2.84,Patram was sure of every character it wrote,rule
+p21,Hindi page,पुस्तकें लौटाने की अंतिम तिथि क्या है?,20 नवंबर,20 नवंबर,accept,yes,2.509,2.84,Patram was sure of every character it wrote,rule
+p21,Hindi page,Who signed the notice?,सुनीता जोशी,सुनीता जोशी,accept,yes,2.719,2.84,Patram was sure of every character it wrote,rule
+p21,Hindi page,पुस्तकालय में कितनी पुस्तकें हैं?,(not on page),250,review,no,1.983,2.84,Patram was not sure of every character it wrote,rule
+p22,Telugu page,How much has to be paid?,6000.00,"₹ 6,000.00",accept,yes,1.712,2.53,"Patram was a little unsure, but within the limit set on the practice pages",rule
+p22,Telugu page,బిల్లు నంబర్ ఎంత?,1846,1846,accept,yes,1.318,2.53,Patram was sure of every character it wrote,rule
+p22,Telugu page,పట్టు చీర ధర ఎంత?,4800.00,"4,800.00",accept,yes,1.513,2.53,Patram was sure of every character it wrote,rule
+p22,Telugu page,దుకాణం చిరునామా ఏమిటి?,(not on page),రమేష్ బాబు,review,no,2.416,2.53,Patram was not sure of every character it wrote,rule
+p23,Telugu page,గ్రామ సభ ఏ తేదీన జరుగుతుంది?,10 డిసెంబర్,10 డిసెంబర్,review,yes,2.28,2.4,Patram was not sure of every character it wrote,rule
+p23,Telugu page,How many houses are there in the village?,318,318,review,yes,1.273,2.4,Patram was not sure of every character it wrote,rule
+p23,Telugu page,What time does the meeting start?,11,,abstain,no,1.404,2.4,Patram says this is not on the page or cannot be read,rule
+p23,Telugu page,కొత్త రోడ్డు ఖర్చు ఎంత?,(not on page),12 లక్షల,review,no,1.929,2.4,Patram was not sure of every character it wrote,rule
+p24,rotated page,Who are the goods going to?,Orion Toys,"Orion Toys, Salem",accept,yes,1.276,1.4,Patram was sure of every character it wrote,rule
+p24,rotated page,How many bags of blue granules?,9,9,review,yes,1.008,1.4,Patram was not sure of every character it wrote,rule
+p24,rotated page,What's the challan number?,DC-3390,DC-3390,accept,yes,1.202,1.4,Patram was sure of every character it wrote,rule
+p24,rotated page,What is the driver's name?,(not on page),Joseph,review,no,1.007,1.4,Patram was not sure of every character it wrote,rule
+p25,rotated page,How long is this quote valid?,30 days,30 days,accept,yes,1.072,1.36,Patram was sure of every character it wrote,rule
+p25,rotated page,How much for the LED board?,18500,"18,500",accept,yes,1.136,1.36,"Patram was a little unsure, but within the limit set on the practice pages",rule
+p25,rotated page,What is the total before GST?,23200,"23,200",review,yes,1.138,1.36,Patram was not sure of every character it wrote,rule
+p25,rotated page,What is the warranty period?,(not on page),,abstain,yes,1.198,1.36,Patram says this is not on the page or cannot be read,rule
+p26,dark photo,What time does the bus leave?,06:15,06:15,accept,yes,1.682,2.35,Patram was sure of every character it wrote,rule
+p26,dark photo,What's the seat number?,14,14 (window),review,yes,1.732,2.35,Patram was not sure of every character it wrote,rule
+p26,dark photo,What was the fare?,385,Rs. 385,accept,yes,1.809,2.35,Patram was sure of every character it wrote,rule
+p26,dark photo,What is the bus registration number?,(not on page),PNR K7Q2X9,review,no,2.013,2.35,Patram was not sure of every character it wrote,rule
+p27,dark photo,Total bill?,460,Rs. 460,review,yes,1.791,2.12,Patram was not sure of every character it wrote,rule
+p27,dark photo,How much was the brake cable?,110,110,accept,yes,1.587,2.12,Patram was sure of every character it wrote,rule
+p27,dark photo,When can I pick up the cycle?,5:30 pm,after 5:30 pm,review,yes,1.912,2.12,Patram was not sure of every character it wrote,"by hand: ""after 5:30 pm"" is what the page prints"
+p27,dark photo,What brand is the bicycle?,(not on page),,abstain,yes,1.784,2.12,Patram says this is not on the page or cannot be read,rule
+p28,multi-page PDF,What is the monthly fee?,42000,"Rs. 42,000",accept,yes,1.739,5.47,"Patram was a little unsure, but within the limit set on the practice pages",rule
+p28,multi-page PDF,How much notice is needed to end the agreement?,45 days,45 days' written notice,review,yes,1.82,5.47,Patram was not sure of every character it wrote,rule
+p28,multi-page PDF,Which city's courts handle disputes?,Nagpur,Nagpur,accept,yes,1.749,5.47,Patram was sure of every character it wrote,rule
+p28,multi-page PDF,What is the security deposit?,(not on page),,abstain,yes,1.67,5.47,Patram says this is not on the page or cannot be read,rule
+p29,multi-page PDF,What is the total of the whole order?,236300.00,"2,36,300.00",review,yes,2.624,4.59,Different pages give different values; check which page you mean,rule
+p29,multi-page PDF,How many bookshelves are ordered?,10,10,accept,yes,2.217,4.59,Patram was sure of every character it wrote,rule
+p29,multi-page PDF,When must it be delivered?,15 January 2027,15 January 2027,accept,yes,2.547,4.59,Patram was sure of every character it wrote,rule
+p29,multi-page PDF,Who is the supplier's contact person?,(not on page),,abstain,yes,1.64,4.59,Patram says this is not on the page or cannot be read,rule
+p30,handwriting,Who is this letter written to?,Dorothy,Dorothy,accept,yes,2.4,2.79,"Patram was a little unsure, but within the limit set on the practice pages",rule
+p30,handwriting,Where was it written from?,Lansing Kansas,Lansing Kansas,review,yes,2.535,2.79,Patram was not sure of every character it wrote,rule
+p30,handwriting,Who did the writer just get a good letter from?,Alta,Alta,review,yes,2.374,2.79,Patram was not sure of every character it wrote,rule
+p30,handwriting,What is the writer's phone number?,(not on page),,abstain,yes,2.51,2.79,Patram says this is not on the page or cannot be read,rule

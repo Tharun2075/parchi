@@ -27,7 +27,7 @@ button:disabled{opacity:.55;cursor:default}
 .modes{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;border:0;margin:0;padding:0}
 .modes label{display:flex;gap:.45rem;align-items:center;min-height:2rem}.modes input{accent-color:var(--accent);width:1.1rem;height:1.1rem;margin:0}
 input[type=text]{width:100%;font:inherit;color:inherit;background:var(--surface);min-height:2.75rem;padding:.4rem .75rem;border:1px solid var(--muted);border-radius:6px}
-#msg{color:var(--muted);min-height:1.6rem}#msg.bad{color:var(--error);font-weight:700}
+#msg{color:var(--muted);min-height:1.6rem}#msg::first-letter{text-transform:uppercase}#msg.bad{color:var(--error);font-weight:700}
 #out{display:grid;gap:.7rem}
 article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem 1rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem}
 .ask{font-weight:700}.ask::first-letter{text-transform:uppercase}.value{grid-column:1;font:600 1.375rem/1.35 var(--mono);overflow-wrap:anywhere}
@@ -37,6 +37,9 @@ article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem 1rem;ali
 .value mark.low{background:var(--warn);color:var(--surface);text-decoration:none}
 .stamp{--c:var(--muted);grid-column:2;grid-row:1/span 2;margin-top:.25rem;min-width:7rem;text-align:center;padding:.3em .55em;border:2px solid var(--c);border-radius:5px;color:var(--c);font:700 .875rem/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;transform:rotate(-2.5deg)}
 .accept .stamp{--c:var(--success)}.review .stamp{--c:var(--warn);border-style:dashed}.abstain .stamp{border-style:dotted}
+.do{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.6rem}
+.do button{min-width:0;border-color:var(--muted);background:var(--surface);color:var(--ink)}.do button:hover{background:var(--tint)}
+.do input[type=text]{flex:1 1 12rem;width:auto}.do span{color:var(--muted)}
 .key{margin:0;display:grid;gap:.25rem;color:var(--muted);font-size:.9375rem;line-height:1.4}.key b{color:var(--ink)}
 #imgs{min-width:0;display:grid;gap:.8rem;align-content:start}
 #imgs img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
@@ -54,9 +57,9 @@ article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem 1rem;ali
  <form id="f">
   <label><span class="label">Page image or PDF</span><input type="file" id="file" accept="image/*,application/pdf" required></label>
   <fieldset class="modes" aria-label="What to read">
-   <label><input type="radio" name="mode" value="bill" checked> Purchase bill fields</label>
-   <label><input type="radio" name="mode" value="ask"> My own question</label></fieldset>
-  <label><span class="label">Question</span><input type="text" id="q" maxlength="500" placeholder="What is the due date?"></label>
+   <label><input type="radio" name="mode" value="ask" checked> My own question</label>
+   <label><input type="radio" name="mode" value="bill"> Purchase bill fields</label></fieldset>
+  <label id="ask"><span class="label">Question</span><input type="text" id="q" maxlength="500" placeholder="What is the due date?"></label>
   <button>Read</button>
  </form>
  <p id="msg" role="status"></p><div id="out"></div>
@@ -81,6 +84,25 @@ const valueOf = a => {
   return box; };
 const sureness = u => (u.text ? `Least sure piece: "${u.text}", ${u.sure}% sure.`
   : `Patram was ${u.sure}% sure of its least sure piece.`) + ` The limit is ${u.limit}%.`;
+// the clerk's step on a doubtful value; it stays on this page and is stored nowhere
+const byHand = (card, a, tally) => {
+  const row = el("div", null, "do"), stamp = card.querySelector(".stamp");
+  const button = (text, act) => { const b = el("button", text); b.type = "button"; b.onclick = act; row.append(b); return b; };
+  const set = (status, word, value) => { card.className = status; stamp.textContent = word;
+    card.querySelector(".value").replaceWith(value); row.replaceChildren(); tally(); };
+  const none = () => el("div", "No value", "value none");
+  const done = (status, word, value) => { set(status, word, value);
+    row.append(el("span", "Your decision.")); button("Undo", () => { open(); row.firstChild.focus(); }).focus(); };
+  const correct = () => {
+    const box = el("input"); box.type = "text"; box.value = a.value ?? ""; box.maxLength = 500;
+    box.setAttribute("aria-label", "Right value");
+    const save = () => { const v = box.value.trim(); if (v) done("accept", "corrected", el("div", v, "value")); };
+    box.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); save(); } };
+    row.replaceChildren(box); button("Save", save); button("Cancel", () => { open(); row.firstChild.focus(); }); box.select(); };
+  const open = () => { set("review", "review", a.value == null ? none() : valueOf(a));
+    if (a.value != null) button("Accept", () => done("accept", "accepted", el("div", a.value, "value")));
+    button("Correct", correct); button("Blank", () => done("abstain", "blank", none())); };
+  card.append(row); open(); };
 let picked = null;
 $("#file").addEventListener("change", () => {
   if (picked) URL.revokeObjectURL(picked);
@@ -89,11 +111,14 @@ $("#file").addEventListener("change", () => {
   if (file && /^image\/(png|jpeg|webp|gif|bmp)$/.test(file.type)) { picked = URL.createObjectURL(file); show([picked]); }
   else $("#imgs").replaceChildren(el("p", "The paper appears here.", "empty"));
 });
-$("#q").addEventListener("input", () => document.querySelector("[value=ask]").checked = true);
+const modeNow = () => document.querySelector("[name=mode]:checked").value;
+const showQuestion = () => { $("#ask").hidden = modeNow() !== "ask"; };
+document.querySelectorAll("[name=mode]").forEach(m => m.addEventListener("change", showQuestion));
+showQuestion();                                        // a reloaded page keeps its last choice
 $("#f").addEventListener("submit", async ev => {
   ev.preventDefault();
   const file = $("#file").files[0]; if (!file) return;
-  const mode = document.querySelector("[name=mode]:checked").value;
+  const mode = modeNow();
   const p = new URLSearchParams({mode}); if (mode === "ask") p.append("q", $("#q").value);
   const button = $("#f button"); button.disabled = true;
   $("#out").replaceChildren(); say("Patram is reading...");
@@ -102,19 +127,26 @@ $("#f").addEventListener("submit", async ev => {
     const data = await res.json();
     if (!res.ok) { say(data.error, true); return; }
     if ($("#file").files[0] !== file) { say(""); return; }
-    const n = s => data.answers.filter(a => a.status === s).length;
-    say(`${n("accept")} accept, ${n("review")} review, ${n("abstain")} abstain` + (data.fitted ? "" : " (thresholds not yet calibrated)"));
+    const n = s => $("#out").querySelectorAll("article." + s).length;
+    const tally = () => say(`${n("accept")} accept, ${n("review")} review, ${n("abstain")} abstain` + (data.fitted ? "" : " (thresholds not yet calibrated)"));
     $("#key").hidden = true;
+    if (!picked) show(data.images);
+    if (mode === "bill" && data.answers.every(a => a.status === "abstain")) {      // one line, not 13 empty cards
+      const read = "kind" in data.answers[0].signals;                              // false: blank or tiny page, never asked
+      say(read ? "This does not look like a purchase bill. Ask your own question." : data.answers[0].reasons[0]);
+      return; }
     const order = {review: 0, abstain: 1, accept: 2};
     for (const a of [...data.answers].sort((x, y) => order[x.status] - order[y.status])) {
       const card = el("article", null, a.status), why = el("ul", null, "why");
       card.append(el("div", mode === "bill" ? a.label : a.question, "ask"), el("div", a.status, "stamp"),
         a.value == null ? el("div", "No value", "value none") : valueOf(a));
       for (const r of a.reasons) why.append(el("li", r));
-      if (a.value != null && a.least_sure) why.append(el("li", sureness(a.least_sure)));
+      const u = a.least_sure, other = u && a.status === "review" && u.sure >= u.limit;    // held for another reason
+      if (a.value != null && u && !other) why.append(el("li", sureness(a.least_sure)));
       card.append(why); $("#out").append(card);
+      if (a.status === "review") byHand(card, a, tally);
     }
-    if (!picked) show(data.images);
+    tally();
   } catch (e) { say("The server did not answer: " + e.message, true); }
   finally { button.disabled = false; }
 });

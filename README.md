@@ -94,6 +94,17 @@ on public pages alone it is about 3%, as the tables show.
 The signal is Patram's own. Ours is the measured limit, the three outcomes, the test and the script that reruns it.
 Patram can be sure and wrong: such a value is accepted.
 
+## Other papers, and what it does not read well
+
+After the limit was frozen we asked 120 questions on 30 new pages of 14 kinds, from till receipts and bank statements to letters, forms and Hindi and Telugu pages: 71 values accepted, none wrong (a true rate up to about 4% still fits), 24 to a person, 25 with no value.
+Reading all bill fields on 9 of those pages gave 30 accepted values, 2 of them wrong. 29 of the 30 pages are our own invented data; the last is one old handwritten letter.
+Questions, answers and decisions are in `results/new-pages.csv`; the pages are not in this repository, and `evaluate.py` does not count them.
+
+- **Bill fields are for GST purchase bills.** On a bill without tax lines, the total before discount can be accepted as the taxable value. Those were the 2 wrong values. For any other paper, ask your own question.
+- **Telugu running text:** most values go to a person, and a printed value can be called missing.
+- **Handwriting is hardly tested:** the one real letter above, and forms set in handwriting fonts.
+- **HEIC photos**, the usual format of an iPhone, are not read. Save them as JPEG first.
+
 ## Run it yourself
 
 Start the model with vLLM 0.30.0. The template file is inside the downloaded model folder:
@@ -111,6 +122,8 @@ parchi bill bill.jpg --server http://127.0.0.1:8000
 parchi ask receipt.jpg "What is the total?" --server http://127.0.0.1:8000
 parchi serve --server http://127.0.0.1:8000        # upload page on http://localhost:7860
 ```
+
+On the upload page a person can accept, correct or blank each value sent for review. Nothing is stored.
 
 Parchi asks the server for the model name `patram`; set `PATRAM_SERVED_NAME` if yours differs.
 Without vLLM, use `pip install -e ".[hf]"` and `--backend hf`.

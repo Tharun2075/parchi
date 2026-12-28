@@ -70,3 +70,9 @@ Some Indonesian receipts print a dot as the thousands mark. The CORD answer file
 - Both tests together: 3,268 accepted, 64 wrong (2.0 %). Parchi has 2,693 and 43 (1.6 %). Patram's confidence alone at 3,268 accepted: 84 wrong. That is 20 fewer (24 %; 95 % range 8 to 33 fewer), and on test 1 alone 4 fewer (range 5 more to 13 fewer). It meets neither bar, so Parchi stays as it is.
 - Of 616 newly released values 35 are wrong. In all 35 both models read the same wrong value.
 - The tests had already been scored for Patram alone and we knew those results when this was planned. `python bench/recount_second.py` counts the result again with its own code.
+
+## New kinds of pages, asked once with the finished tool (not a third test)
+- 15:06Z to 15:09Z, 30 pages of 14 kinds that Parchi had never seen, 120 questions, 30 of them about something not on the page. Rule and limit as frozen. Rows: `results/new-pages.csv`.
+- 71 accepted, none wrong (a true rate up to about 4 % still fits). 24 to a person, 18 of those right. 25 with no value, 24 of those rightly.
+- All bill fields on 9 of the pages: 30 accepted, 2 wrong. On a Hindi and a Telugu shop bill without tax lines the total before discount was accepted as the taxable value. The rule stays as it is; the README says so.
+- 29 pages are our own invented data, drawn on a computer. The last is a public-domain handwritten letter from Wikimedia Commons. One answer was compared by hand ("after 5:30 pm").

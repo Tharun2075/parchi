@@ -60,6 +60,27 @@ def test_hostile_files_give_a_clear_message(data):
         load_document(data)
 
 
+@pytest.mark.parametrize("brand", [b"heic", b"mif1"])
+def test_iphone_photo_gets_its_own_message(brand):
+    with pytest.raises(BadInput, match="HEIC.*Save it as JPEG and try again"):
+        load_document(b"\x00\x00\x00\x18ftyp" + brand + b"\x00" * 40)
+
+
+def test_different_pages_name_their_values(tmp_path):
+    path = tmp_path / "two.pdf"
+    pages = [Image.effect_noise((300, 400), 90).convert("RGB") for _ in range(3)]
+    pages[0].save(path, save_all=True, append_images=pages[1:])
+    said = iter(("10.00", "12.00", "10.00"))
+
+    def reply(req):
+        text = next(said)
+        return Response(text, [(text, -0.0001, [-0.0001, -9.0])], 0.1)
+    out = read_document(Model(StubBackend(reply)), path, "ask", ["What is the total?"], DEFAULT_CONFIG)["answers"][0]
+    assert out["status"] == "review"
+    assert out["reasons"] == ["Different pages give different values (page 1: 10.00, page 2: 12.00, page 3: 10.00); "
+                              "check which page you mean"]
+
+
 def test_missing_file_and_empty_question(tmp_path, bill_image):
     with pytest.raises(BadInput):
         load_document(tmp_path / "nope.png")
@@ -156,6 +177,7 @@ def test_server(server, bill_image):
         with pytest.raises(urllib.error.HTTPError):
             urllib.request.urlopen(server + path)
     status, out = post(server + "/api/read?mode=bill", bill_image.read_bytes())
+    assert all("kind" in a["signals"] for a in out["answers"])         # the page tells "read" from "blank" by it
     assert status == 200 and out["images"][0].startswith("data:image/jpeg")
     assert {a["status"] for a in out["answers"]} <= {"accept", "review", "abstain"}
     assert post(server + "/api/read?mode=bill", b"junk")[0] == 400

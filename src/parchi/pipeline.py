@@ -195,7 +195,8 @@ def best_per_field(per_page: list[list[dict]]) -> list[dict]:
         others = {r["normalised"] for r in found if r["status"] == "accept"}
         if len(others) > 1:
             best["status"] = "review"
-            best["reasons"] = ["Different pages give different values; check which page you mean"]
+            pages = ", ".join(f"page {r['page']}: {r['value']}" for r in found if r["status"] == "accept")
+            best["reasons"] = [f"Different pages give different values ({pages}); check which page you mean"]
         out.append(best)
     return out
 
