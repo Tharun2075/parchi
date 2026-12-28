@@ -1,0 +1,15 @@
+{
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+ "chosen_at": "2026-12-28T14:32Z",
+ "chosen_on": "practice pages only",
+ "shape": "C",
+ "limit_agreed": 0.303439,
+ "limit_alone": 0.013512,
+ "accepted": 1222,
+ "wrong": 16,
+ "held_out": {
+  "accepted": 1196,
+  "wrong": 16
+ }
+}

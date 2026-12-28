@@ -266,6 +266,7 @@ class Cache:
 
     def __init__(self, path: str | Path):
         self.path = Path(path)
+        self.stamp = False                  # note the time of each reply
         self.lock = threading.Lock()
         self.rows: dict[str, dict] = {}
         if self.path.is_file():
@@ -291,6 +292,8 @@ class Cache:
             row["tok"] = [list(t) for t in _rounded(res.tokens)]
         if res.refused:
             row["refused"] = res.refused
+        if self.stamp:
+            row["at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         line = json.dumps(row, ensure_ascii=False, separators=(",", ":"))
         with self.lock:
             self.rows[key] = row
