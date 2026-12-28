@@ -7594,6 +7594,323 @@
     }
    }
   },
+  "per_thousand": {
+   "all": {
+    "B0": {
+     "abstain": 9.878761,
+     "accepted": 990.121239,
+     "checked": 9.878761,
+     "review": 0.0,
+     "wrong": 177.368657
+    },
+    "B1": {
+     "abstain": 118.994163,
+     "accepted": 881.005837,
+     "checked": 118.994163,
+     "review": 0.0,
+     "wrong": 87.561742
+    },
+    "B3": {
+     "abstain": 120.341266,
+     "accepted": 653.794342,
+     "checked": 346.205658,
+     "review": 225.864392,
+     "wrong": 17.512348
+    },
+    "B4": {
+     "abstain": 118.994163,
+     "accepted": 614.728334,
+     "checked": 385.271666,
+     "review": 266.277503,
+     "wrong": 10.77683
+    },
+    "label": {
+     "abstain": 118.994163,
+     "accepted": 648.405927,
+     "checked": 351.594073,
+     "review": 232.59991,
+     "wrong": 22.451729
+    },
+    "ours": {
+     "abstain": 118.994163,
+     "accepted": 563.089358,
+     "checked": 436.910642,
+     "review": 317.91648,
+     "wrong": 8.082622
+    }
+   },
+   "public": {
+    "B0": {
+     "abstain": 0.0,
+     "accepted": 1000.0,
+     "checked": 0.0,
+     "review": 0.0,
+     "wrong": 96.228869
+    },
+    "B1": {
+     "abstain": 3.90117,
+     "accepted": 996.09883,
+     "checked": 3.90117,
+     "review": 0.0,
+     "wrong": 106.63199
+    },
+    "B3": {
+     "abstain": 5.20156,
+     "accepted": 655.396619,
+     "checked": 344.603381,
+     "review": 339.401821,
+     "wrong": 19.505852
+    },
+    "B4": {
+     "abstain": 3.90117,
+     "accepted": 540.962289,
+     "checked": 459.037711,
+     "review": 455.136541,
+     "wrong": 9.102731
+    },
+    "label": {
+     "abstain": 3.90117,
+     "accepted": 573.472042,
+     "checked": 426.527958,
+     "review": 422.626788,
+     "wrong": 15.604681
+    },
+    "ours": {
+     "abstain": 3.90117,
+     "accepted": 600.780234,
+     "checked": 399.219766,
+     "review": 395.318596,
+     "wrong": 19.505852
+    }
+   }
+  },
+  "public": {
+   "B0": {
+    "abstain": 0,
+    "abstain_precision": null,
+    "abstain_recall": null,
+    "abstain_right": 0,
+    "accepted": 769,
+    "answerable": 769,
+    "ci95": {
+     "abstain_precision": null,
+     "abstain_recall": null,
+     "coverage": [
+      1.0,
+      1.0
+     ],
+     "silent_error": [
+      0.073298,
+      0.120948
+     ],
+     "to_person": [
+      0.0,
+      0.0
+     ]
+    },
+    "coverage": 1.0,
+    "n": 769,
+    "n_docs": 248,
+    "review": 0,
+    "silent_error": 0.096229,
+    "silent_error_upper95": 0.115543,
+    "to_person": 0.0,
+    "unanswerable": 0,
+    "value_accuracy": 0.903771,
+    "value_right": 695,
+    "wrong": 74
+   },
+   "B1": {
+    "abstain": 3,
+    "abstain_precision": 0.0,
+    "abstain_recall": null,
+    "abstain_right": 0,
+    "accepted": 766,
+    "answerable": 769,
+    "ci95": {
+     "abstain_precision": [
+      0.0,
+      0.0
+     ],
+     "abstain_recall": null,
+     "coverage": [
+      0.990777,
+      1.0
+     ],
+     "silent_error": [
+      0.08502,
+      0.130982
+     ],
+     "to_person": [
+      0.0,
+      0.009211
+     ]
+    },
+    "coverage": 0.996099,
+    "n": 769,
+    "n_docs": 248,
+    "review": 0,
+    "silent_error": 0.10705,
+    "silent_error_upper95": 0.127216,
+    "to_person": 0.003901,
+    "unanswerable": 0,
+    "value_accuracy": 0.889467,
+    "value_right": 684,
+    "wrong": 82
+   },
+   "B3": {
+    "abstain": 4,
+    "abstain_precision": 0.0,
+    "abstain_recall": null,
+    "abstain_right": 0,
+    "accepted": 504,
+    "answerable": 769,
+    "ci95": {
+     "abstain_precision": [
+      0.0,
+      0.0
+     ],
+     "abstain_recall": null,
+     "coverage": [
+      0.614641,
+      0.693017
+     ],
+     "silent_error": [
+      0.015625,
+      0.045541
+     ],
+     "to_person": [
+      0.306918,
+      0.385321
+     ]
+    },
+    "coverage": 0.655397,
+    "n": 769,
+    "n_docs": 248,
+    "review": 261,
+    "silent_error": 0.029762,
+    "silent_error_upper95": 0.045459,
+    "to_person": 0.344603,
+    "unanswerable": 0,
+    "value_accuracy": 0.888166,
+    "value_right": 683,
+    "wrong": 15
+   },
+   "B4": {
+    "abstain": 3,
+    "abstain_precision": 0.0,
+    "abstain_recall": null,
+    "abstain_right": 0,
+    "accepted": 416,
+    "answerable": 769,
+    "ci95": {
+     "abstain_precision": [
+      0.0,
+      0.0
+     ],
+     "abstain_recall": null,
+     "coverage": [
+      0.503927,
+      0.576425
+     ],
+     "silent_error": [
+      0.004902,
+      0.0311
+     ],
+     "to_person": [
+      0.423412,
+      0.495495
+     ]
+    },
+    "coverage": 0.540962,
+    "n": 769,
+    "n_docs": 248,
+    "review": 350,
+    "silent_error": 0.016827,
+    "silent_error_upper95": 0.031373,
+    "to_person": 0.459038,
+    "unanswerable": 0,
+    "value_accuracy": 0.889467,
+    "value_right": 684,
+    "wrong": 7
+   },
+   "label": {
+    "abstain": 3,
+    "abstain_precision": 0.0,
+    "abstain_recall": null,
+    "abstain_right": 0,
+    "accepted": 441,
+    "answerable": 769,
+    "ci95": {
+     "abstain_precision": [
+      0.0,
+      0.0
+     ],
+     "abstain_recall": null,
+     "coverage": [
+      0.536842,
+      0.607643
+     ],
+     "silent_error": [
+      0.012077,
+      0.04661
+     ],
+     "to_person": [
+      0.392157,
+      0.462939
+     ]
+    },
+    "coverage": 0.573472,
+    "n": 769,
+    "n_docs": 248,
+    "review": 325,
+    "silent_error": 0.027211,
+    "silent_error_upper95": 0.043715,
+    "to_person": 0.426528,
+    "unanswerable": 0,
+    "value_accuracy": 0.889467,
+    "value_right": 684,
+    "wrong": 12
+   },
+   "ours": {
+    "abstain": 3,
+    "abstain_precision": 0.0,
+    "abstain_recall": null,
+    "abstain_right": 0,
+    "accepted": 462,
+    "answerable": 769,
+    "ci95": {
+     "abstain_precision": [
+      0.0,
+      0.0
+     ],
+     "abstain_recall": null,
+     "coverage": [
+      0.56701,
+      0.633416
+     ],
+     "silent_error": [
+      0.015184,
+      0.052743
+     ],
+     "to_person": [
+      0.36658,
+      0.432935
+     ]
+    },
+    "coverage": 0.60078,
+    "n": 769,
+    "n_docs": 248,
+    "review": 304,
+    "silent_error": 0.032468,
+    "silent_error_upper95": 0.049555,
+    "to_person": 0.39922,
+    "unanswerable": 0,
+    "value_accuracy": 0.889467,
+    "value_right": 684,
+    "wrong": 15
+   }
+  },
   "token_confidence_variants": {
    "entropy": {
     "abstain": 265,

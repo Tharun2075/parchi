@@ -867,6 +867,25 @@ def dropped_rule(docs: list[Doc], methods: dict, config: dict) -> dict:
                                                  "wrong": sum(r["status"] == "accept" and is_wrong(r) for r in digit)}}
 
 
+def is_public(r: dict) -> bool:
+    return r["set"] != "stress"
+
+
+def per_thousand(s: dict) -> dict:
+    """The same counts for every 1,000 values a person asks for. checked: held back or said not to be on the page."""
+    out = {k: 1000 * s[k] / s["n"] for k in ("accepted", "wrong", "review", "abstain")}
+    return {**out, "checked": out["review"] + out["abstain"]}
+
+
+def thousand_table(report: dict, title: str) -> str:
+    lines = [f"\n### {title}: for every 1,000 values asked for", "",
+             "| method | entered with no person | wrong among them | held back for a person | said not on the page |", "|---|---|---|---|---|"]
+    for where, methods in report["per_thousand"].items():
+        lines += [f"| {METHODS[m]}, {where} pages | " + " | ".join(f"{methods[m][k]:.0f}" for k in ("accepted", "wrong", "review", "abstain")) + " |"
+                  for m in METHODS if m in methods]
+    return "\n".join(lines) + "\n"
+
+
 def dropped_table(report: dict) -> str:
     x, y = report["dropped_rule"]["equal"], report["dropped_rule"]["with_gstin_check"]
     return (f"\nWrong answers when each accepts as many as the dropped rule did ({x['accepted']}): "
@@ -902,6 +921,10 @@ def evaluate_split(docs: list[Doc], config: dict) -> tuple[dict, dict]:
     report["headline"] = headline(docs, methods)
     if "label" in methods:
         report["dropped_rule"] = dropped_rule(docs, methods, config)
+    if any(map(is_public, methods["ours"])) and not all(map(is_public, methods["ours"])):
+        report["public"] = {m: scoring.summarise([r for r in rows if is_public(r)], with_aurc=False) for m, rows in methods.items()}
+    report["per_thousand"] = {where: {m: per_thousand(s) for m, s in part.items()}
+                              for where, part in (("all", report["methods"]), ("public", report.get("public"))) if part}
     report["page_conditions"] = page_conditions({m: [r for r in rows if r["set"] == "stress"] for m, rows in methods.items()})
     report["hidden_orders"] = hidden_orders(docs, methods)
     for key, group in (("by_set", "set"), ("by_condition", "condition")):
@@ -1142,7 +1165,7 @@ def report_all(calib: list[Doc], test: list[Doc], config: dict, results: Path, p
         if "dropped_rule" in report:
             text.append(dropped_table(report))
         report["wrong_at_shares"] = wrong_at_shares(methods)
-        text += [shares_table(report), conditions_table(report)]
+        text += [shares_table(report), conditions_table(report), thousand_table(report, title)]
         for part in sorted(report["by_set"]):
             text.append(table({"methods": {m: {**report["by_set"][part][m], **calls_per_page(
                 [d for d in docs if d.rows[0].get("set", "") == part], m, config)}
@@ -1150,6 +1173,8 @@ def report_all(calib: list[Doc], test: list[Doc], config: dict, results: Path, p
         curves[name] = {m: _thin(scoring.risk_coverage(rows)) for m, rows in methods.items()}
         curves[name]["by_set"] = {part: {m: _thin(scoring.risk_coverage([r for r in rows if r["set"] == part]))
                                          for m, rows in methods.items()} for part in report["by_set"]}
+        if "public" in report:
+            curves[name]["public"] = {m: _thin(scoring.risk_coverage([r for r in rows if is_public(r)])) for m, rows in methods.items()}
         predictions += [{k: r[k] for k in ("id", "split", "value", "status", "risk", "reasons", "signals",
                                            "evidence", "calls", "seconds")} for r in methods["ours"]]
     if calib:

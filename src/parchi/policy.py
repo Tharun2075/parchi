@@ -191,6 +191,18 @@ def on_one_scale(risk: float, limit: float, common: float) -> float:
     return min(moved, common) if risk <= limit else max(moved, round(common + 1e-6, 6))
 
 
+def limit_for(sig: dict, config: dict) -> float:
+    return config.get("limits", {}).get(sig.get("kind"), config["threshold"])
+
+
+def sure_percent(doubt_now: float, limit: float) -> tuple[int, int]:
+    """(how sure, the limit) in whole percent, for a reader. How sure is rounded down and the limit up, so an
+    answer over the limit on doubt never seems to reach it; one within the limit never seems to miss it."""
+    sure, needed = 1_000_000 - round(doubt_now * 1e6), 1_000_000 - round(limit * 1e6)
+    needed = -(-needed // 10_000)
+    return (max(sure // 10_000, needed) if doubt_now <= limit else sure // 10_000), needed
+
+
 def decide(value: str | None, sig: dict, config: dict) -> tuple[str, float, bool, list[str]]:
     """(status, risk, held whatever the score, reasons)."""
     if sig["refused"]:
@@ -198,7 +210,7 @@ def decide(value: str | None, sig: dict, config: dict) -> tuple[str, float, bool
     if value is None:
         return "abstain", 1.0, False, ["Patram says this is not on the page or cannot be read"]
     doubt_now = score(sig, config)
-    limit = config.get("limits", {}).get(sig.get("kind"), config["threshold"])
+    limit = limit_for(sig, config)
     risk = on_one_scale(doubt_now, limit, config["threshold"])
     held = []
     if sig["label_other"] and config["score"] != "logistic":

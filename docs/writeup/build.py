@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from slots import CASES, CONDITIONS, EVENTS, ROOT, SETS, Slots          # noqa: E402
+from slots import CASES, CONDITIONS, EVENTS, ROOT, SETS, THOUSAND, Slots          # noqa: E402
 
 FONTS = (("Bricolage", "200 800", "bricolage-grotesque"), ("Atkinson", "400", "atkinson-400"), ("Atkinson", "700", "atkinson-700"),
          ("Mono", "400", "jetbrains-mono"), ("Rupee", "400", "noto-sans-rupee"))
@@ -45,15 +45,31 @@ def condition_table(slots):
     """How often Patram is right without any check, and what Parchi then lets through."""
     row = lambda c: (f"<tr><td>{CONDITIONS[c][0].upper() + CONDITIONS[c][1:]} ({{{{cond_{c}_docs}}}})</td><td>{{{{cond_{c}_right_n}}}} of {{{{cond_{c}_printed}}}}</td>"          # noqa: E731
                      f"<td>{{{{cond_{c}_wrong}}}} of {{{{cond_{c}_acc_n}}}}</td></tr>")
-    return ('<table class="n keep"><tr><th>Page (papers)</th><th>Right, no check</th><th class="nw">Wrong of accepted</th></tr>'
+    return ('<table class="n keep"><tr><th>Page (papers)</th><th class="nw">Right before</th><th class="nw">Wrong of accepted</th></tr>'
             + "".join(map(row, CONDITIONS)) + "</table>")
+
+
+PAIR = (".pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}.pair svg{display:block}.ph{display:block;margin-bottom:4px}"
+        ".pkey{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:4px;color:#655a5d}.pkey span{display:flex;align-items:center;gap:6px}")
+
+
+def fill_page(slots):
+    """The picture and the counts for 1,000 values, between two marks of docs/index.html. Colours follow the page, light or dark."""
+    at, page = ROOT / "docs/index.html", (ROOT / "docs/index.html").read_text(encoding="utf-8")
+    col = {"accent": "var(--accent)", "ink": "var(--ink)", "muted": "var(--muted)", "line": "var(--line)", "bg": "var(--surface)"}
+    said = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", slots.fill(THOUSAND))
+    head, rest = page.split("<!-- PICTURE:START -->")
+    said = said.replace("\n\n", '</p><p class="intro">')
+    at.write_text(f'{head}<!-- PICTURE:START -->\n    <p class="intro">{said}</p>\n    <div class="picture">{slots.picture(340, 270, 14, col=col)}</div>\n    '
+                  + rest[rest.index("<!-- PICTURE:END -->"):], encoding="utf-8")
+    print("page:", at)
 
 
 def chart_picture(tab, slots, name):
     """The result chart as a picture for README.md, twice the size so that it stays sharp."""
-    tab.set_content(f'<style>{font_css()}body{{margin:0}}#c{{zoom:2;width:640px;padding:16px;background:#faf6ee;font:400 14px Atkinson;color:#1c1517}}'
-                    f'.legend{{display:flex;gap:0 16px;flex-wrap:wrap;margin-top:6px}}.legend span{{display:flex;align-items:center;gap:6px}}svg{{font-family:Atkinson}}</style>'
-                    f'<div id="c">{slots.chart(608, 300, 14)}{slots.legend(14)}</div>')
+    tab.set_content(f'<style>{font_css()}body{{margin:0}}#c{{zoom:2;width:900px;padding:16px;background:#faf6ee;font:400 14px Atkinson;color:#1c1517}}'
+                    f'{PAIR}svg{{font-family:Atkinson}}</style>'
+                    f'<div id="c">{slots.picture(440, 270, 14)}</div>')
     tab.evaluate("document.fonts.ready")
     tab.locator("#c").screenshot(path=str(name))
 
@@ -74,7 +90,7 @@ def html(slots):
     s = s.replace("{{EVENTS}}", "".join(f"<tr><td>{at}</td><td>{what[0].upper() + what[1:]}.</td></tr>" for at, what in EVENTS))
     s = s.replace("{{ROWS}}", "".join(
         f'<tr class="{k}"><td>{name}</td><td>{{{{{k}_acc_n}}}} of {{{{{k}_n}}}}</td><td>{{{{{k}_wrong}}}}: {{{{{k}_err}}}} ({{{{{k}_err_ci}}}})</td></tr>' for k, name in SETS.items()))
-    s = s.replace("{{CHART}}", slots.chart(338, 190, 12.8, L=44) + slots.legend(11).replace("With label question (dropped)", "Label question (dropped)").replace("Confidence + repeated asks", "+ repeats").replace('class="legend"', 'class="legend" style="font-size:12.7px;gap:0 8px;white-space:nowrap"'))
+    s = s.replace("{{PICTURE}}", slots.picture(340, 152, 12.8)).replace("/*PAIR*/", PAIR)
     s = slots.fill(s).replace("/*FONTS*/", font_css()).replace("LOGO", data_uri(ROOT / "docs/assets/logo.svg", "image/svg+xml"))
     return re.sub(r'src="(img/[^"]+)"', lambda m: f'src="{data_uri(HERE / m[1], "image/jpeg")}"', s)
 
@@ -93,6 +109,7 @@ def main():
     ap.add_argument("--out", type=Path, default=HERE)
     ap.add_argument("--browser")
     ap.add_argument("--final", action="store_true")
+    ap.add_argument("--front", action="store_true", help="only README.md, its picture and the picture of docs/index.html")
     a = ap.parse_args()
     real = a.out.resolve() == HERE
     if a.final and real and a.results:
@@ -101,6 +118,17 @@ def main():
     slots = Slots(a.results)
     page_html = html(slots)
     slots.readme("")
+    if a.front:
+        gone = {k for k in slots.missing if not k.startswith("link_")}
+        if gone or slots.problems:
+            raise SystemExit(f"FAIL --front: {sorted(gone)} {slots.problems}. Fix: run python evaluate.py")
+        with sync_playwright() as p:
+            chrome = p.chromium.connect_over_cdp(a.browser) if a.browser else p.chromium.launch(channel="chrome")
+            tab = (chrome.contexts[0] if a.browser else chrome).new_page()
+            chart_picture(tab, slots, HERE / "img/results-chart.png")
+            tab.close()
+        fill_readme(slots, ROOT / "README.md", "docs/writeup/img/results-chart.png")
+        return fill_page(slots)
     stop_if_unfinished(slots, a.final)
     name = a.out / ("parchi-writeup.pdf" if a.final else "parchi-writeup-draft.pdf")
     with sync_playwright() as p:

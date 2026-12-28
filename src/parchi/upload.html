@@ -32,7 +32,9 @@ input[type=text]{width:100%;font:inherit;color:inherit;background:var(--surface)
 article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem 1rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem}
 .ask{font-weight:700}.ask::first-letter{text-transform:uppercase}.value{grid-column:1;font:600 1.375rem/1.35 var(--mono);overflow-wrap:anywhere}
 .value.none{font:400 1.0625rem/1.4 var(--body);color:var(--muted)}
-.why{grid-column:1/-1;list-style:none;margin:.35rem 0 0;padding:0;line-height:1.4}.why li::first-letter{text-transform:uppercase}
+.why{grid-column:1/-1;list-style:none;margin:.35rem 0 0;padding:0;line-height:1.4;overflow-wrap:break-word}.why li::first-letter{text-transform:uppercase}
+.value mark{background:none;color:inherit;text-decoration:underline 2px var(--muted);text-underline-offset:.22em}
+.value mark.low{background:var(--warn);color:var(--surface);text-decoration:none}
 .stamp{--c:var(--muted);grid-column:2;grid-row:1/span 2;margin-top:.25rem;min-width:7rem;text-align:center;padding:.3em .55em;border:2px solid var(--c);border-radius:5px;color:var(--c);font:700 .875rem/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;transform:rotate(-2.5deg)}
 .accept .stamp{--c:var(--success)}.review .stamp{--c:var(--warn);border-style:dashed}.abstain .stamp{border-style:dotted}
 .key{margin:0;display:grid;gap:.25rem;color:var(--muted);font-size:.9375rem;line-height:1.4}.key b{color:var(--ink)}
@@ -69,6 +71,16 @@ const el = (tag, text, cls) => { const e = document.createElement(tag); if (text
 const say = (text, bad) => { $("#msg").textContent = text; $("#msg").className = bad ? "bad" : ""; };
 const show = srcs => $("#imgs").replaceChildren(...srcs.map((src, i) => {
   const im = new Image(); im.src = src; im.alt = `Page ${i + 1} of the paper`; return im; }));
+// the value with its least sure piece marked; strongly if that piece is what sent it to a person
+const valueOf = a => {
+  const box = el("div", null, "value"), u = a.least_sure, chars = Array.from(a.value);
+  if (!u || u.start == null) { box.textContent = a.value; return box; }
+  box.append(chars.slice(0, u.start).join(""),
+    el("mark", chars.slice(u.start, u.end).join(""), a.status === "review" && u.sure < u.limit ? "low" : ""),
+    chars.slice(u.end).join(""));
+  return box; };
+const sureness = u => (u.text ? `Least sure piece: "${u.text}", ${u.sure}% sure.`
+  : `Patram was ${u.sure}% sure of its least sure piece.`) + ` The limit is ${u.limit}%.`;
 let picked = null;
 $("#file").addEventListener("change", () => {
   if (picked) URL.revokeObjectURL(picked);
@@ -97,8 +109,9 @@ $("#f").addEventListener("submit", async ev => {
     for (const a of [...data.answers].sort((x, y) => order[x.status] - order[y.status])) {
       const card = el("article", null, a.status), why = el("ul", null, "why");
       card.append(el("div", mode === "bill" ? a.label : a.question, "ask"), el("div", a.status, "stamp"),
-        a.value == null ? el("div", "No value", "value none") : el("div", a.value, "value"));
+        a.value == null ? el("div", "No value", "value none") : valueOf(a));
       for (const r of a.reasons) why.append(el("li", r));
+      if (a.value != null && a.least_sure) why.append(el("li", sureness(a.least_sure)));
       card.append(why); $("#out").append(card);
     }
     if (!picked) show(data.images);

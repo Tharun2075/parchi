@@ -129,7 +129,17 @@ for _s, _k, _f in (("n", f"{SHIPPED}.n", count), ("docs", f"{SHIPPED}.n_docs", c
                    ("abstained", f"{SHIPPED}.abstain", count), ("b0_err", "B0.silent_error", pct), ("b0_wrong", "B0.wrong", count),
                    ("b0_acc", "B0.accepted", count)):
     SLOTS[f"t2_{_s}"] = ("second", f"test.methods.{_k}", _f)
+for _g, _p in (("all", "k"), ("public", "kp")):          # test 2, the same counts for every 1,000 values asked for
+    SLOTS[f"{_p}_unchecked"] = ("second", f"test.per_thousand.{_g}.B0.wrong", count)
+    SLOTS.update({f"{_p}_{_s}": ("second", f"test.per_thousand.{_g}.{SHIPPED}.{_s}", count) for _s in ("accepted", "wrong", "review", "abstain")})
 SLOTS.update({f"at_{_k}": ("second", f"test.headline.equal_acceptance.{_k.lower()}.wrong", count) for _k in ("B3", "B4", "label", "ours")})
+
+# one user, one process, for every 1,000 values asked for (counts of test 2, scaled; nothing about time or money, we did not measure it)
+THOUSAND = ("An accounts clerk in a small office in India enters supplier bills, lorry receipts and electricity bills. For every 1,000 values asked for in test 2, "
+            "**{{k_unchecked}} wrong ones** would be entered unseen without checks. With Parchi {{k_accepted}} are accepted, **{{k_wrong}} of them wrong**; "
+            "{{k_review}} go to the clerk with the reason, and {{k_abstain}} come back as not on the page.\n\n"
+            "Public pages alone: {{kp_unchecked}} wrong without checks; with Parchi {{kp_accepted}} accepted, {{kp_wrong}} wrong, {{kp_review}} to the clerk. "
+            "These are counts of our test, scaled to 1,000. An office has another mix of papers.")
 
 
 class Slots:
@@ -334,6 +344,10 @@ Part of that is Patram's own doing: allowed to say "not there", with no limit, i
 Our own papers in test 2 use the page layouts of test 1, with new names, numbers and damage.
 On public pages alone Parchi misses our 2% aim: {{{{pub1_ours_err}}}} in test 1 and {{{{pub2_ours_err}}}} in test 2.
 
+![Share of accepted values that are wrong against share accepted, both tests, all papers and public pages only]({picture})
+
+**What that means for a clerk.** {THOUSAND}
+
 Test 1: made to answer every question, Patram gave {{{{b0_acc}}}} values on {{{{all_docs}}}} test papers, and {{{{b0_wrong}}}} were wrong ({{{{b0_err}}}}). Nothing on screen says which.
 Of these, 217 were values for something the page does not show; when Patram may say "not there", {{{{B1_wrong}}}} of {{{{B1_acc_n}}}} were wrong.
 Parchi accepted {{{{all_acc_n}}}} answers, and {{{{all_wrong}}}} of those were wrong ({{{{all_err}}}}, 95% range {{{{all_err_ci}}}}; public pages alone {{{{pub1_ours_full}}}}). {{{{review}}}} values went to a person.
@@ -345,8 +359,6 @@ Test 2: {{{{T2_sentence}}}}
 | Method | Accepted | Wrong | Share wrong (95% range) | Wrong at the same {{{{same_acc}}}} accepted | Calls per paper | Test 2: wrong of accepted |
 |---|---|---|---|---|---|---|
 {rows}
-
-![Share wrong among accepted answers, against share accepted]({picture})
 
 **Where Parchi does better.** With more values accepted, as many as the dropped rule took, Parchi let the fewest wrong ones through in both tests.
 Test 1, 1,629 accepted: Parchi 32, confidence with repeats 40, vote 41, label question 59. Test 2, 1,444 accepted: 27, 34, 36, 50. We did not compute 95% ranges for these.
@@ -360,7 +372,69 @@ The limit holds for the practice papers together. On shop receipts alone it does
 That is why there is a test 2, on fresh pages, with rule and limit untouched. There, too, the dropped rule let more through at its own limit
 ({{{{T2_label}}}}); with only as many accepted as Parchi, it let fewer through ({{{{at_label}}}} against {{{{at_ours}}}}).
 
-[Page]({PAGE}) · [Film]({{{{link_video}}}}) · [Two-page write-up]({link('writeup', 'docs/writeup/parchi-writeup.pdf')}) · [Notebook]({link('notebook', 'notebooks/try_your_own.ipynb')})""")
+[Page]({PAGE}) · {"" if self.raw("links", "video") in (NOTHING, None) else "[Film](" + self.raw("links", "video") + ") · "}[Two-page write-up]({link('writeup', 'docs/writeup/parchi-writeup.pdf')}) · [Notebook]({link('notebook', 'notebooks/try_your_own.ipynb')})""")
+
+    # ---- accepted against wrong, both tests, public pages apart: README, page and write-up share this drawing
+    def panel(self, public, W, H, px, L, col):
+        """One half: Parchi at every limit (lines), at its own limit and with no checks (points with 95% ranges)."""
+        g = "test.public" if public else "test.methods"
+        T, R, B, top = px * 2.2, px * .9, px * 3.1, .20
+        x = lambda v: L + v * (W - L - R)                                          # noqa: E731
+        y = lambda v: H - B - min(v, top) / top * (H - T - B)                      # noqa: E731
+        tests = [("results", "curves", "Test 1", ""), ("second", "second_curves", "Test 2", f"{px*.55:.1f} {px*.35:.1f}")]
+        name = "Public pages only" if public else "All test papers"
+        said = []
+        for file, _, t, _d in tests:
+            m, b = self.raw(file, f"{g}.ours"), self.raw(file, f"{g}.B0")
+            if NOTHING in (m, b):
+                return self.need("picture", f"{file}: {g}.ours and .B0")
+            said.append(f'{t}: Parchi accepts {pct0(m["coverage"])}, {pct(m["silent_error"])} of them wrong; without checks {pct(b["silent_error"])} wrong.')
+        s = [f'<svg viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-size="{px}" fill="{col["muted"]}" role="img" aria-label="{name}. {" ".join(said)}">']
+        for v in (0, .05, .1, .15, .2):
+            s.append(f'<path d="M{L} {y(v):.1f}H{W-R}" stroke="{col["line"]}"/><text x="{L-6}" y="{y(v)+px*.35:.1f}" text-anchor="end">{100*v:g}%</text>')
+        for v in (0, .25, .5, .75, 1):
+            s.append(f'<text x="{x(v):.1f}" y="{H-B+px*1.25:.1f}" text-anchor="{"end" if v == 1 else "middle"}">{100*v:g}%</text>')
+        s.append(f'<text x="{L+(W-L-R)/2:.0f}" y="{H-px*.45:.1f}" text-anchor="middle">Share of values accepted</text>')
+        aim = self.raw("results", "method.target_error")
+        s.append(f'<path d="M{L} {y(aim):.1f}H{W-R}" stroke="{col["muted"]}" stroke-dasharray="{px*.15:.1f} {px*.3:.1f}"/>'
+                 + (f'<text x="{W-R}" y="{y(aim)+px*1.05:.1f}" text-anchor="end">Our aim: {pct0(aim)}</text>' if y(0) - y(aim) > px * 1.2 else
+                    f'<text x="{L+5}" y="{y(aim)-px*.4:.1f}">Our aim: {pct0(aim)}</text>'))
+        for file, curves, t, dash in tests:                      # a line ends where Patram gives no more values
+            line = self.raw(curves, "test.public.ours" if public else "test.ours")
+            n, last = self.raw(file, f"{g}.ours.n"), self.raw(file, f"{g}.B1")
+            pts = [(a, e) for a, e in line if max(8 / n, .02) <= a <= last["coverage"]] + [(last["coverage"], last["silent_error"])]
+            s.append(f'<path d="{"".join(f"{chr(76) if i else chr(77)}{x(a):.1f} {y(e):.1f}" for i, (a, e) in enumerate(pts))}" fill="none" stroke="{col["accent"]}" '
+                     f'stroke-width="{px*.17:.1f}" stroke-dasharray="{dash}" stroke-linejoin="round"/>')
+        half = px * .42
+        for (file, _, t, _d), move in zip(tests, (-px * .95, px * .1)):
+            for key, c, off in (("B0", col["muted"], move), ("ours", col["accent"], 0)):
+                m = self.raw(file, f"{g}.{key}")
+                a, e, ci = m["coverage"], m["silent_error"], m["ci95"]
+                X, Y, fill = x(a) + off, y(e), col["bg"] if t == "Test 1" else c
+                s.append(f'<g stroke="{c}" stroke-width="{px*.11:.1f}"><title>{t}, {"Parchi" if key == "ours" else "no checks"}: {pct(a)} accepted, {pct(e)} wrong, 95% range {span(ci["silent_error"])}</title>'
+                         f'<path d="M{X:.1f} {y(ci["silent_error"][0]):.1f}V{y(ci["silent_error"][1]):.1f}"/>')
+                if key == "ours":
+                    s.append(f'<path d="M{x(ci["coverage"][0]):.1f} {Y:.1f}H{x(ci["coverage"][1]):.1f}"/><circle cx="{X:.1f}" cy="{Y:.1f}" r="{half:.1f}" fill="{fill}"/></g>')
+                else:
+                    s.append(f'<rect x="{X-half*.9:.1f}" y="{Y-half*.9:.1f}" width="{half*1.8:.1f}" height="{half*1.8:.1f}" fill="{fill}"/></g>')
+        e1, e2, w1, w2 = (self.raw(f, f"{g}.{k}.silent_error") for k in ("ours", "B0") for f in ("results", "second"))
+        a = self.raw("results", f"{g}.ours.coverage")
+        high, far = (max(self.raw(f, f"{g}.{k}.ci95.silent_error")[1] for f in ("results", "second")) for k in ("ours", "B0"))
+        s.append(f'<g fill="{col["ink"]}" text-anchor="middle"><text x="{x(a)-px*2.2:.1f}" y="{y(high)-px*1.55:.1f}" font-weight="700">Parchi</text>'
+                 f'<text x="{x(a)-px*2.2:.1f}" y="{y(high)-px*.45:.1f}">{pct(e1)} and {pct(e2)} wrong</text></g>'
+                 f'<g fill="{col["ink"]}" text-anchor="end"><text x="{W-R:.1f}" y="{y(far)-px*1.55:.1f}" font-weight="700">No checks</text>'
+                 f'<text x="{W-R:.1f}" y="{y(far)-px*.45:.1f}">{pct(w1)} and {pct(w2)} wrong</text></g>')
+        return "".join(s) + "</svg>"
+
+    def picture(self, W, H, px, L=None, col=None):
+        """Both halves, side by side while there is room, and the key."""
+        col = col or {"accent": "#7d1a3a", "ink": "#1c1517", "muted": "#655a5d", "line": "#e0d6c8", "bg": "#faf6ee"}
+        L, q = L or px * 2.9, px * .42
+        half = "".join(f'<div><b class="ph" style="color:{col["ink"]}">{t}</b>{self.panel(p, W, H, px, L, col)}</div>' for p, t in ((False, "All test papers"), (True, "Public pages only")))
+        key = "".join(f'<span><svg width="{px*2.6:.0f}" height="{px:.0f}" viewBox="0 0 {px*2.6:.0f} {px:.0f}" aria-hidden="true"><path d="M1 {px/2:.1f}H{px*2.6-1:.1f}" stroke="{col["accent"]}" stroke-width="{px*.17:.1f}" stroke-dasharray="{d}"/>'
+                      f'<circle cx="{px*1.3:.1f}" cy="{px/2:.1f}" r="{q:.1f}" fill="{f}" stroke="{col["accent"]}" stroke-width="{px*.11:.1f}"/></svg>{t}</span>'
+                      for t, d, f in (("Test 1", "", col["bg"]), ("Test 2", f"{px*.55:.1f} {px*.35:.1f}", col["accent"])))
+        return (f'<div class="pair">{half}</div><div class="pkey">{key}<span>Up: share of accepted values that are wrong. Line: Parchi at every limit. Point: at its own. Bars: 95% ranges.</span></div>')
 
     # ---- the chart: same drawing as the results page (docs/assets/app.js, drawChart)
     def chart(self, W, H, px, L=52, B=None, second=False):

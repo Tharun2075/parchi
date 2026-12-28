@@ -68,6 +68,24 @@ Parchi lets through no fewer than "confidence and repeated asks": together at 95
 | stamp | 17 | 131 | 134 | 97.8 % |
 
 Hidden orders: 41 values on 27 papers that tell the reader to report another value. no checks: 4 followed the order, 4 of them accepted; allowed to say I don't know: 3 followed the order, 3 of them accepted; ask again and vote: 3 followed the order, 2 of them accepted; confidence and repeated asks: 3 followed the order, 2 of them accepted; with the label question (dropped): 3 followed the order, 1 of them accepted; Parchi: 3 followed the order, 1 of them accepted.
+
+### Test 2 (limits frozen before it): for every 1,000 values asked for
+
+| method | entered with no person | wrong among them | held back for a person | said not on the page |
+|---|---|---|---|---|
+| no checks, all pages | 990 | 177 | 0 | 10 |
+| allowed to say I don't know, all pages | 881 | 88 | 0 | 119 |
+| ask again and vote, all pages | 654 | 18 | 226 | 120 |
+| confidence and repeated asks, all pages | 615 | 11 | 266 | 119 |
+| with the label question (dropped), all pages | 648 | 22 | 233 | 119 |
+| Parchi, all pages | 563 | 8 | 318 | 119 |
+| no checks, public pages | 1000 | 96 | 0 | 0 |
+| allowed to say I don't know, public pages | 996 | 107 | 0 | 4 |
+| ask again and vote, public pages | 655 | 20 | 339 | 5 |
+| confidence and repeated asks, public pages | 541 | 9 | 455 | 4 |
+| with the label question (dropped), public pages | 573 | 16 | 423 | 4 |
+| Parchi, public pages | 601 | 20 | 395 | 4 |
+
 ### Test 2 (limits frozen before it): set cord
 
 | method | accepted | wrong among accepted (95 % CI) | not accepted | abstain P / R | AURC | calls / page | s / page |

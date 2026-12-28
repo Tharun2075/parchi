@@ -7,8 +7,11 @@
 
 Reply: {"mode", "fitted", "calibration", "images": [data URL per page],
         "answers": [{"field", "label", "question", "value", "status": accept|review|abstain,
-                     "risk", "reasons": [..], "evidence": {"page"}, "page"}],
+                     "risk", "reasons": [..], "evidence": {"page"}, "page",
+                     "least_sure" (only with a value): {"text", "start", "end", "sure", "limit"}}],
         "pages": [{"page", "answers": [..]}]}
+least_sure: the piece of the value Patram was least sure of, where it sits in the value (counted in
+characters, null if it cannot be placed), how sure it was and the limit, both in whole percent.
 Errors: {"error": "plain words"} with status 400 (the file), 502 (the model) or 500.
 """
 

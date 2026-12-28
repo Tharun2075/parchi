@@ -7,11 +7,11 @@ from dataclasses import dataclass, field
 
 from . import label_names
 from . import reads as R
-from .client import Model
+from .client import Model, Response
 from .fields import BILL_FIELDS, known_field, paper_kind
 from .normalise import canonical, clean, infer_type
 from .page import Page
-from .policy import decide, doubt
+from .policy import decide, doubt, limit_for, sure_percent
 from .rules import Item, check_page
 
 REPEATS = 2                      # extra asks per question where the method or a baseline uses them
@@ -48,6 +48,7 @@ class Reads:
     repeats: list = field(default_factory=list)    # the answers when asked again
     refused: bool = False                          # the model server would not read this picture
     label_refused: bool = False                    # the same, for the label question
+    reply: Response | None = None                  # the reply the answer was taken from
 
 
 @dataclass
@@ -86,7 +87,7 @@ def read_page(model: Model, page: Page, questions: list[Question], enabled: list
 
         prompt = R.PROMPTS["r1"].format(question=q.question)
         res = call("r1", prompt)
-        r.refused = bool(res.refused)
+        r.reply, r.refused = res, bool(res.refused)
         r.asked, r.logprobs, r.entropies = _first_answer(res)
         if "r8" in enabled and r.asked is not None and (label_all or q.known):
             back = call("r8", R.PROMPTS["r8"].format(value=clean(r.asked)[:200]))
@@ -161,10 +162,25 @@ def _row(q, value, type_, status, risk, held, reasons, sig, calls, pr: PageReads
             "seconds": round(sum(s for _, _, s in calls), 3)}
 
 
+def add_least_sure(rows: list[dict], pr: PageReads, config: dict) -> list[dict]:
+    """For the upload page: the piece of each answer that decided its score, as "least_sure". Changes no
+    decision. Left out when there is no answer or the score is not the least sure token."""
+    for row in rows:
+        reply = pr.by_name[row["field"]].reply
+        if row["value"] is None or config["score"] != "min" or reply is None:
+            continue
+        piece = R.least_sure_piece(reply.text, reply.tokens)
+        if piece is not None:
+            sure, limit = sure_percent(row["signals"]["doubt_min"], limit_for(row["signals"], config))
+            row["least_sure"] = {"text": piece[0], "start": piece[1], "end": piece[2], "sure": sure, "limit": limit}
+    return rows
+
+
 def answer(model: Model, pages: list[Page], questions: list[Question], config: dict, bill: bool,
            workers: int = 1) -> list[list[dict]]:
     """For each page, one row per question."""
-    return [judge_page(read_page(model, p, questions, config["reads"], bill, workers), config) for p in pages]
+    read = [read_page(model, p, questions, config["reads"], bill, workers) for p in pages]
+    return [add_least_sure(judge_page(pr, config), pr, config) for pr in read]
 
 
 _RANK = {"accept": 0, "review": 1, "abstain": 2}

@@ -62,8 +62,8 @@ def extract_answer(raw: str) -> tuple[str | None, tuple[int, int] | None]:
     return value, ((at, at + len(value)) if at >= 0 else None)
 
 
-def answer_tokens(tokens, span) -> list[tuple]:
-    """The tokens that spell the answer, not the wrapper around it."""
+def placed_answer_tokens(tokens, span) -> list[tuple]:
+    """(start, end, token) of the tokens that spell the answer, not the wrapper around it."""
     if not tokens:
         return []
     spans, pos = [], 0
@@ -72,14 +72,36 @@ def answer_tokens(tokens, span) -> list[tuple]:
         pos += len(token[0])
     content = [s for s in spans if s[2][0].strip() and not _SPECIAL.fullmatch(s[2][0].strip())]
     if span is not None:
-        inside = [t for a, b, t in content if a < span[1] and b > span[0]]
+        inside = [s for s in content if s[0] < span[1] and s[1] > span[0]]
         if inside:
             return inside
-    return [t for _, _, t in content if t[0].strip() != "."]
+    return [s for s in content if s[2][0].strip() != "."]
+
+
+def answer_tokens(tokens, span) -> list[tuple]:
+    return [t for _, _, t in placed_answer_tokens(tokens, span)]
 
 
 def answer_logprobs(tokens, span) -> list[float]:
     return [t[1] for t in answer_tokens(tokens, span)]
+
+
+def least_sure_piece(raw: str, tokens) -> tuple[str, int | None, int | None, float] | None:
+    """(text, start, end, log-probability) of the token that `doubt(.., "min")` scores: the lowest of
+    `answer_logprobs`. start and end are places in the answer, None if the pieces do not match it."""
+    value, span = extract_answer(raw)
+    placed = placed_answer_tokens(tokens, span) if value is not None else []
+    if not placed:
+        return None
+    a, b, token = min(placed, key=lambda s: s[2][1])
+    if span is not None and "".join(t[0] for t in tokens)[span[0]:span[1]] == value:
+        start, end = max(a, span[0]) - span[0], min(b, span[1]) - span[0]
+        text = value[start:max(start, end)]
+        if text.strip():
+            start += len(text) - len(text.lstrip())
+            return text.strip(), start, start + len(text.strip()), token[1]
+    text = token[0].strip()
+    return text if text in value else "", None, None, token[1]
 
 
 def entropy(top: list[float]) -> float:

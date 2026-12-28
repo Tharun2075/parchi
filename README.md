@@ -11,7 +11,16 @@ and which a person should look at first.
 ## Result
 
 **Silent errors fall from 17.9% to 1.4% of accepted values, and 56% of values need no person** (test 2: 2,227 questions on 410 fresh papers).
+Part of that is Patram's own doing: allowed to say "not there", with no limit, it has 195 of 1,962 (9.9%) wrong.
 **On the public pages alone they fall from 9.6% to 3.2%** (15 of 462). The rest are our own hard papers (3 of 792).
+Our own papers in test 2 use the page layouts of test 1, with new names, numbers and damage.
+On public pages alone Parchi misses our 2% aim: 3.3% in test 1 and 3.2% in test 2.
+
+![Share of accepted values that are wrong against share accepted, both tests, all papers and public pages only](docs/writeup/img/results-chart.png)
+
+**What that means for a clerk.** An accounts clerk in a small office in India enters supplier bills, lorry receipts and electricity bills. For every 1,000 values asked for in test 2, **177 wrong ones** would be entered unseen without checks. With Parchi 563 are accepted, **8 of them wrong**; 318 go to the clerk with the reason, and 119 come back as not on the page.
+
+Public pages alone: 96 wrong without checks; with Parchi 601 accepted, 20 wrong, 395 to the clerk. These are counts of our test, scaled to 1,000. An office has another mix of papers.
 
 Test 1: made to answer every question, Patram gave 2,463 values on 491 test papers, and 413 were wrong (16.8%). Nothing on screen says which.
 Of these, 217 were values for something the page does not show; when Patram may say "not there", 213 of 2,196 were wrong.
@@ -30,10 +39,11 @@ Test 2: Same rule and limit, scored once. Our own hard papers alone: 3 of 792 ac
 | Label question (dropped) | 1,629 (65.6%) | 59 | 3.6% (2.7 to 4.5%) | 59 | 7.4 | 50 of 1,444 (3.5%) |
 | **Parchi (Patram's own confidence)** | **1,439 (57.9%)** | **25** | **1.7% (1.1 to 2.4%)** | **32** | **5.1** | **18 of 1,254 (1.4%)** |
 
-![Share wrong among accepted answers, against share accepted](docs/writeup/img/results-chart.png)
+**Where Parchi does better.** With more values accepted, as many as the dropped rule took, Parchi let the fewest wrong ones through in both tests.
+Test 1, 1,629 accepted: Parchi 32, confidence with repeats 40, vote 41, label question 59. Test 2, 1,444 accepted: 27, 34, 36, 50. We did not compute 95% ranges for these.
 
-**Where others do better.** Asking three times, for three times the calls, lets fewer wrong values through at the same number accepted
-in test 1 (23 by vote, 19 with Patram's confidence added, Parchi 25). In test 2 the vote has 22, confidence with repeats 16, Parchi 18.
+**Where others do better.** With fewer accepted, asking three times, for three times the calls, lets fewer wrong values through at the same number accepted
+in test 1 (23 by vote, 19 with Patram's confidence added, Parchi 25). In test 2 the vote has 22, confidence with repeats 16, Parchi 18. None of these differences is clear: every 95% range includes zero.
 The limit holds for the practice papers together. On shop receipts alone it does not (7 of 190 wrong in practice).
 
 **What failed.** We also built a second question: which label is printed next to this value? On practice papers it looked better
@@ -41,6 +51,7 @@ The limit holds for the practice papers together. On shop receipts alone it does
 That is why there is a test 2, on fresh pages, with rule and limit untouched. There, too, the dropped rule let more through at its own limit
 (50 of 1,444 (3.5%)); with only as many accepted as Parchi, it let fewer through (13 against 18).
 
+[Page](https://tharun2075.github.io/parchi/) · [Two-page write-up](docs/writeup/parchi-writeup.pdf) · [Notebook](https://colab.research.google.com/github/Tharun2075/parchi/blob/main/notebooks/try_your_own.ipynb)
 <!-- RESULTS:END -->
 
 ## Check our numbers, without a graphics card
